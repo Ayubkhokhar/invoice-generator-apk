@@ -1,4 +1,4 @@
-﻿node_modules/
+node_modules/
 .gradle/
 build/
 android/.gradle/
@@ -10,3 +10,5 @@ android/.idea/
 .DS_Store
 Thumbs.db
 *.log
+scratch/
+

@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>TAX INVOICE - 003496 - شركة الشيخ للتجارة</title>
+  <style>
+    /* ==========================================================================
+   Mayar Invoicing System - Modern Mobile-First Responsive Stylesheet
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --primary-light: #e0f2fe;
+  --success: #10b981;
+  --success-dark: #059669;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --bg-main: #f8fafc;
+  --surface: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 'Cairo', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  direction: ltr;
+  text-align: left;
+  line-height: 1.5;
+  font-size: 14.5px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   App Top Header
+   -------------------------------------------------------------------------- */
+.app-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  gap: 10px;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.app-logo-badge {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.4);
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.2px;
+}
+
+.brand-subtitle {
+  font-size: 10.5px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* 2-Way Compact Language Pill Toggle */
+.lang-pill-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-pill-btn {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.lang-pill-btn:hover {
+  color: #fff;
+}
+
+.lang-pill-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.btn-header {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-header:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   Navigation Tabs Bar
+   -------------------------------------------------------------------------- */
+.nav-tabs-wrapper {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 12px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-tabs-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-tab {
+  padding: 11px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.nav-tab:hover {
+  color: var(--primary);
+}
+
+.nav-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Main Container & Cards
+   -------------------------------------------------------------------------- */
+.main-container {
+  max-width: 1200px;
+  margin: 16px auto;
+  padding: 0 14px 60px;
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-success {
+  background-color: var(--success);
+  color: #ffffff;
+}
+
+.btn-success:hover {
+  background-color: var(--success-dark);
+}
+
+.btn-secondary {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-secondary:hover {
+  background-color: #e2e8f0;
+}
+
+.btn-danger {
+  background-color: #fee2e2;
+  color: var(--danger);
+  border: 1px solid #fecaca;
+}
+
+.btn-danger:hover {
+  background-color: #fecaca;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.btn-outline:hover {
+  background: #f1f5f9;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.btn-lg {
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Forms & Inputs (Unicode BiDi for Arabic & English)
+   -------------------------------------------------------------------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.form-control {
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+textarea.form-control {
+  resize: vertical;
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+.table-responsive {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: start;
+}
+
+.app-table th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.app-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.app-table tr:hover {
+  background-color: #f8fafc;
+}
+
+/* --------------------------------------------------------------------------
+   Totals Summary Breakdown Card (Fixed Alignment)
+   -------------------------------------------------------------------------- */
+.totals-breakdown-card {
+  background: #ffffff;
+  border: 1.5px solid #0f172a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.totals-breakdown-header {
+  background: #f1f5f9;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 13.5px;
+  border-bottom: 1px solid #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.totals-breakdown-body {
+  padding: 12px 16px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 13.5px;
+  gap: 10px;
+}
+
+.summary-row .label {
+  color: #334155;
+  font-weight: 500;
+}
+
+.summary-row .num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.summary-row.subtotal-row {
+  color: #002060;
+  font-weight: 700;
+}
+
+.summary-row.discount-row {
+  color: #b91c1c;
+}
+
+.summary-row.vat-row {
+  color: #b91c1c;
+  font-weight: 700;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.summary-row.grand-total-row {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  margin: 8px 0;
+  border: 1px solid #bae6fd;
+}
+
+.summary-row.grand-total-row .num {
+  font-size: 17px;
+  color: #0369a1;
+}
+
+.tafqeet-banner-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Action Buttons
+   -------------------------------------------------------------------------- */
+.invoice-bottom-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.invoice-bottom-actions .btn {
+  flex: 1;
+  min-width: 140px;
+  padding: 13px 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Modal Overlays
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 600px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background: #f8fafc;
+}
+
+/* Print Modal Toolbar */
+.print-toolbar {
+  background: #ffffff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  border: 1px solid #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.print-format-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-print-lang {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.btn-print-lang:hover {
+  background: #e2e8f0;
+}
+
+.btn-print-lang.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-print-tpl {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #334155;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.btn-print-tpl:hover {
+  background: #e2e8f0;
+}
+
+.btn-print-tpl.active {
+  background: #9e0e24;
+  border-color: #9e0e24;
+  color: #fff;
+  font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   EXACT 1:1 REPLICA INVOICE CONTAINER (Modern, Colorful, 1-Page A4 Guaranteed)
+   -------------------------------------------------------------------------- */
+#invoice-print-wrapper {
+  background: #ffffff;
+  width: 195mm;
+  max-width: 195mm;
+  min-height: auto;
+  margin: 0 auto;
+  padding: 4mm 5mm 4mm;
+  color: #0f172a;
+  box-sizing: border-box;
+  font-family: 'Arial', 'Cairo', sans-serif;
+  font-size: 11px;
+  line-height: 1.25;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.inv-top-color-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #002060 0%, #0284c7 45%, #06b6d4 75%, #10b981 100%);
+  border-radius: 2px;
+  margin-bottom: 4px;
+}
+
+.inv-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 140px 1fr;
+  align-items: center;
+  border-bottom: 2px solid #0284c7;
+  padding-bottom: 4px;
+  margin-bottom: 3px;
+}
+
+.inv-company-en {
+  font-size: 14px;
+  font-weight: 800;
+  color: #002060;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.inv-company-logo {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.inv-company-logo img {
+  max-height: 52px;
+  max-width: 135px;
+  object-fit: contain;
+}
+
+.inv-company-ar {
+  font-size: 14px;
+  font-weight: 800;
+  color: #002060;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.inv-tax-numbers-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0369a1;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 4px;
+  padding: 2.5px 8px;
+  margin-bottom: 3px;
+}
+
+.inv-branch-label {
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 3px;
+}
+
+.inv-meta-box {
+  display: grid;
+  grid-template-columns: 1.15fr 1.7fr 1.15fr;
+  border: 1.5px solid #0284c7;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  margin-bottom: 3px;
+}
+
+.inv-meta-left, .inv-meta-right {
+  padding: 3px 6px;
+  background: #f8fafc;
+}
+
+.inv-meta-left {
+  border-right: 1.5px solid #0284c7;
+}
+
+.inv-meta-center {
+  border-right: 1.5px solid #0284c7;
+  text-align: center;
+  background: #ffffff;
+}
+
+.inv-doc-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #002060 0%, #0284c7 100%);
+  color: #ffffff;
+  padding: 3.5px 6px;
+  border-bottom: 1.5px solid #0284c7;
+  letter-spacing: 0.3px;
+}
+
+.inv-meta-center-details {
+  padding: 3px 6px;
+}
+
+.inv-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  margin-bottom: 1.5px;
+}
+
+.inv-meta-row .label {
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.inv-meta-row span:last-child {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.inv-customer-strip {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr 1.2fr 0.8fr;
+  border: 1.5px solid #0284c7;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-bottom: 3px;
+  font-size: 11px;
+  background: #f8fafc;
+}
+
+.inv-cust-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-size: 11px;
+}
+
+.inv-cust-row .lbl {
+  font-weight: 700;
+  color: #0369a1;
+  white-space: nowrap;
+}
+
+.inv-cust-row span:last-child {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.inv-region-bar {
+  display: none !important;
+}
+
+.inv-region-block {
+  flex: 1;
+  border-right: 1px solid #0284c7;
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.inv-region-block:last-child {
+  border-right: none;
+}
+
+.inv-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 3px;
+  font-size: 11px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.inv-items-table th, .inv-items-table td {
+  border: 1px solid #cbd5e1;
+  padding: 3px 4px;
+}
+
+.inv-items-table th {
+  background: linear-gradient(135deg, #002060 0%, #0369a1 100%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  border: 1px solid #0284c7;
+}
+
+.inv-items-table th span {
+  color: #e0f2fe !important;
+}
+
+.inv-items-table tr.inv-row-alt td {
+  background: #f8fafc;
+}
+
+.inv-items-table td.desc {
+  text-align: start;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.inv-items-table td.blue-net {
+  color: #002060;
+  font-weight: 800;
+  background: #f0f9ff;
+}
+
+.inv-items-table td.inv-total-vat-col {
+  color: #002060;
+  font-weight: 900;
+  background: #e0f2fe;
+}
+
+.inv-totals-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.1fr 1.3fr;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.inv-fin-box {
+  border: 1.5px solid #0284c7;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 11px;
+  background: #ffffff;
+}
+
+.inv-fin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 6px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.inv-fin-row:last-child {
+  border-bottom: none;
+}
+
+.inv-fin-row.bold-blue {
+  color: #002060;
+  font-weight: 800;
+}
+
+.inv-fin-row.vat-header {
+  background-color: #f0f9ff;
+  color: #0369a1;
+  font-weight: 800;
+}
+
+.inv-fin-row.grand-total {
+  font-weight: 900;
+  background: linear-gradient(135deg, #002060 0%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  padding: 4px 8px;
+}
+
+.inv-fin-row.grand-total span:last-child {
+  color: #38bdf8;
+  font-size: 13.5px;
+}
+
+.inv-mid-boxes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.inv-mid-card {
+  border: 1.5px solid #0284c7;
+  border-radius: 6px;
+  background: #f0f9ff;
+  color: #002060;
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  font-weight: 800;
+  font-size: 11.5px;
+}
+
+.inv-right-meta {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10.5px;
+  text-align: start;
+}
+
+.inv-tafqeet-box {
+  background: linear-gradient(90deg, #f0fdf4 0%, #eff6ff 100%);
+  border: 1.5px solid #0284c7;
+  border-radius: 6px;
+  padding: 4px 8px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 11.5px;
+  color: #002060;
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.inv-qr-middle-strip {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 3px 0 4px;
+  padding: 0 2px;
+}
+
+.inv-qr-middle-strip .inv-qr-badge-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid #0284c7;
+  border-radius: 6px;
+  padding: 3px 10px 3px 5px;
+  background: #f8fafc;
+}
+
+.inv-qr-middle-strip .inv-qr-svg-wrap {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #bae6fd;
+}
+
+.inv-qr-middle-strip .inv-qr-svg-wrap svg {
+  width: 60px !important;
+  height: 60px !important;
+  display: block;
+}
+
+.inv-qr-middle-strip .inv-qr-caption-text {
+  font-size: 10.5px;
+  color: #002060;
+  line-height: 1.3;
+  text-align: start;
+}
+
+.inv-footer-container {
+  margin-top: 2px;
+  padding-top: 2px;
+  width: 100%;
+}
+
+.inv-signatures,
+.inv-signatures-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 12px;
+  font-weight: 800;
+  font-size: 11px;
+  color: #002060;
+  border-top: 1.5px dashed #0284c7;
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+.inv-qr-footer-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.inv-qr-badge-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid #0284c7;
+  border-radius: 6px;
+  padding: 3px 10px 3px 5px;
+  background: #fdfdfd;
+}
+
+.inv-qr-svg-wrap {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.inv-qr-svg-wrap svg {
+  width: 60px !important;
+  height: 60px !important;
+  display: block;
+}
+
+.inv-qr-caption-text {
+  font-size: 10.5px;
+  color: #002060;
+  line-height: 1.3;
+  text-align: start;
+}
+
+/* ==========================================================================
+   ZAIN RED CONTINUOUS DOT-MATRIX FORMAT (Exact 1:1 Replica)
+   ========================================================================== */
+.zain-inv-container {
+  width: 100%;
+  max-width: 100%;
+  color: #111827;
+  font-family: 'Arial', 'Cairo', sans-serif;
+  font-size: 9.5px;
+  line-height: 1.25;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 3px;
+  overflow: hidden;
+}
+
+/* Red Top Header Box */
+.zain-top-header {
+  background: #9e0e24;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 5px 8px 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 125px minmax(0, 1.15fr);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+  letter-spacing: normal !important;
+}
+
+.zain-header-left {
+  text-align: left;
+  font-size: 8px;
+  line-height: 1.2;
+}
+
+.zain-header-left .comp-title {
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 2px;
+  color: #ffffff;
+  letter-spacing: normal !important;
+}
+
+.zain-header-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.zain-logo-badge {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  max-width: 120px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.zain-logo-badge img {
+  max-height: 34px;
+  max-width: 110px;
+  object-fit: contain;
+}
+
+.zain-header-email {
+  font-size: 8px;
+  color: #ffffff;
+  margin-top: 2px;
+  font-weight: 600;
+  letter-spacing: normal !important;
+}
+
+.zain-header-right {
+  text-align: right;
+  font-size: 8px;
+  line-height: 1.2;
+  direction: rtl;
+  letter-spacing: normal !important;
+}
+
+.zain-header-right .comp-title {
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 2px;
+  color: #ffffff;
+  letter-spacing: normal !important;
+}
+
+/* Sub-Header Strip */
+.zain-sub-header {
+  border: 1px solid #111827;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.8fr) minmax(0, 1.8fr);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  align-items: center;
+  padding: 2px 6px;
+  margin-bottom: 2px;
+  background: #ffffff;
+  letter-spacing: normal !important;
+}
+
+.zain-sub-left {
+  font-weight: 700;
+  font-size: 9px;
+  text-align: left;
+}
+
+.zain-sub-center {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: normal !important;
+}
+
+.zain-sub-right {
+  text-align: right;
+  font-weight: 700;
+  font-size: 8.5px;
+  line-height: 1.25;
+  letter-spacing: normal !important;
+}
+
+/* Customer & Meta Box (3 columns) */
+.zain-meta-section {
+  border: 1px solid #111827;
+  margin-bottom: 2px;
+  background: #ffffff;
+  letter-spacing: normal !important;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.zain-customer-bar {
+  border-bottom: 1px solid #111827;
+  padding: 2.5px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  font-size: 10px;
+  background: #fdfdfd;
+  letter-spacing: normal !important;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  gap: 6px;
+}
+
+.zain-customer-bar > div {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zain-meta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 90px minmax(0, 1.55fr);
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.zain-meta-col-left {
+  padding: 2px 5px;
+  border-right: 1px solid #111827;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.zain-meta-col-center {
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #111827;
+  text-align: center;
+  background: #ffffff;
+  min-width: 90px;
+  max-width: 90px;
+  box-sizing: border-box;
+}
+
+.zain-meta-col-center svg {
+  width: 76px !important;
+  height: 76px !important;
+  display: block;
+}
+
+.zain-meta-col-right {
+  padding: 2px 5px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.zain-field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8.8px;
+  line-height: 1.3;
+  border-bottom: 1px dashed #e2e8f0;
+  min-width: 0;
+  max-width: 100%;
+  gap: 3px;
+  letter-spacing: normal !important;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.zain-field-row:last-child {
+  border-bottom: none;
+}
+
+.zain-field-lbl-en {
+  font-weight: 700;
+  color: #374151;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: left;
+}
+
+.zain-field-val {
+  font-weight: 800;
+  color: #111827;
+  flex: 1 1 0;
+  text-align: center;
+  padding: 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  max-width: 100%;
+  letter-spacing: normal !important;
+  box-sizing: border-box;
+}
+
+.zain-field-val.zain-val-wrap {
+  white-space: normal !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.15;
+  font-size: 7.8px;
+  word-break: break-word;
+  max-height: 22px;
+}
+
+.zain-field-lbl-ar {
+  font-weight: 700;
+  color: #374151;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
+  direction: rtl;
+}
+
+/* Items Table */
+.zain-table-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 112mm;
+  height: 112mm;
+  margin-bottom: 2.5px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.zain-table {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  border-collapse: collapse;
+  border: 1px solid #111827;
+  font-size: 9px;
+  position: relative;
+  background: transparent;
+  box-sizing: border-box;
+  table-layout: fixed;
+}
+
+.zain-table th {
+  background: #9e0e24;
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+  padding: 3px 2px;
+  border: 1px solid #111827;
+  line-height: 1.15;
+  font-size: 8.5px;
+  height: 28px;
+}
+
+.zain-table td {
+  border: 1px solid #111827;
+  padding: 3px 3px;
+  font-size: 8.8px;
+  line-height: 1.2;
+}
+
+.zain-table tr:nth-child(even):not(.zain-table-fill-row) {
+  background: #fdfdfd;
+}
+
+.zain-table td.desc-cell {
+  text-align: left;
+  font-weight: 700;
+}
+
+/* Continuous vertical column lines down to footer */
+.zain-table-fill-row td {
+  height: 100%;
+  border-right: 1px solid #111827;
+  border-left: 1px solid #111827;
+  border-top: none;
+  border-bottom: none;
+  padding: 0;
+  background: transparent;
+}
+
+.zain-table-watermark {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.08;
+  pointer-events: none;
+  width: 250px;
+  max-width: 60%;
+  z-index: 0;
+}
+
+/* Bottom Footer Grid */
+.zain-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.4fr);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  gap: 3px;
+  align-items: start;
+}
+
+.zain-footer-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.zain-tafqeet-strip {
+  border: 1px solid #111827;
+  padding: 3px 5px;
+  font-size: 8.8px;
+  font-weight: 800;
+  color: #111827;
+  background: #ffffff;
+  line-height: 1.25;
+}
+
+.zain-bank-box {
+  border: 1px solid #111827;
+  background: #ffffff;
+  padding: 2.5px 5px;
+  font-size: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+}
+
+.zain-bank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px dotted #cbd5e1;
+  padding-bottom: 1px;
+}
+
+.zain-bank-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.zain-bank-badge {
+  background: #9e0e24;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-size: 7.5px;
+}
+
+.zain-signatures-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #111827;
+  padding: 4px 5px;
+  font-size: 8.5px;
+  font-weight: 700;
+  text-align: center;
+  background: #ffffff;
+  min-height: 32px;
+  align-items: center;
+}
+
+/* Financial Totals Box (Right) */
+.zain-financial-box {
+  border: 1px solid #111827;
+  background: #ffffff;
+}
+
+.zain-fin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 5px;
+  border-bottom: 1px solid #111827;
+  font-size: 8.8px;
+  font-weight: 700;
+}
+
+.zain-fin-row .lbl-en-ar {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.zain-fin-row .lbl-ar {
+  font-size: 8px;
+  color: #374151;
+}
+
+.zain-fin-row .val {
+  font-size: 10px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.zain-fin-grand-total {
+  background: #9e0e24;
+  color: #ffffff;
+  border-bottom: none;
+  padding: 3px 5px;
+}
+
+.zain-fin-grand-total .lbl-ar {
+  color: #fee2e2;
+}
+
+.zain-fin-grand-total .val {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* --------------------------------------------------------------------------
+   Print Rules
+   -------------------------------------------------------------------------- */
+@media print {
+  body {
+    background: #fff;
+    margin: 0;
+    padding: 0;
+  }
+
+  .app-header, .nav-tabs-wrapper, .main-container, .modal-header, .modal-footer, .print-controls-bar, .no-print {
+    display: none !important;
+  }
+
+  .modal-overlay {
+    position: static !important;
+    display: block !important;
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .modal-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: transparent !important;
+  }
+
+  .invoice-print-stage {
+    box-shadow: none !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  #invoice-print-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    padding: 2mm 3mm 2mm !important;
+    margin: 0 auto !important;
+    width: 195mm !important;
+    max-width: 195mm !important;
+    min-height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 5mm 6mm;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Desktop vs Mobile Layout Rules
+   -------------------------------------------------------------------------- */
+.quick-doc-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+  gap: 12px;
+}
+
+.customer-main-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.customer-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 769px) {
+  .mobile-row-header,
+  .mobile-field-label,
+  .mobile-field-row,
+  .mobile-card-header,
+  .mobile-delete-btn,
+  .mobile-type-badge,
+  .mobile-dest-badge,
+  .mobile-docno-badge,
+  .mobile-sku-badge,
+  .mobile-date-text,
+  .mobile-cust-title,
+  .mobile-prod-title,
+  .mobile-category-pill {
+    display: none !important;
+  }
+  .desktop-cell-text,
+  .desktop-item-sr {
+    display: inline !important;
+  }
+  .desktop-only-cell {
+    display: table-cell !important;
+  }
+  .desktop-delete-btn {
+    display: inline-flex !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .brand-section {
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .app-logo-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+    border-radius: 6px;
+  }
+
+  .brand-text-wrap {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .brand-title {
+    font-size: 13.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-subtitle {
+    display: none !important;
+  }
+
+  .header-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .lang-pill-btn {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+
+  .btn-header {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+
+  .btn-header-label {
+    display: none;
+  }
+
+  .main-container {
+    padding: 0 10px 40px;
+    margin-top: 10px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-doc-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .customer-main-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .customer-details-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .invoice-bottom-actions {
+    flex-direction: column;
+  }
+
+  .invoice-bottom-actions .btn {
+    width: 100%;
+  }
+
+  .print-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .print-format-group {
+    justify-content: center;
+  }
+
+  /* Table Transform into Touch-Friendly Mobile Cards */
+  .table-responsive {
+    border: none;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .app-table thead {
+    display: none !important;
+  }
+
+  .app-table, .app-table tbody {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .desktop-cell-text,
+  .desktop-only-cell,
+  .desktop-item-sr,
+  .desktop-delete-btn,
+  .col-action-cell,
+  .col-vatrate-cell {
+    display: none !important;
+  }
+
+  /* Universal List Rows as Mobile Cards (Invoices, Products, Customers, Picker) */
+  .app-list-row {
+    display: flex !important;
+    flex-direction: column !important;
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 14px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05) !important;
+    gap: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    width: 100% !important;
+  }
+
+  .app-list-row:active {
+    background: #f0f9ff !important;
+    border-color: #0284c7 !important;
+    transform: scale(0.99);
+  }
+
+  .app-list-row td {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    border: none !important;
+    text-align: start !important;
+  }
+
+  .mobile-card-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    margin-bottom: 4px !important;
+  }
+
+  .mobile-docno-badge,
+  .mobile-sku-badge {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    padding: 3px 9px !important;
+    border-radius: 6px !important;
+    font-weight: 800 !important;
+    font-size: 13px !important;
+  }
+
+  .mobile-type-badge,
+  .mobile-dest-badge {
+    padding: 2px 8px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+  }
+
+  .mobile-date-text {
+    color: #64748b !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+  }
+
+  .mobile-prod-title,
+  .mobile-cust-title {
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    font-size: 14.5px !important;
+  }
+
+  .mobile-category-pill {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    padding: 2px 7px !important;
+    border-radius: 4px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+  }
+
+  .mobile-field-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 3px 0 !important;
+    font-size: 13.5px !important;
+    gap: 8px !important;
+  }
+
+  .mobile-field-label {
+    color: #64748b !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .customer-name-val {
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    font-size: 14px !important;
+    text-align: end !important;
+  }
+
+  .grand-total-val {
+    font-weight: 800 !important;
+    color: #0284c7 !important;
+    font-size: 15.5px !important;
+  }
+
+  .card-actions-wrapper {
+    display: flex !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid #f1f5f9 !important;
+    width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  .card-actions-wrapper .action-btn-main {
+    flex: 2 !important;
+    min-width: 120px !important;
+    padding: 9px 14px !important;
+    font-weight: 700 !important;
+    font-size: 13.5px !important;
+  }
+
+  .card-actions-wrapper .action-btn-sec {
+    flex: 1 !important;
+    min-width: 44px !important;
+    padding: 9px 10px !important;
+    font-size: 13px !important;
+    text-align: center !important;
+  }
+
+  /* Invoice Line Items Cards */
+  .inv-item-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important;
+    grid-template-areas:
+      "header header header"
+      "desc desc desc"
+      "unit price qty"
+      "calc-net calc-vat calc-total" !important;
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    margin-bottom: 14px !important;
+    padding: 12px 14px !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .inv-item-row td {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    border: none !important;
+    text-align: start !important;
+  }
+
+  .col-sr-cell {
+    grid-area: header !important;
+  }
+
+  .col-desc-cell {
+    grid-area: desc !important;
+  }
+
+  .col-unit-cell {
+    grid-area: unit !important;
+    width: 100% !important;
+  }
+
+  .col-price-cell {
+    grid-area: price !important;
+    width: 100% !important;
+  }
+
+  .col-qty-cell {
+    grid-area: qty !important;
+    width: 100% !important;
+  }
+
+  .col-net-cell {
+    grid-area: calc-net !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 6px !important;
+    padding: 6px 8px !important;
+    text-align: center !important;
+  }
+
+  .col-vatamt-cell {
+    grid-area: calc-vat !important;
+    background: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 6px !important;
+    padding: 6px 8px !important;
+    text-align: center !important;
+  }
+
+  .col-total-cell {
+    grid-area: calc-total !important;
+    background: #e0f2fe !important;
+    border: 1px solid #bae6fd !important;
+    border-radius: 6px !important;
+    padding: 6px 8px !important;
+    text-align: center !important;
+    font-weight: 800 !important;
+  }
+
+  .mobile-row-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding-bottom: 6px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .mobile-row-title {
+    font-weight: 800 !important;
+    font-size: 14px !important;
+    color: #0284c7 !important;
+  }
+
+  .mobile-delete-btn {
+    display: inline-flex !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    border-radius: 6px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Straight Flow Invoice Creation Styles
+   -------------------------------------------------------------------------- */
+.step-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.step-num {
+  background: var(--primary);
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.meta-drawer {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.meta-drawer summary {
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #475569;
+  cursor: pointer;
+  background: #f1f5f9;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-drawer summary:hover {
+  color: var(--primary);
+  background: #e2e8f0;
+}
+
+.meta-drawer-content {
+  padding: 14px;
+}
+
+.item-qty-input {
+  border: 2px solid #0284c7 !important;
+  background-color: #f0f9ff !important;
+  font-weight: 800 !important;
+  font-size: 15px !important;
+  color: #0f172a !important;
+  text-align: center;
+}
+
+.item-qty-input:focus {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25) !important;
+}
+
+.quick-catalog-btn {
+  background: #f0f9ff;
+  border: 1.5px dashed #0284c7;
+  color: #0284c7;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-catalog-btn:hover {
+  background: #0284c7;
+  color: #fff;
+}
+
+
+    @page {
+      size: A4 portrait;
+      margin: 5mm 6mm;
+    }
+    body {
+      background: #f1f5f9;
+      margin: 0;
+      padding: 10px 0;
+      display: flex;
+      justify-content: center;
+      font-family: 'Arial', 'Cairo', sans-serif;
+    }
+    #invoice-print-wrapper {
+      background: #ffffff;
+      width: 195mm;
+      max-width: 195mm;
+      padding: 3mm 4mm 3mm;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      box-sizing: border-box;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      #invoice-print-wrapper {
+        box-shadow: none;
+        padding: 2mm 3mm 2mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="invoice-print-wrapper">
+    <div class="zain-inv-container">
+      <!-- 1. Red Header Box -->
+      <div class="zain-top-header">
+        <!-- Left: English Details -->
+        <div class="zain-header-left" dir="ltr">
+          <div class="comp-title">AL Sheikh Trading ( Plastic Cleaning material)</div>
+          <div style="opacity: 0.95; margin-bottom: 2px;">Sundries, Stationery &amp; Cosmetics Wholesale</div>
+          <div>Head Office Riadh,Branch Office, District, Al Samer Jeddah.</div>
+          <div>Mahjar - Building No: 8205 - Secondary No: 3731</div>
+          <div>Postal Code 22421 - Jeddah - K.S.A</div>
+          <div style="margin-top: 2px; font-weight: 700;">📞 012 608 6220 / </div>
+        </div>
+
+        <!-- Center: Logo -->
+        <div class="zain-header-center">
+          <div class="zain-logo-badge" style="background:#fff; border-radius:20px; padding:2px 8px; display:inline-flex; align-items:center;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 60" width="130" height="46">
+              <rect x="2" y="2" width="156" height="56" rx="28" fill="#ffffff" stroke="#9e0e24" stroke-width="2.5"/>
+              <g transform="translate(32, 30)">
+                <circle cx="0" cy="0" r="14" fill="#9e0e24"/>
+                <circle cx="4" cy="-4" r="11" fill="#ffffff"/>
+                <circle cx="-1" cy="1" r="5" fill="#111827"/>
+              </g>
+              <g transform="translate(98, 26)" text-anchor="middle">
+                <text x="0" y="2" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="16" fill="#111827">Al Sheik</text>
+                <text x="0" y="15" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="8.5" fill="#9e0e24" letter-spacing="3">TRADING</text>
+              </g>
+            </svg>
+          </div>
+          <div class="zain-header-email" dir="ltr">info@alsheikhtrading.com</div>
+        </div>
+
+        <!-- Right: Arabic Details -->
+        <div class="zain-header-right" dir="rtl">
+          <div class="comp-title">شركة الشيخ للتجارة (للبلاستيك و مواد النظافة)</div>
+          <div style="opacity: 0.95; margin-bottom: 2px;">خردوات والقرطاسية وأدوات التجميل بالجملة</div>
+          <div>المقر الرئيسي : الرياض فرع المكتب : حي السامر جدة</div>
+          <div>حي المحجر - رقم المبنى ٨٢٠٥ - رقم إضافي ٣٧٣١</div>
+          <div>رمز بريدي ٢٢٤٢١ - جدة - المملكة العربية السعودية</div>
+          <div style="margin-top: 2px; font-weight: 700;">📞 012 608 6220 / </div>
+        </div>
+      </div>
+
+      <!-- 2. Sub-Header Strip -->
+      <div class="zain-sub-header">
+        <div class="zain-sub-left">
+          <span>Page : 1 / 1</span>
+        </div>
+        <div class="zain-sub-center">
+          <span dir="rtl">فاتورة ضريبية</span> / <span dir="ltr">TAX INVOICE</span>
+        </div>
+        <div class="zain-sub-right">
+          <span>C.R No. : <b>4030294347</b></span><br>
+          <span>VAT No. : <b>30207084580003</b></span>
+        </div>
+      </div>
+
+      <!-- 3. Customer & Invoice Meta Box -->
+      <div class="zain-meta-section">
+        <!-- Full Width Customer Name Bar -->
+        <div class="zain-customer-bar">
+          <div>Customer Name: <span style="color:#9e0e24; font-size:10.5px; font-weight:900;">شركة ركن بيرق التوفير</span></div>
+          <div dir="rtl">اسم العميل : <span style="color:#9e0e24; font-size:10.5px; font-weight:900;">شركة ركن بيرق التوفير</span></div>
+        </div>
+
+        <!-- 3-Column Grid -->
+        <div class="zain-meta-grid">
+          <!-- Left Column: Customer Address -->
+          <div class="zain-meta-col-left">
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Payment Method:</span>
+              <span class="zain-field-val" style="color: #9e0e24;"><span dir="ltr">CASH</span> / <span dir="rtl">نقدي</span></span>
+              <span class="zain-field-lbl-ar" dir="rtl">: طريقة الدفع</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">District :</span>
+              <span class="zain-field-val zain-val-wrap">حي الشفاء - تيماء</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: الحي</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Postal Code :</span>
+              <span class="zain-field-val">-</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: رمز البريدي</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">City Name :</span>
+              <span class="zain-field-val">تيماء.....</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: إسم المدينة</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Country Name :</span>
+              <span class="zain-field-val">المملكة العربية السعودية</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: اسم البلد</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Mobile :</span>
+              <span class="zain-field-val">-</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: رقم الاتصال</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Old Balance :</span>
+              <span class="zain-field-val">0.00</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: رصيد السابق</span>
+            </div>
+          </div>
+
+          <!-- Center Column: QR Code -->
+          <div class="zain-meta-col-center">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="114px" height="114px" viewBox="0 0 114 114"  preserveAspectRatio="xMinYMin meet"><rect width="100%" height="100%" fill="white" cx="0" cy="0"/><path d="M0,0l2,0 0,2 -2,0 0,-2z M2,0l2,0 0,2 -2,0 0,-2z M4,0l2,0 0,2 -2,0 0,-2z M6,0l2,0 0,2 -2,0 0,-2z M8,0l2,0 0,2 -2,0 0,-2z M10,0l2,0 0,2 -2,0 0,-2z M12,0l2,0 0,2 -2,0 0,-2z M20,0l2,0 0,2 -2,0 0,-2z M24,0l2,0 0,2 -2,0 0,-2z M30,0l2,0 0,2 -2,0 0,-2z M32,0l2,0 0,2 -2,0 0,-2z M34,0l2,0 0,2 -2,0 0,-2z M40,0l2,0 0,2 -2,0 0,-2z M46,0l2,0 0,2 -2,0 0,-2z M48,0l2,0 0,2 -2,0 0,-2z M50,0l2,0 0,2 -2,0 0,-2z M58,0l2,0 0,2 -2,0 0,-2z M60,0l2,0 0,2 -2,0 0,-2z M62,0l2,0 0,2 -2,0 0,-2z M70,0l2,0 0,2 -2,0 0,-2z M74,0l2,0 0,2 -2,0 0,-2z M76,0l2,0 0,2 -2,0 0,-2z M78,0l2,0 0,2 -2,0 0,-2z M80,0l2,0 0,2 -2,0 0,-2z M82,0l2,0 0,2 -2,0 0,-2z M84,0l2,0 0,2 -2,0 0,-2z M88,0l2,0 0,2 -2,0 0,-2z M92,0l2,0 0,2 -2,0 0,-2z M94,0l2,0 0,2 -2,0 0,-2z M100,0l2,0 0,2 -2,0 0,-2z M102,0l2,0 0,2 -2,0 0,-2z M104,0l2,0 0,2 -2,0 0,-2z M106,0l2,0 0,2 -2,0 0,-2z M108,0l2,0 0,2 -2,0 0,-2z M110,0l2,0 0,2 -2,0 0,-2z M112,0l2,0 0,2 -2,0 0,-2z M0,2l2,0 0,2 -2,0 0,-2z M12,2l2,0 0,2 -2,0 0,-2z M28,2l2,0 0,2 -2,0 0,-2z M30,2l2,0 0,2 -2,0 0,-2z M34,2l2,0 0,2 -2,0 0,-2z M38,2l2,0 0,2 -2,0 0,-2z M44,2l2,0 0,2 -2,0 0,-2z M48,2l2,0 0,2 -2,0 0,-2z M52,2l2,0 0,2 -2,0 0,-2z M54,2l2,0 0,2 -2,0 0,-2z M56,2l2,0 0,2 -2,0 0,-2z M60,2l2,0 0,2 -2,0 0,-2z M62,2l2,0 0,2 -2,0 0,-2z M64,2l2,0 0,2 -2,0 0,-2z M68,2l2,0 0,2 -2,0 0,-2z M80,2l2,0 0,2 -2,0 0,-2z M84,2l2,0 0,2 -2,0 0,-2z M90,2l2,0 0,2 -2,0 0,-2z M94,2l2,0 0,2 -2,0 0,-2z M100,2l2,0 0,2 -2,0 0,-2z M112,2l2,0 0,2 -2,0 0,-2z M0,4l2,0 0,2 -2,0 0,-2z M4,4l2,0 0,2 -2,0 0,-2z M6,4l2,0 0,2 -2,0 0,-2z M8,4l2,0 0,2 -2,0 0,-2z M12,4l2,0 0,2 -2,0 0,-2z M16,4l2,0 0,2 -2,0 0,-2z M18,4l2,0 0,2 -2,0 0,-2z M22,4l2,0 0,2 -2,0 0,-2z M24,4l2,0 0,2 -2,0 0,-2z M28,4l2,0 0,2 -2,0 0,-2z M38,4l2,0 0,2 -2,0 0,-2z M40,4l2,0 0,2 -2,0 0,-2z M44,4l2,0 0,2 -2,0 0,-2z M46,4l2,0 0,2 -2,0 0,-2z M48,4l2,0 0,2 -2,0 0,-2z M50,4l2,0 0,2 -2,0 0,-2z M52,4l2,0 0,2 -2,0 0,-2z M62,4l2,0 0,2 -2,0 0,-2z M70,4l2,0 0,2 -2,0 0,-2z M74,4l2,0 0,2 -2,0 0,-2z M78,4l2,0 0,2 -2,0 0,-2z M82,4l2,0 0,2 -2,0 0,-2z M84,4l2,0 0,2 -2,0 0,-2z M90,4l2,0 0,2 -2,0 0,-2z M92,4l2,0 0,2 -2,0 0,-2z M94,4l2,0 0,2 -2,0 0,-2z M100,4l2,0 0,2 -2,0 0,-2z M104,4l2,0 0,2 -2,0 0,-2z M106,4l2,0 0,2 -2,0 0,-2z M108,4l2,0 0,2 -2,0 0,-2z M112,4l2,0 0,2 -2,0 0,-2z M0,6l2,0 0,2 -2,0 0,-2z M4,6l2,0 0,2 -2,0 0,-2z M6,6l2,0 0,2 -2,0 0,-2z M8,6l2,0 0,2 -2,0 0,-2z M12,6l2,0 0,2 -2,0 0,-2z M16,6l2,0 0,2 -2,0 0,-2z M20,6l2,0 0,2 -2,0 0,-2z M24,6l2,0 0,2 -2,0 0,-2z M26,6l2,0 0,2 -2,0 0,-2z M28,6l2,0 0,2 -2,0 0,-2z M30,6l2,0 0,2 -2,0 0,-2z M36,6l2,0 0,2 -2,0 0,-2z M38,6l2,0 0,2 -2,0 0,-2z M46,6l2,0 0,2 -2,0 0,-2z M48,6l2,0 0,2 -2,0 0,-2z M52,6l2,0 0,2 -2,0 0,-2z M58,6l2,0 0,2 -2,0 0,-2z M60,6l2,0 0,2 -2,0 0,-2z M66,6l2,0 0,2 -2,0 0,-2z M70,6l2,0 0,2 -2,0 0,-2z M72,6l2,0 0,2 -2,0 0,-2z M74,6l2,0 0,2 -2,0 0,-2z M82,6l2,0 0,2 -2,0 0,-2z M86,6l2,0 0,2 -2,0 0,-2z M94,6l2,0 0,2 -2,0 0,-2z M100,6l2,0 0,2 -2,0 0,-2z M104,6l2,0 0,2 -2,0 0,-2z M106,6l2,0 0,2 -2,0 0,-2z M108,6l2,0 0,2 -2,0 0,-2z M112,6l2,0 0,2 -2,0 0,-2z M0,8l2,0 0,2 -2,0 0,-2z M4,8l2,0 0,2 -2,0 0,-2z M6,8l2,0 0,2 -2,0 0,-2z M8,8l2,0 0,2 -2,0 0,-2z M12,8l2,0 0,2 -2,0 0,-2z M16,8l2,0 0,2 -2,0 0,-2z M20,8l2,0 0,2 -2,0 0,-2z M22,8l2,0 0,2 -2,0 0,-2z M26,8l2,0 0,2 -2,0 0,-2z M28,8l2,0 0,2 -2,0 0,-2z M36,8l2,0 0,2 -2,0 0,-2z M42,8l2,0 0,2 -2,0 0,-2z M46,8l2,0 0,2 -2,0 0,-2z M48,8l2,0 0,2 -2,0 0,-2z M52,8l2,0 0,2 -2,0 0,-2z M54,8l2,0 0,2 -2,0 0,-2z M56,8l2,0 0,2 -2,0 0,-2z M58,8l2,0 0,2 -2,0 0,-2z M60,8l2,0 0,2 -2,0 0,-2z M62,8l2,0 0,2 -2,0 0,-2z M70,8l2,0 0,2 -2,0 0,-2z M72,8l2,0 0,2 -2,0 0,-2z M84,8l2,0 0,2 -2,0 0,-2z M86,8l2,0 0,2 -2,0 0,-2z M88,8l2,0 0,2 -2,0 0,-2z M90,8l2,0 0,2 -2,0 0,-2z M94,8l2,0 0,2 -2,0 0,-2z M100,8l2,0 0,2 -2,0 0,-2z M104,8l2,0 0,2 -2,0 0,-2z M106,8l2,0 0,2 -2,0 0,-2z M108,8l2,0 0,2 -2,0 0,-2z M112,8l2,0 0,2 -2,0 0,-2z M0,10l2,0 0,2 -2,0 0,-2z M12,10l2,0 0,2 -2,0 0,-2z M16,10l2,0 0,2 -2,0 0,-2z M20,10l2,0 0,2 -2,0 0,-2z M24,10l2,0 0,2 -2,0 0,-2z M28,10l2,0 0,2 -2,0 0,-2z M30,10l2,0 0,2 -2,0 0,-2z M32,10l2,0 0,2 -2,0 0,-2z M42,10l2,0 0,2 -2,0 0,-2z M48,10l2,0 0,2 -2,0 0,-2z M50,10l2,0 0,2 -2,0 0,-2z M52,10l2,0 0,2 -2,0 0,-2z M60,10l2,0 0,2 -2,0 0,-2z M66,10l2,0 0,2 -2,0 0,-2z M68,10l2,0 0,2 -2,0 0,-2z M74,10l2,0 0,2 -2,0 0,-2z M76,10l2,0 0,2 -2,0 0,-2z M78,10l2,0 0,2 -2,0 0,-2z M80,10l2,0 0,2 -2,0 0,-2z M82,10l2,0 0,2 -2,0 0,-2z M90,10l2,0 0,2 -2,0 0,-2z M92,10l2,0 0,2 -2,0 0,-2z M100,10l2,0 0,2 -2,0 0,-2z M112,10l2,0 0,2 -2,0 0,-2z M0,12l2,0 0,2 -2,0 0,-2z M2,12l2,0 0,2 -2,0 0,-2z M4,12l2,0 0,2 -2,0 0,-2z M6,12l2,0 0,2 -2,0 0,-2z M8,12l2,0 0,2 -2,0 0,-2z M10,12l2,0 0,2 -2,0 0,-2z M12,12l2,0 0,2 -2,0 0,-2z M16,12l2,0 0,2 -2,0 0,-2z M20,12l2,0 0,2 -2,0 0,-2z M24,12l2,0 0,2 -2,0 0,-2z M28,12l2,0 0,2 -2,0 0,-2z M32,12l2,0 0,2 -2,0 0,-2z M36,12l2,0 0,2 -2,0 0,-2z M40,12l2,0 0,2 -2,0 0,-2z M44,12l2,0 0,2 -2,0 0,-2z M48,12l2,0 0,2 -2,0 0,-2z M52,12l2,0 0,2 -2,0 0,-2z M56,12l2,0 0,2 -2,0 0,-2z M60,12l2,0 0,2 -2,0 0,-2z M64,12l2,0 0,2 -2,0 0,-2z M68,12l2,0 0,2 -2,0 0,-2z M72,12l2,0 0,2 -2,0 0,-2z M76,12l2,0 0,2 -2,0 0,-2z M80,12l2,0 0,2 -2,0 0,-2z M84,12l2,0 0,2 -2,0 0,-2z M88,12l2,0 0,2 -2,0 0,-2z M92,12l2,0 0,2 -2,0 0,-2z M96,12l2,0 0,2 -2,0 0,-2z M100,12l2,0 0,2 -2,0 0,-2z M102,12l2,0 0,2 -2,0 0,-2z M104,12l2,0 0,2 -2,0 0,-2z M106,12l2,0 0,2 -2,0 0,-2z M108,12l2,0 0,2 -2,0 0,-2z M110,12l2,0 0,2 -2,0 0,-2z M112,12l2,0 0,2 -2,0 0,-2z M16,14l2,0 0,2 -2,0 0,-2z M18,14l2,0 0,2 -2,0 0,-2z M22,14l2,0 0,2 -2,0 0,-2z M30,14l2,0 0,2 -2,0 0,-2z M32,14l2,0 0,2 -2,0 0,-2z M36,14l2,0 0,2 -2,0 0,-2z M38,14l2,0 0,2 -2,0 0,-2z M40,14l2,0 0,2 -2,0 0,-2z M50,14l2,0 0,2 -2,0 0,-2z M52,14l2,0 0,2 -2,0 0,-2z M60,14l2,0 0,2 -2,0 0,-2z M62,14l2,0 0,2 -2,0 0,-2z M64,14l2,0 0,2 -2,0 0,-2z M68,14l2,0 0,2 -2,0 0,-2z M70,14l2,0 0,2 -2,0 0,-2z M76,14l2,0 0,2 -2,0 0,-2z M80,14l2,0 0,2 -2,0 0,-2z M84,14l2,0 0,2 -2,0 0,-2z M88,14l2,0 0,2 -2,0 0,-2z M90,14l2,0 0,2 -2,0 0,-2z M0,16l2,0 0,2 -2,0 0,-2z M4,16l2,0 0,2 -2,0 0,-2z M6,16l2,0 0,2 -2,0 0,-2z M8,16l2,0 0,2 -2,0 0,-2z M10,16l2,0 0,2 -2,0 0,-2z M12,16l2,0 0,2 -2,0 0,-2z M20,16l2,0 0,2 -2,0 0,-2z M22,16l2,0 0,2 -2,0 0,-2z M28,16l2,0 0,2 -2,0 0,-2z M34,16l2,0 0,2 -2,0 0,-2z M40,16l2,0 0,2 -2,0 0,-2z M42,16l2,0 0,2 -2,0 0,-2z M46,16l2,0 0,2 -2,0 0,-2z M50,16l2,0 0,2 -2,0 0,-2z M52,16l2,0 0,2 -2,0 0,-2z M54,16l2,0 0,2 -2,0 0,-2z M56,16l2,0 0,2 -2,0 0,-2z M58,16l2,0 0,2 -2,0 0,-2z M60,16l2,0 0,2 -2,0 0,-2z M62,16l2,0 0,2 -2,0 0,-2z M66,16l2,0 0,2 -2,0 0,-2z M68,16l2,0 0,2 -2,0 0,-2z M70,16l2,0 0,2 -2,0 0,-2z M72,16l2,0 0,2 -2,0 0,-2z M74,16l2,0 0,2 -2,0 0,-2z M78,16l2,0 0,2 -2,0 0,-2z M84,16l2,0 0,2 -2,0 0,-2z M86,16l2,0 0,2 -2,0 0,-2z M90,16l2,0 0,2 -2,0 0,-2z M92,16l2,0 0,2 -2,0 0,-2z M100,16l2,0 0,2 -2,0 0,-2z M102,16l2,0 0,2 -2,0 0,-2z M104,16l2,0 0,2 -2,0 0,-2z M106,16l2,0 0,2 -2,0 0,-2z M108,16l2,0 0,2 -2,0 0,-2z M0,18l2,0 0,2 -2,0 0,-2z M10,18l2,0 0,2 -2,0 0,-2z M16,18l2,0 0,2 -2,0 0,-2z M18,18l2,0 0,2 -2,0 0,-2z M20,18l2,0 0,2 -2,0 0,-2z M26,18l2,0 0,2 -2,0 0,-2z M34,18l2,0 0,2 -2,0 0,-2z M40,18l2,0 0,2 -2,0 0,-2z M48,18l2,0 0,2 -2,0 0,-2z M50,18l2,0 0,2 -2,0 0,-2z M54,18l2,0 0,2 -2,0 0,-2z M58,18l2,0 0,2 -2,0 0,-2z M60,18l2,0 0,2 -2,0 0,-2z M62,18l2,0 0,2 -2,0 0,-2z M64,18l2,0 0,2 -2,0 0,-2z M68,18l2,0 0,2 -2,0 0,-2z M70,18l2,0 0,2 -2,0 0,-2z M72,18l2,0 0,2 -2,0 0,-2z M74,18l2,0 0,2 -2,0 0,-2z M78,18l2,0 0,2 -2,0 0,-2z M82,18l2,0 0,2 -2,0 0,-2z M84,18l2,0 0,2 -2,0 0,-2z M94,18l2,0 0,2 -2,0 0,-2z M96,18l2,0 0,2 -2,0 0,-2z M98,18l2,0 0,2 -2,0 0,-2z M106,18l2,0 0,2 -2,0 0,-2z M110,18l2,0 0,2 -2,0 0,-2z M0,20l2,0 0,2 -2,0 0,-2z M2,20l2,0 0,2 -2,0 0,-2z M6,20l2,0 0,2 -2,0 0,-2z M12,20l2,0 0,2 -2,0 0,-2z M20,20l2,0 0,2 -2,0 0,-2z M22,20l2,0 0,2 -2,0 0,-2z M24,20l2,0 0,2 -2,0 0,-2z M28,20l2,0 0,2 -2,0 0,-2z M32,20l2,0 0,2 -2,0 0,-2z M36,20l2,0 0,2 -2,0 0,-2z M40,20l2,0 0,2 -2,0 0,-2z M44,20l2,0 0,2 -2,0 0,-2z M46,20l2,0 0,2 -2,0 0,-2z M50,20l2,0 0,2 -2,0 0,-2z M60,20l2,0 0,2 -2,0 0,-2z M62,20l2,0 0,2 -2,0 0,-2z M64,20l2,0 0,2 -2,0 0,-2z M66,20l2,0 0,2 -2,0 0,-2z M76,20l2,0 0,2 -2,0 0,-2z M78,20l2,0 0,2 -2,0 0,-2z M82,20l2,0 0,2 -2,0 0,-2z M86,20l2,0 0,2 -2,0 0,-2z M88,20l2,0 0,2 -2,0 0,-2z M94,20l2,0 0,2 -2,0 0,-2z M96,20l2,0 0,2 -2,0 0,-2z M98,20l2,0 0,2 -2,0 0,-2z M100,20l2,0 0,2 -2,0 0,-2z M104,20l2,0 0,2 -2,0 0,-2z M110,20l2,0 0,2 -2,0 0,-2z M4,22l2,0 0,2 -2,0 0,-2z M6,22l2,0 0,2 -2,0 0,-2z M10,22l2,0 0,2 -2,0 0,-2z M16,22l2,0 0,2 -2,0 0,-2z M18,22l2,0 0,2 -2,0 0,-2z M20,22l2,0 0,2 -2,0 0,-2z M24,22l2,0 0,2 -2,0 0,-2z M32,22l2,0 0,2 -2,0 0,-2z M40,22l2,0 0,2 -2,0 0,-2z M42,22l2,0 0,2 -2,0 0,-2z M44,22l2,0 0,2 -2,0 0,-2z M48,22l2,0 0,2 -2,0 0,-2z M50,22l2,0 0,2 -2,0 0,-2z M58,22l2,0 0,2 -2,0 0,-2z M70,22l2,0 0,2 -2,0 0,-2z M72,22l2,0 0,2 -2,0 0,-2z M76,22l2,0 0,2 -2,0 0,-2z M78,22l2,0 0,2 -2,0 0,-2z M80,22l2,0 0,2 -2,0 0,-2z M86,22l2,0 0,2 -2,0 0,-2z M88,22l2,0 0,2 -2,0 0,-2z M90,22l2,0 0,2 -2,0 0,-2z M92,22l2,0 0,2 -2,0 0,-2z M94,22l2,0 0,2 -2,0 0,-2z M104,22l2,0 0,2 -2,0 0,-2z M106,22l2,0 0,2 -2,0 0,-2z M108,22l2,0 0,2 -2,0 0,-2z M112,22l2,0 0,2 -2,0 0,-2z M0,24l2,0 0,2 -2,0 0,-2z M8,24l2,0 0,2 -2,0 0,-2z M10,24l2,0 0,2 -2,0 0,-2z M12,24l2,0 0,2 -2,0 0,-2z M14,24l2,0 0,2 -2,0 0,-2z M24,24l2,0 0,2 -2,0 0,-2z M26,24l2,0 0,2 -2,0 0,-2z M28,24l2,0 0,2 -2,0 0,-2z M30,24l2,0 0,2 -2,0 0,-2z M36,24l2,0 0,2 -2,0 0,-2z M44,24l2,0 0,2 -2,0 0,-2z M48,24l2,0 0,2 -2,0 0,-2z M54,24l2,0 0,2 -2,0 0,-2z M58,24l2,0 0,2 -2,0 0,-2z M60,24l2,0 0,2 -2,0 0,-2z M62,24l2,0 0,2 -2,0 0,-2z M66,24l2,0 0,2 -2,0 0,-2z M72,24l2,0 0,2 -2,0 0,-2z M74,24l2,0 0,2 -2,0 0,-2z M90,24l2,0 0,2 -2,0 0,-2z M92,24l2,0 0,2 -2,0 0,-2z M102,24l2,0 0,2 -2,0 0,-2z M110,24l2,0 0,2 -2,0 0,-2z M0,26l2,0 0,2 -2,0 0,-2z M2,26l2,0 0,2 -2,0 0,-2z M4,26l2,0 0,2 -2,0 0,-2z M6,26l2,0 0,2 -2,0 0,-2z M14,26l2,0 0,2 -2,0 0,-2z M18,26l2,0 0,2 -2,0 0,-2z M22,26l2,0 0,2 -2,0 0,-2z M24,26l2,0 0,2 -2,0 0,-2z M26,26l2,0 0,2 -2,0 0,-2z M36,26l2,0 0,2 -2,0 0,-2z M40,26l2,0 0,2 -2,0 0,-2z M42,26l2,0 0,2 -2,0 0,-2z M46,26l2,0 0,2 -2,0 0,-2z M50,26l2,0 0,2 -2,0 0,-2z M52,26l2,0 0,2 -2,0 0,-2z M58,26l2,0 0,2 -2,0 0,-2z M60,26l2,0 0,2 -2,0 0,-2z M64,26l2,0 0,2 -2,0 0,-2z M70,26l2,0 0,2 -2,0 0,-2z M72,26l2,0 0,2 -2,0 0,-2z M74,26l2,0 0,2 -2,0 0,-2z M78,26l2,0 0,2 -2,0 0,-2z M80,26l2,0 0,2 -2,0 0,-2z M82,26l2,0 0,2 -2,0 0,-2z M84,26l2,0 0,2 -2,0 0,-2z M86,26l2,0 0,2 -2,0 0,-2z M94,26l2,0 0,2 -2,0 0,-2z M96,26l2,0 0,2 -2,0 0,-2z M98,26l2,0 0,2 -2,0 0,-2z M104,26l2,0 0,2 -2,0 0,-2z M106,26l2,0 0,2 -2,0 0,-2z M2,28l2,0 0,2 -2,0 0,-2z M8,28l2,0 0,2 -2,0 0,-2z M12,28l2,0 0,2 -2,0 0,-2z M16,28l2,0 0,2 -2,0 0,-2z M20,28l2,0 0,2 -2,0 0,-2z M22,28l2,0 0,2 -2,0 0,-2z M26,28l2,0 0,2 -2,0 0,-2z M28,28l2,0 0,2 -2,0 0,-2z M32,28l2,0 0,2 -2,0 0,-2z M34,28l2,0 0,2 -2,0 0,-2z M52,28l2,0 0,2 -2,0 0,-2z M54,28l2,0 0,2 -2,0 0,-2z M60,28l2,0 0,2 -2,0 0,-2z M64,28l2,0 0,2 -2,0 0,-2z M66,28l2,0 0,2 -2,0 0,-2z M68,28l2,0 0,2 -2,0 0,-2z M72,28l2,0 0,2 -2,0 0,-2z M76,28l2,0 0,2 -2,0 0,-2z M80,28l2,0 0,2 -2,0 0,-2z M88,28l2,0 0,2 -2,0 0,-2z M90,28l2,0 0,2 -2,0 0,-2z M92,28l2,0 0,2 -2,0 0,-2z M94,28l2,0 0,2 -2,0 0,-2z M102,28l2,0 0,2 -2,0 0,-2z M104,28l2,0 0,2 -2,0 0,-2z M106,28l2,0 0,2 -2,0 0,-2z M108,28l2,0 0,2 -2,0 0,-2z M110,28l2,0 0,2 -2,0 0,-2z M6,30l2,0 0,2 -2,0 0,-2z M10,30l2,0 0,2 -2,0 0,-2z M16,30l2,0 0,2 -2,0 0,-2z M18,30l2,0 0,2 -2,0 0,-2z M20,30l2,0 0,2 -2,0 0,-2z M26,30l2,0 0,2 -2,0 0,-2z M30,30l2,0 0,2 -2,0 0,-2z M32,30l2,0 0,2 -2,0 0,-2z M34,30l2,0 0,2 -2,0 0,-2z M38,30l2,0 0,2 -2,0 0,-2z M42,30l2,0 0,2 -2,0 0,-2z M44,30l2,0 0,2 -2,0 0,-2z M46,30l2,0 0,2 -2,0 0,-2z M50,30l2,0 0,2 -2,0 0,-2z M52,30l2,0 0,2 -2,0 0,-2z M54,30l2,0 0,2 -2,0 0,-2z M62,30l2,0 0,2 -2,0 0,-2z M66,30l2,0 0,2 -2,0 0,-2z M70,30l2,0 0,2 -2,0 0,-2z M72,30l2,0 0,2 -2,0 0,-2z M74,30l2,0 0,2 -2,0 0,-2z M76,30l2,0 0,2 -2,0 0,-2z M78,30l2,0 0,2 -2,0 0,-2z M82,30l2,0 0,2 -2,0 0,-2z M84,30l2,0 0,2 -2,0 0,-2z M98,30l2,0 0,2 -2,0 0,-2z M104,30l2,0 0,2 -2,0 0,-2z M106,30l2,0 0,2 -2,0 0,-2z M108,30l2,0 0,2 -2,0 0,-2z M2,32l2,0 0,2 -2,0 0,-2z M4,32l2,0 0,2 -2,0 0,-2z M8,32l2,0 0,2 -2,0 0,-2z M12,32l2,0 0,2 -2,0 0,-2z M20,32l2,0 0,2 -2,0 0,-2z M26,32l2,0 0,2 -2,0 0,-2z M32,32l2,0 0,2 -2,0 0,-2z M38,32l2,0 0,2 -2,0 0,-2z M42,32l2,0 0,2 -2,0 0,-2z M44,32l2,0 0,2 -2,0 0,-2z M48,32l2,0 0,2 -2,0 0,-2z M58,32l2,0 0,2 -2,0 0,-2z M60,32l2,0 0,2 -2,0 0,-2z M62,32l2,0 0,2 -2,0 0,-2z M70,32l2,0 0,2 -2,0 0,-2z M72,32l2,0 0,2 -2,0 0,-2z M76,32l2,0 0,2 -2,0 0,-2z M84,32l2,0 0,2 -2,0 0,-2z M86,32l2,0 0,2 -2,0 0,-2z M90,32l2,0 0,2 -2,0 0,-2z M92,32l2,0 0,2 -2,0 0,-2z M94,32l2,0 0,2 -2,0 0,-2z M96,32l2,0 0,2 -2,0 0,-2z M108,32l2,0 0,2 -2,0 0,-2z M110,32l2,0 0,2 -2,0 0,-2z M112,32l2,0 0,2 -2,0 0,-2z M0,34l2,0 0,2 -2,0 0,-2z M2,34l2,0 0,2 -2,0 0,-2z M8,34l2,0 0,2 -2,0 0,-2z M16,34l2,0 0,2 -2,0 0,-2z M22,34l2,0 0,2 -2,0 0,-2z M30,34l2,0 0,2 -2,0 0,-2z M34,34l2,0 0,2 -2,0 0,-2z M36,34l2,0 0,2 -2,0 0,-2z M44,34l2,0 0,2 -2,0 0,-2z M46,34l2,0 0,2 -2,0 0,-2z M48,34l2,0 0,2 -2,0 0,-2z M52,34l2,0 0,2 -2,0 0,-2z M56,34l2,0 0,2 -2,0 0,-2z M58,34l2,0 0,2 -2,0 0,-2z M60,34l2,0 0,2 -2,0 0,-2z M64,34l2,0 0,2 -2,0 0,-2z M70,34l2,0 0,2 -2,0 0,-2z M74,34l2,0 0,2 -2,0 0,-2z M82,34l2,0 0,2 -2,0 0,-2z M84,34l2,0 0,2 -2,0 0,-2z M86,34l2,0 0,2 -2,0 0,-2z M94,34l2,0 0,2 -2,0 0,-2z M96,34l2,0 0,2 -2,0 0,-2z M98,34l2,0 0,2 -2,0 0,-2z M108,34l2,0 0,2 -2,0 0,-2z M110,34l2,0 0,2 -2,0 0,-2z M112,34l2,0 0,2 -2,0 0,-2z M2,36l2,0 0,2 -2,0 0,-2z M4,36l2,0 0,2 -2,0 0,-2z M10,36l2,0 0,2 -2,0 0,-2z M12,36l2,0 0,2 -2,0 0,-2z M16,36l2,0 0,2 -2,0 0,-2z M20,36l2,0 0,2 -2,0 0,-2z M32,36l2,0 0,2 -2,0 0,-2z M40,36l2,0 0,2 -2,0 0,-2z M42,36l2,0 0,2 -2,0 0,-2z M46,36l2,0 0,2 -2,0 0,-2z M48,36l2,0 0,2 -2,0 0,-2z M50,36l2,0 0,2 -2,0 0,-2z M56,36l2,0 0,2 -2,0 0,-2z M60,36l2,0 0,2 -2,0 0,-2z M68,36l2,0 0,2 -2,0 0,-2z M70,36l2,0 0,2 -2,0 0,-2z M80,36l2,0 0,2 -2,0 0,-2z M82,36l2,0 0,2 -2,0 0,-2z M84,36l2,0 0,2 -2,0 0,-2z M86,36l2,0 0,2 -2,0 0,-2z M88,36l2,0 0,2 -2,0 0,-2z M102,36l2,0 0,2 -2,0 0,-2z M104,36l2,0 0,2 -2,0 0,-2z M108,36l2,0 0,2 -2,0 0,-2z M2,38l2,0 0,2 -2,0 0,-2z M4,38l2,0 0,2 -2,0 0,-2z M6,38l2,0 0,2 -2,0 0,-2z M10,38l2,0 0,2 -2,0 0,-2z M20,38l2,0 0,2 -2,0 0,-2z M22,38l2,0 0,2 -2,0 0,-2z M32,38l2,0 0,2 -2,0 0,-2z M34,38l2,0 0,2 -2,0 0,-2z M36,38l2,0 0,2 -2,0 0,-2z M40,38l2,0 0,2 -2,0 0,-2z M48,38l2,0 0,2 -2,0 0,-2z M50,38l2,0 0,2 -2,0 0,-2z M54,38l2,0 0,2 -2,0 0,-2z M58,38l2,0 0,2 -2,0 0,-2z M64,38l2,0 0,2 -2,0 0,-2z M66,38l2,0 0,2 -2,0 0,-2z M86,38l2,0 0,2 -2,0 0,-2z M88,38l2,0 0,2 -2,0 0,-2z M90,38l2,0 0,2 -2,0 0,-2z M92,38l2,0 0,2 -2,0 0,-2z M104,38l2,0 0,2 -2,0 0,-2z M106,38l2,0 0,2 -2,0 0,-2z M108,38l2,0 0,2 -2,0 0,-2z M110,38l2,0 0,2 -2,0 0,-2z M112,38l2,0 0,2 -2,0 0,-2z M0,40l2,0 0,2 -2,0 0,-2z M4,40l2,0 0,2 -2,0 0,-2z M6,40l2,0 0,2 -2,0 0,-2z M8,40l2,0 0,2 -2,0 0,-2z M10,40l2,0 0,2 -2,0 0,-2z M12,40l2,0 0,2 -2,0 0,-2z M14,40l2,0 0,2 -2,0 0,-2z M16,40l2,0 0,2 -2,0 0,-2z M20,40l2,0 0,2 -2,0 0,-2z M24,40l2,0 0,2 -2,0 0,-2z M30,40l2,0 0,2 -2,0 0,-2z M36,40l2,0 0,2 -2,0 0,-2z M38,40l2,0 0,2 -2,0 0,-2z M40,40l2,0 0,2 -2,0 0,-2z M48,40l2,0 0,2 -2,0 0,-2z M50,40l2,0 0,2 -2,0 0,-2z M52,40l2,0 0,2 -2,0 0,-2z M62,40l2,0 0,2 -2,0 0,-2z M66,40l2,0 0,2 -2,0 0,-2z M70,40l2,0 0,2 -2,0 0,-2z M72,40l2,0 0,2 -2,0 0,-2z M74,40l2,0 0,2 -2,0 0,-2z M78,40l2,0 0,2 -2,0 0,-2z M82,40l2,0 0,2 -2,0 0,-2z M90,40l2,0 0,2 -2,0 0,-2z M92,40l2,0 0,2 -2,0 0,-2z M94,40l2,0 0,2 -2,0 0,-2z M108,40l2,0 0,2 -2,0 0,-2z M4,42l2,0 0,2 -2,0 0,-2z M8,42l2,0 0,2 -2,0 0,-2z M10,42l2,0 0,2 -2,0 0,-2z M16,42l2,0 0,2 -2,0 0,-2z M22,42l2,0 0,2 -2,0 0,-2z M24,42l2,0 0,2 -2,0 0,-2z M26,42l2,0 0,2 -2,0 0,-2z M30,42l2,0 0,2 -2,0 0,-2z M32,42l2,0 0,2 -2,0 0,-2z M36,42l2,0 0,2 -2,0 0,-2z M40,42l2,0 0,2 -2,0 0,-2z M42,42l2,0 0,2 -2,0 0,-2z M46,42l2,0 0,2 -2,0 0,-2z M48,42l2,0 0,2 -2,0 0,-2z M50,42l2,0 0,2 -2,0 0,-2z M56,42l2,0 0,2 -2,0 0,-2z M58,42l2,0 0,2 -2,0 0,-2z M64,42l2,0 0,2 -2,0 0,-2z M70,42l2,0 0,2 -2,0 0,-2z M82,42l2,0 0,2 -2,0 0,-2z M84,42l2,0 0,2 -2,0 0,-2z M86,42l2,0 0,2 -2,0 0,-2z M96,42l2,0 0,2 -2,0 0,-2z M98,42l2,0 0,2 -2,0 0,-2z M108,42l2,0 0,2 -2,0 0,-2z M12,44l2,0 0,2 -2,0 0,-2z M18,44l2,0 0,2 -2,0 0,-2z M24,44l2,0 0,2 -2,0 0,-2z M28,44l2,0 0,2 -2,0 0,-2z M34,44l2,0 0,2 -2,0 0,-2z M36,44l2,0 0,2 -2,0 0,-2z M44,44l2,0 0,2 -2,0 0,-2z M50,44l2,0 0,2 -2,0 0,-2z M52,44l2,0 0,2 -2,0 0,-2z M60,44l2,0 0,2 -2,0 0,-2z M62,44l2,0 0,2 -2,0 0,-2z M64,44l2,0 0,2 -2,0 0,-2z M66,44l2,0 0,2 -2,0 0,-2z M74,44l2,0 0,2 -2,0 0,-2z M78,44l2,0 0,2 -2,0 0,-2z M86,44l2,0 0,2 -2,0 0,-2z M90,44l2,0 0,2 -2,0 0,-2z M96,44l2,0 0,2 -2,0 0,-2z M102,44l2,0 0,2 -2,0 0,-2z M104,44l2,0 0,2 -2,0 0,-2z M106,44l2,0 0,2 -2,0 0,-2z M108,44l2,0 0,2 -2,0 0,-2z M110,44l2,0 0,2 -2,0 0,-2z M0,46l2,0 0,2 -2,0 0,-2z M2,46l2,0 0,2 -2,0 0,-2z M4,46l2,0 0,2 -2,0 0,-2z M6,46l2,0 0,2 -2,0 0,-2z M18,46l2,0 0,2 -2,0 0,-2z M20,46l2,0 0,2 -2,0 0,-2z M28,46l2,0 0,2 -2,0 0,-2z M32,46l2,0 0,2 -2,0 0,-2z M36,46l2,0 0,2 -2,0 0,-2z M40,46l2,0 0,2 -2,0 0,-2z M44,46l2,0 0,2 -2,0 0,-2z M46,46l2,0 0,2 -2,0 0,-2z M50,46l2,0 0,2 -2,0 0,-2z M58,46l2,0 0,2 -2,0 0,-2z M60,46l2,0 0,2 -2,0 0,-2z M68,46l2,0 0,2 -2,0 0,-2z M70,46l2,0 0,2 -2,0 0,-2z M72,46l2,0 0,2 -2,0 0,-2z M80,46l2,0 0,2 -2,0 0,-2z M84,46l2,0 0,2 -2,0 0,-2z M86,46l2,0 0,2 -2,0 0,-2z M92,46l2,0 0,2 -2,0 0,-2z M100,46l2,0 0,2 -2,0 0,-2z M104,46l2,0 0,2 -2,0 0,-2z M106,46l2,0 0,2 -2,0 0,-2z M108,46l2,0 0,2 -2,0 0,-2z M0,48l2,0 0,2 -2,0 0,-2z M4,48l2,0 0,2 -2,0 0,-2z M8,48l2,0 0,2 -2,0 0,-2z M10,48l2,0 0,2 -2,0 0,-2z M12,48l2,0 0,2 -2,0 0,-2z M14,48l2,0 0,2 -2,0 0,-2z M16,48l2,0 0,2 -2,0 0,-2z M20,48l2,0 0,2 -2,0 0,-2z M26,48l2,0 0,2 -2,0 0,-2z M30,48l2,0 0,2 -2,0 0,-2z M36,48l2,0 0,2 -2,0 0,-2z M38,48l2,0 0,2 -2,0 0,-2z M40,48l2,0 0,2 -2,0 0,-2z M46,48l2,0 0,2 -2,0 0,-2z M48,48l2,0 0,2 -2,0 0,-2z M52,48l2,0 0,2 -2,0 0,-2z M58,48l2,0 0,2 -2,0 0,-2z M60,48l2,0 0,2 -2,0 0,-2z M62,48l2,0 0,2 -2,0 0,-2z M64,48l2,0 0,2 -2,0 0,-2z M68,48l2,0 0,2 -2,0 0,-2z M70,48l2,0 0,2 -2,0 0,-2z M72,48l2,0 0,2 -2,0 0,-2z M76,48l2,0 0,2 -2,0 0,-2z M86,48l2,0 0,2 -2,0 0,-2z M94,48l2,0 0,2 -2,0 0,-2z M102,48l2,0 0,2 -2,0 0,-2z M106,48l2,0 0,2 -2,0 0,-2z M108,48l2,0 0,2 -2,0 0,-2z M110,48l2,0 0,2 -2,0 0,-2z M0,50l2,0 0,2 -2,0 0,-2z M14,50l2,0 0,2 -2,0 0,-2z M18,50l2,0 0,2 -2,0 0,-2z M20,50l2,0 0,2 -2,0 0,-2z M28,50l2,0 0,2 -2,0 0,-2z M34,50l2,0 0,2 -2,0 0,-2z M36,50l2,0 0,2 -2,0 0,-2z M38,50l2,0 0,2 -2,0 0,-2z M40,50l2,0 0,2 -2,0 0,-2z M42,50l2,0 0,2 -2,0 0,-2z M44,50l2,0 0,2 -2,0 0,-2z M46,50l2,0 0,2 -2,0 0,-2z M48,50l2,0 0,2 -2,0 0,-2z M52,50l2,0 0,2 -2,0 0,-2z M54,50l2,0 0,2 -2,0 0,-2z M56,50l2,0 0,2 -2,0 0,-2z M60,50l2,0 0,2 -2,0 0,-2z M64,50l2,0 0,2 -2,0 0,-2z M72,50l2,0 0,2 -2,0 0,-2z M74,50l2,0 0,2 -2,0 0,-2z M78,50l2,0 0,2 -2,0 0,-2z M82,50l2,0 0,2 -2,0 0,-2z M84,50l2,0 0,2 -2,0 0,-2z M86,50l2,0 0,2 -2,0 0,-2z M94,50l2,0 0,2 -2,0 0,-2z M96,50l2,0 0,2 -2,0 0,-2z M98,50l2,0 0,2 -2,0 0,-2z M104,50l2,0 0,2 -2,0 0,-2z M0,52l2,0 0,2 -2,0 0,-2z M6,52l2,0 0,2 -2,0 0,-2z M8,52l2,0 0,2 -2,0 0,-2z M10,52l2,0 0,2 -2,0 0,-2z M12,52l2,0 0,2 -2,0 0,-2z M14,52l2,0 0,2 -2,0 0,-2z M16,52l2,0 0,2 -2,0 0,-2z M18,52l2,0 0,2 -2,0 0,-2z M20,52l2,0 0,2 -2,0 0,-2z M22,52l2,0 0,2 -2,0 0,-2z M26,52l2,0 0,2 -2,0 0,-2z M28,52l2,0 0,2 -2,0 0,-2z M30,52l2,0 0,2 -2,0 0,-2z M32,52l2,0 0,2 -2,0 0,-2z M36,52l2,0 0,2 -2,0 0,-2z M46,52l2,0 0,2 -2,0 0,-2z M48,52l2,0 0,2 -2,0 0,-2z M50,52l2,0 0,2 -2,0 0,-2z M52,52l2,0 0,2 -2,0 0,-2z M54,52l2,0 0,2 -2,0 0,-2z M56,52l2,0 0,2 -2,0 0,-2z M58,52l2,0 0,2 -2,0 0,-2z M60,52l2,0 0,2 -2,0 0,-2z M62,52l2,0 0,2 -2,0 0,-2z M64,52l2,0 0,2 -2,0 0,-2z M68,52l2,0 0,2 -2,0 0,-2z M72,52l2,0 0,2 -2,0 0,-2z M78,52l2,0 0,2 -2,0 0,-2z M84,52l2,0 0,2 -2,0 0,-2z M92,52l2,0 0,2 -2,0 0,-2z M94,52l2,0 0,2 -2,0 0,-2z M96,52l2,0 0,2 -2,0 0,-2z M98,52l2,0 0,2 -2,0 0,-2z M100,52l2,0 0,2 -2,0 0,-2z M102,52l2,0 0,2 -2,0 0,-2z M104,52l2,0 0,2 -2,0 0,-2z M106,52l2,0 0,2 -2,0 0,-2z M108,52l2,0 0,2 -2,0 0,-2z M110,52l2,0 0,2 -2,0 0,-2z M0,54l2,0 0,2 -2,0 0,-2z M2,54l2,0 0,2 -2,0 0,-2z M8,54l2,0 0,2 -2,0 0,-2z M16,54l2,0 0,2 -2,0 0,-2z M20,54l2,0 0,2 -2,0 0,-2z M24,54l2,0 0,2 -2,0 0,-2z M26,54l2,0 0,2 -2,0 0,-2z M28,54l2,0 0,2 -2,0 0,-2z M30,54l2,0 0,2 -2,0 0,-2z M32,54l2,0 0,2 -2,0 0,-2z M36,54l2,0 0,2 -2,0 0,-2z M40,54l2,0 0,2 -2,0 0,-2z M52,54l2,0 0,2 -2,0 0,-2z M60,54l2,0 0,2 -2,0 0,-2z M64,54l2,0 0,2 -2,0 0,-2z M66,54l2,0 0,2 -2,0 0,-2z M74,54l2,0 0,2 -2,0 0,-2z M76,54l2,0 0,2 -2,0 0,-2z M80,54l2,0 0,2 -2,0 0,-2z M90,54l2,0 0,2 -2,0 0,-2z M92,54l2,0 0,2 -2,0 0,-2z M94,54l2,0 0,2 -2,0 0,-2z M96,54l2,0 0,2 -2,0 0,-2z M104,54l2,0 0,2 -2,0 0,-2z M106,54l2,0 0,2 -2,0 0,-2z M108,54l2,0 0,2 -2,0 0,-2z M110,54l2,0 0,2 -2,0 0,-2z M0,56l2,0 0,2 -2,0 0,-2z M6,56l2,0 0,2 -2,0 0,-2z M8,56l2,0 0,2 -2,0 0,-2z M12,56l2,0 0,2 -2,0 0,-2z M16,56l2,0 0,2 -2,0 0,-2z M18,56l2,0 0,2 -2,0 0,-2z M26,56l2,0 0,2 -2,0 0,-2z M28,56l2,0 0,2 -2,0 0,-2z M32,56l2,0 0,2 -2,0 0,-2z M34,56l2,0 0,2 -2,0 0,-2z M36,56l2,0 0,2 -2,0 0,-2z M38,56l2,0 0,2 -2,0 0,-2z M40,56l2,0 0,2 -2,0 0,-2z M42,56l2,0 0,2 -2,0 0,-2z M44,56l2,0 0,2 -2,0 0,-2z M46,56l2,0 0,2 -2,0 0,-2z M52,56l2,0 0,2 -2,0 0,-2z M56,56l2,0 0,2 -2,0 0,-2z M60,56l2,0 0,2 -2,0 0,-2z M62,56l2,0 0,2 -2,0 0,-2z M70,56l2,0 0,2 -2,0 0,-2z M72,56l2,0 0,2 -2,0 0,-2z M76,56l2,0 0,2 -2,0 0,-2z M84,56l2,0 0,2 -2,0 0,-2z M86,56l2,0 0,2 -2,0 0,-2z M96,56l2,0 0,2 -2,0 0,-2z M100,56l2,0 0,2 -2,0 0,-2z M104,56l2,0 0,2 -2,0 0,-2z M106,56l2,0 0,2 -2,0 0,-2z M112,56l2,0 0,2 -2,0 0,-2z M2,58l2,0 0,2 -2,0 0,-2z M4,58l2,0 0,2 -2,0 0,-2z M6,58l2,0 0,2 -2,0 0,-2z M8,58l2,0 0,2 -2,0 0,-2z M16,58l2,0 0,2 -2,0 0,-2z M24,58l2,0 0,2 -2,0 0,-2z M30,58l2,0 0,2 -2,0 0,-2z M32,58l2,0 0,2 -2,0 0,-2z M34,58l2,0 0,2 -2,0 0,-2z M40,58l2,0 0,2 -2,0 0,-2z M46,58l2,0 0,2 -2,0 0,-2z M48,58l2,0 0,2 -2,0 0,-2z M50,58l2,0 0,2 -2,0 0,-2z M52,58l2,0 0,2 -2,0 0,-2z M60,58l2,0 0,2 -2,0 0,-2z M66,58l2,0 0,2 -2,0 0,-2z M82,58l2,0 0,2 -2,0 0,-2z M84,58l2,0 0,2 -2,0 0,-2z M96,58l2,0 0,2 -2,0 0,-2z M104,58l2,0 0,2 -2,0 0,-2z M112,58l2,0 0,2 -2,0 0,-2z M0,60l2,0 0,2 -2,0 0,-2z M4,60l2,0 0,2 -2,0 0,-2z M8,60l2,0 0,2 -2,0 0,-2z M10,60l2,0 0,2 -2,0 0,-2z M12,60l2,0 0,2 -2,0 0,-2z M14,60l2,0 0,2 -2,0 0,-2z M16,60l2,0 0,2 -2,0 0,-2z M20,60l2,0 0,2 -2,0 0,-2z M22,60l2,0 0,2 -2,0 0,-2z M26,60l2,0 0,2 -2,0 0,-2z M34,60l2,0 0,2 -2,0 0,-2z M36,60l2,0 0,2 -2,0 0,-2z M38,60l2,0 0,2 -2,0 0,-2z M44,60l2,0 0,2 -2,0 0,-2z M46,60l2,0 0,2 -2,0 0,-2z M48,60l2,0 0,2 -2,0 0,-2z M52,60l2,0 0,2 -2,0 0,-2z M54,60l2,0 0,2 -2,0 0,-2z M56,60l2,0 0,2 -2,0 0,-2z M58,60l2,0 0,2 -2,0 0,-2z M60,60l2,0 0,2 -2,0 0,-2z M62,60l2,0 0,2 -2,0 0,-2z M74,60l2,0 0,2 -2,0 0,-2z M76,60l2,0 0,2 -2,0 0,-2z M78,60l2,0 0,2 -2,0 0,-2z M80,60l2,0 0,2 -2,0 0,-2z M84,60l2,0 0,2 -2,0 0,-2z M96,60l2,0 0,2 -2,0 0,-2z M98,60l2,0 0,2 -2,0 0,-2z M100,60l2,0 0,2 -2,0 0,-2z M102,60l2,0 0,2 -2,0 0,-2z M104,60l2,0 0,2 -2,0 0,-2z M106,60l2,0 0,2 -2,0 0,-2z M108,60l2,0 0,2 -2,0 0,-2z M110,60l2,0 0,2 -2,0 0,-2z M6,62l2,0 0,2 -2,0 0,-2z M18,62l2,0 0,2 -2,0 0,-2z M22,62l2,0 0,2 -2,0 0,-2z M24,62l2,0 0,2 -2,0 0,-2z M28,62l2,0 0,2 -2,0 0,-2z M36,62l2,0 0,2 -2,0 0,-2z M38,62l2,0 0,2 -2,0 0,-2z M40,62l2,0 0,2 -2,0 0,-2z M54,62l2,0 0,2 -2,0 0,-2z M58,62l2,0 0,2 -2,0 0,-2z M62,62l2,0 0,2 -2,0 0,-2z M64,62l2,0 0,2 -2,0 0,-2z M66,62l2,0 0,2 -2,0 0,-2z M68,62l2,0 0,2 -2,0 0,-2z M72,62l2,0 0,2 -2,0 0,-2z M74,62l2,0 0,2 -2,0 0,-2z M76,62l2,0 0,2 -2,0 0,-2z M78,62l2,0 0,2 -2,0 0,-2z M88,62l2,0 0,2 -2,0 0,-2z M90,62l2,0 0,2 -2,0 0,-2z M92,62l2,0 0,2 -2,0 0,-2z M100,62l2,0 0,2 -2,0 0,-2z M106,62l2,0 0,2 -2,0 0,-2z M108,62l2,0 0,2 -2,0 0,-2z M110,62l2,0 0,2 -2,0 0,-2z M112,62l2,0 0,2 -2,0 0,-2z M4,64l2,0 0,2 -2,0 0,-2z M6,64l2,0 0,2 -2,0 0,-2z M8,64l2,0 0,2 -2,0 0,-2z M12,64l2,0 0,2 -2,0 0,-2z M14,64l2,0 0,2 -2,0 0,-2z M18,64l2,0 0,2 -2,0 0,-2z M20,64l2,0 0,2 -2,0 0,-2z M22,64l2,0 0,2 -2,0 0,-2z M28,64l2,0 0,2 -2,0 0,-2z M38,64l2,0 0,2 -2,0 0,-2z M42,64l2,0 0,2 -2,0 0,-2z M44,64l2,0 0,2 -2,0 0,-2z M46,64l2,0 0,2 -2,0 0,-2z M48,64l2,0 0,2 -2,0 0,-2z M50,64l2,0 0,2 -2,0 0,-2z M58,64l2,0 0,2 -2,0 0,-2z M62,64l2,0 0,2 -2,0 0,-2z M70,64l2,0 0,2 -2,0 0,-2z M74,64l2,0 0,2 -2,0 0,-2z M82,64l2,0 0,2 -2,0 0,-2z M86,64l2,0 0,2 -2,0 0,-2z M90,64l2,0 0,2 -2,0 0,-2z M98,64l2,0 0,2 -2,0 0,-2z M102,64l2,0 0,2 -2,0 0,-2z M112,64l2,0 0,2 -2,0 0,-2z M6,66l2,0 0,2 -2,0 0,-2z M8,66l2,0 0,2 -2,0 0,-2z M10,66l2,0 0,2 -2,0 0,-2z M20,66l2,0 0,2 -2,0 0,-2z M22,66l2,0 0,2 -2,0 0,-2z M28,66l2,0 0,2 -2,0 0,-2z M30,66l2,0 0,2 -2,0 0,-2z M36,66l2,0 0,2 -2,0 0,-2z M38,66l2,0 0,2 -2,0 0,-2z M44,66l2,0 0,2 -2,0 0,-2z M48,66l2,0 0,2 -2,0 0,-2z M52,66l2,0 0,2 -2,0 0,-2z M58,66l2,0 0,2 -2,0 0,-2z M60,66l2,0 0,2 -2,0 0,-2z M74,66l2,0 0,2 -2,0 0,-2z M78,66l2,0 0,2 -2,0 0,-2z M84,66l2,0 0,2 -2,0 0,-2z M88,66l2,0 0,2 -2,0 0,-2z M98,66l2,0 0,2 -2,0 0,-2z M100,66l2,0 0,2 -2,0 0,-2z M106,66l2,0 0,2 -2,0 0,-2z M108,66l2,0 0,2 -2,0 0,-2z M110,66l2,0 0,2 -2,0 0,-2z M112,66l2,0 0,2 -2,0 0,-2z M0,68l2,0 0,2 -2,0 0,-2z M2,68l2,0 0,2 -2,0 0,-2z M4,68l2,0 0,2 -2,0 0,-2z M8,68l2,0 0,2 -2,0 0,-2z M12,68l2,0 0,2 -2,0 0,-2z M14,68l2,0 0,2 -2,0 0,-2z M16,68l2,0 0,2 -2,0 0,-2z M22,68l2,0 0,2 -2,0 0,-2z M28,68l2,0 0,2 -2,0 0,-2z M34,68l2,0 0,2 -2,0 0,-2z M38,68l2,0 0,2 -2,0 0,-2z M40,68l2,0 0,2 -2,0 0,-2z M44,68l2,0 0,2 -2,0 0,-2z M46,68l2,0 0,2 -2,0 0,-2z M48,68l2,0 0,2 -2,0 0,-2z M52,68l2,0 0,2 -2,0 0,-2z M58,68l2,0 0,2 -2,0 0,-2z M60,68l2,0 0,2 -2,0 0,-2z M62,68l2,0 0,2 -2,0 0,-2z M68,68l2,0 0,2 -2,0 0,-2z M70,68l2,0 0,2 -2,0 0,-2z M78,68l2,0 0,2 -2,0 0,-2z M80,68l2,0 0,2 -2,0 0,-2z M82,68l2,0 0,2 -2,0 0,-2z M86,68l2,0 0,2 -2,0 0,-2z M88,68l2,0 0,2 -2,0 0,-2z M90,68l2,0 0,2 -2,0 0,-2z M96,68l2,0 0,2 -2,0 0,-2z M98,68l2,0 0,2 -2,0 0,-2z M104,68l2,0 0,2 -2,0 0,-2z M108,68l2,0 0,2 -2,0 0,-2z M112,68l2,0 0,2 -2,0 0,-2z M0,70l2,0 0,2 -2,0 0,-2z M2,70l2,0 0,2 -2,0 0,-2z M6,70l2,0 0,2 -2,0 0,-2z M8,70l2,0 0,2 -2,0 0,-2z M10,70l2,0 0,2 -2,0 0,-2z M14,70l2,0 0,2 -2,0 0,-2z M18,70l2,0 0,2 -2,0 0,-2z M24,70l2,0 0,2 -2,0 0,-2z M30,70l2,0 0,2 -2,0 0,-2z M34,70l2,0 0,2 -2,0 0,-2z M44,70l2,0 0,2 -2,0 0,-2z M48,70l2,0 0,2 -2,0 0,-2z M54,70l2,0 0,2 -2,0 0,-2z M56,70l2,0 0,2 -2,0 0,-2z M62,70l2,0 0,2 -2,0 0,-2z M64,70l2,0 0,2 -2,0 0,-2z M72,70l2,0 0,2 -2,0 0,-2z M74,70l2,0 0,2 -2,0 0,-2z M78,70l2,0 0,2 -2,0 0,-2z M80,70l2,0 0,2 -2,0 0,-2z M88,70l2,0 0,2 -2,0 0,-2z M90,70l2,0 0,2 -2,0 0,-2z M92,70l2,0 0,2 -2,0 0,-2z M106,70l2,0 0,2 -2,0 0,-2z M108,70l2,0 0,2 -2,0 0,-2z M0,72l2,0 0,2 -2,0 0,-2z M4,72l2,0 0,2 -2,0 0,-2z M6,72l2,0 0,2 -2,0 0,-2z M12,72l2,0 0,2 -2,0 0,-2z M14,72l2,0 0,2 -2,0 0,-2z M18,72l2,0 0,2 -2,0 0,-2z M20,72l2,0 0,2 -2,0 0,-2z M22,72l2,0 0,2 -2,0 0,-2z M24,72l2,0 0,2 -2,0 0,-2z M26,72l2,0 0,2 -2,0 0,-2z M28,72l2,0 0,2 -2,0 0,-2z M30,72l2,0 0,2 -2,0 0,-2z M32,72l2,0 0,2 -2,0 0,-2z M42,72l2,0 0,2 -2,0 0,-2z M44,72l2,0 0,2 -2,0 0,-2z M46,72l2,0 0,2 -2,0 0,-2z M54,72l2,0 0,2 -2,0 0,-2z M58,72l2,0 0,2 -2,0 0,-2z M60,72l2,0 0,2 -2,0 0,-2z M66,72l2,0 0,2 -2,0 0,-2z M70,72l2,0 0,2 -2,0 0,-2z M72,72l2,0 0,2 -2,0 0,-2z M76,72l2,0 0,2 -2,0 0,-2z M82,72l2,0 0,2 -2,0 0,-2z M84,72l2,0 0,2 -2,0 0,-2z M86,72l2,0 0,2 -2,0 0,-2z M90,72l2,0 0,2 -2,0 0,-2z M92,72l2,0 0,2 -2,0 0,-2z M96,72l2,0 0,2 -2,0 0,-2z M102,72l2,0 0,2 -2,0 0,-2z M108,72l2,0 0,2 -2,0 0,-2z M2,74l2,0 0,2 -2,0 0,-2z M8,74l2,0 0,2 -2,0 0,-2z M14,74l2,0 0,2 -2,0 0,-2z M16,74l2,0 0,2 -2,0 0,-2z M18,74l2,0 0,2 -2,0 0,-2z M20,74l2,0 0,2 -2,0 0,-2z M22,74l2,0 0,2 -2,0 0,-2z M24,74l2,0 0,2 -2,0 0,-2z M30,74l2,0 0,2 -2,0 0,-2z M32,74l2,0 0,2 -2,0 0,-2z M34,74l2,0 0,2 -2,0 0,-2z M38,74l2,0 0,2 -2,0 0,-2z M40,74l2,0 0,2 -2,0 0,-2z M42,74l2,0 0,2 -2,0 0,-2z M44,74l2,0 0,2 -2,0 0,-2z M48,74l2,0 0,2 -2,0 0,-2z M52,74l2,0 0,2 -2,0 0,-2z M56,74l2,0 0,2 -2,0 0,-2z M60,74l2,0 0,2 -2,0 0,-2z M62,74l2,0 0,2 -2,0 0,-2z M64,74l2,0 0,2 -2,0 0,-2z M72,74l2,0 0,2 -2,0 0,-2z M74,74l2,0 0,2 -2,0 0,-2z M82,74l2,0 0,2 -2,0 0,-2z M84,74l2,0 0,2 -2,0 0,-2z M88,74l2,0 0,2 -2,0 0,-2z M94,74l2,0 0,2 -2,0 0,-2z M96,74l2,0 0,2 -2,0 0,-2z M100,74l2,0 0,2 -2,0 0,-2z M106,74l2,0 0,2 -2,0 0,-2z M112,74l2,0 0,2 -2,0 0,-2z M0,76l2,0 0,2 -2,0 0,-2z M2,76l2,0 0,2 -2,0 0,-2z M4,76l2,0 0,2 -2,0 0,-2z M6,76l2,0 0,2 -2,0 0,-2z M8,76l2,0 0,2 -2,0 0,-2z M12,76l2,0 0,2 -2,0 0,-2z M20,76l2,0 0,2 -2,0 0,-2z M24,76l2,0 0,2 -2,0 0,-2z M30,76l2,0 0,2 -2,0 0,-2z M32,76l2,0 0,2 -2,0 0,-2z M34,76l2,0 0,2 -2,0 0,-2z M42,76l2,0 0,2 -2,0 0,-2z M44,76l2,0 0,2 -2,0 0,-2z M46,76l2,0 0,2 -2,0 0,-2z M48,76l2,0 0,2 -2,0 0,-2z M54,76l2,0 0,2 -2,0 0,-2z M56,76l2,0 0,2 -2,0 0,-2z M58,76l2,0 0,2 -2,0 0,-2z M60,76l2,0 0,2 -2,0 0,-2z M64,76l2,0 0,2 -2,0 0,-2z M66,76l2,0 0,2 -2,0 0,-2z M68,76l2,0 0,2 -2,0 0,-2z M74,76l2,0 0,2 -2,0 0,-2z M78,76l2,0 0,2 -2,0 0,-2z M80,76l2,0 0,2 -2,0 0,-2z M82,76l2,0 0,2 -2,0 0,-2z M86,76l2,0 0,2 -2,0 0,-2z M88,76l2,0 0,2 -2,0 0,-2z M90,76l2,0 0,2 -2,0 0,-2z M92,76l2,0 0,2 -2,0 0,-2z M96,76l2,0 0,2 -2,0 0,-2z M98,76l2,0 0,2 -2,0 0,-2z M102,76l2,0 0,2 -2,0 0,-2z M104,76l2,0 0,2 -2,0 0,-2z M108,76l2,0 0,2 -2,0 0,-2z M110,76l2,0 0,2 -2,0 0,-2z M2,78l2,0 0,2 -2,0 0,-2z M4,78l2,0 0,2 -2,0 0,-2z M6,78l2,0 0,2 -2,0 0,-2z M8,78l2,0 0,2 -2,0 0,-2z M14,78l2,0 0,2 -2,0 0,-2z M18,78l2,0 0,2 -2,0 0,-2z M24,78l2,0 0,2 -2,0 0,-2z M28,78l2,0 0,2 -2,0 0,-2z M36,78l2,0 0,2 -2,0 0,-2z M38,78l2,0 0,2 -2,0 0,-2z M44,78l2,0 0,2 -2,0 0,-2z M52,78l2,0 0,2 -2,0 0,-2z M56,78l2,0 0,2 -2,0 0,-2z M60,78l2,0 0,2 -2,0 0,-2z M66,78l2,0 0,2 -2,0 0,-2z M72,78l2,0 0,2 -2,0 0,-2z M74,78l2,0 0,2 -2,0 0,-2z M76,78l2,0 0,2 -2,0 0,-2z M78,78l2,0 0,2 -2,0 0,-2z M90,78l2,0 0,2 -2,0 0,-2z M94,78l2,0 0,2 -2,0 0,-2z M98,78l2,0 0,2 -2,0 0,-2z M102,78l2,0 0,2 -2,0 0,-2z M106,78l2,0 0,2 -2,0 0,-2z M108,78l2,0 0,2 -2,0 0,-2z M0,80l2,0 0,2 -2,0 0,-2z M2,80l2,0 0,2 -2,0 0,-2z M12,80l2,0 0,2 -2,0 0,-2z M20,80l2,0 0,2 -2,0 0,-2z M30,80l2,0 0,2 -2,0 0,-2z M34,80l2,0 0,2 -2,0 0,-2z M38,80l2,0 0,2 -2,0 0,-2z M48,80l2,0 0,2 -2,0 0,-2z M54,80l2,0 0,2 -2,0 0,-2z M56,80l2,0 0,2 -2,0 0,-2z M58,80l2,0 0,2 -2,0 0,-2z M62,80l2,0 0,2 -2,0 0,-2z M70,80l2,0 0,2 -2,0 0,-2z M72,80l2,0 0,2 -2,0 0,-2z M76,80l2,0 0,2 -2,0 0,-2z M80,80l2,0 0,2 -2,0 0,-2z M86,80l2,0 0,2 -2,0 0,-2z M98,80l2,0 0,2 -2,0 0,-2z M100,80l2,0 0,2 -2,0 0,-2z M102,80l2,0 0,2 -2,0 0,-2z M104,80l2,0 0,2 -2,0 0,-2z M110,80l2,0 0,2 -2,0 0,-2z M2,82l2,0 0,2 -2,0 0,-2z M4,82l2,0 0,2 -2,0 0,-2z M6,82l2,0 0,2 -2,0 0,-2z M10,82l2,0 0,2 -2,0 0,-2z M18,82l2,0 0,2 -2,0 0,-2z M22,82l2,0 0,2 -2,0 0,-2z M26,82l2,0 0,2 -2,0 0,-2z M34,82l2,0 0,2 -2,0 0,-2z M42,82l2,0 0,2 -2,0 0,-2z M44,82l2,0 0,2 -2,0 0,-2z M46,82l2,0 0,2 -2,0 0,-2z M48,82l2,0 0,2 -2,0 0,-2z M52,82l2,0 0,2 -2,0 0,-2z M62,82l2,0 0,2 -2,0 0,-2z M74,82l2,0 0,2 -2,0 0,-2z M76,82l2,0 0,2 -2,0 0,-2z M78,82l2,0 0,2 -2,0 0,-2z M80,82l2,0 0,2 -2,0 0,-2z M82,82l2,0 0,2 -2,0 0,-2z M84,82l2,0 0,2 -2,0 0,-2z M86,82l2,0 0,2 -2,0 0,-2z M94,82l2,0 0,2 -2,0 0,-2z M96,82l2,0 0,2 -2,0 0,-2z M100,82l2,0 0,2 -2,0 0,-2z M106,82l2,0 0,2 -2,0 0,-2z M108,82l2,0 0,2 -2,0 0,-2z M110,82l2,0 0,2 -2,0 0,-2z M112,82l2,0 0,2 -2,0 0,-2z M0,84l2,0 0,2 -2,0 0,-2z M6,84l2,0 0,2 -2,0 0,-2z M12,84l2,0 0,2 -2,0 0,-2z M14,84l2,0 0,2 -2,0 0,-2z M18,84l2,0 0,2 -2,0 0,-2z M20,84l2,0 0,2 -2,0 0,-2z M26,84l2,0 0,2 -2,0 0,-2z M28,84l2,0 0,2 -2,0 0,-2z M30,84l2,0 0,2 -2,0 0,-2z M34,84l2,0 0,2 -2,0 0,-2z M40,84l2,0 0,2 -2,0 0,-2z M42,84l2,0 0,2 -2,0 0,-2z M48,84l2,0 0,2 -2,0 0,-2z M50,84l2,0 0,2 -2,0 0,-2z M52,84l2,0 0,2 -2,0 0,-2z M60,84l2,0 0,2 -2,0 0,-2z M64,84l2,0 0,2 -2,0 0,-2z M66,84l2,0 0,2 -2,0 0,-2z M68,84l2,0 0,2 -2,0 0,-2z M72,84l2,0 0,2 -2,0 0,-2z M80,84l2,0 0,2 -2,0 0,-2z M82,84l2,0 0,2 -2,0 0,-2z M84,84l2,0 0,2 -2,0 0,-2z M86,84l2,0 0,2 -2,0 0,-2z M88,84l2,0 0,2 -2,0 0,-2z M92,84l2,0 0,2 -2,0 0,-2z M98,84l2,0 0,2 -2,0 0,-2z M102,84l2,0 0,2 -2,0 0,-2z M0,86l2,0 0,2 -2,0 0,-2z M2,86l2,0 0,2 -2,0 0,-2z M8,86l2,0 0,2 -2,0 0,-2z M14,86l2,0 0,2 -2,0 0,-2z M16,86l2,0 0,2 -2,0 0,-2z M20,86l2,0 0,2 -2,0 0,-2z M24,86l2,0 0,2 -2,0 0,-2z M26,86l2,0 0,2 -2,0 0,-2z M28,86l2,0 0,2 -2,0 0,-2z M30,86l2,0 0,2 -2,0 0,-2z M32,86l2,0 0,2 -2,0 0,-2z M36,86l2,0 0,2 -2,0 0,-2z M42,86l2,0 0,2 -2,0 0,-2z M46,86l2,0 0,2 -2,0 0,-2z M48,86l2,0 0,2 -2,0 0,-2z M52,86l2,0 0,2 -2,0 0,-2z M54,86l2,0 0,2 -2,0 0,-2z M58,86l2,0 0,2 -2,0 0,-2z M62,86l2,0 0,2 -2,0 0,-2z M66,86l2,0 0,2 -2,0 0,-2z M68,86l2,0 0,2 -2,0 0,-2z M70,86l2,0 0,2 -2,0 0,-2z M72,86l2,0 0,2 -2,0 0,-2z M74,86l2,0 0,2 -2,0 0,-2z M76,86l2,0 0,2 -2,0 0,-2z M80,86l2,0 0,2 -2,0 0,-2z M82,86l2,0 0,2 -2,0 0,-2z M86,86l2,0 0,2 -2,0 0,-2z M88,86l2,0 0,2 -2,0 0,-2z M90,86l2,0 0,2 -2,0 0,-2z M92,86l2,0 0,2 -2,0 0,-2z M94,86l2,0 0,2 -2,0 0,-2z M100,86l2,0 0,2 -2,0 0,-2z M106,86l2,0 0,2 -2,0 0,-2z M108,86l2,0 0,2 -2,0 0,-2z M110,86l2,0 0,2 -2,0 0,-2z M2,88l2,0 0,2 -2,0 0,-2z M6,88l2,0 0,2 -2,0 0,-2z M10,88l2,0 0,2 -2,0 0,-2z M12,88l2,0 0,2 -2,0 0,-2z M16,88l2,0 0,2 -2,0 0,-2z M20,88l2,0 0,2 -2,0 0,-2z M22,88l2,0 0,2 -2,0 0,-2z M24,88l2,0 0,2 -2,0 0,-2z M28,88l2,0 0,2 -2,0 0,-2z M30,88l2,0 0,2 -2,0 0,-2z M32,88l2,0 0,2 -2,0 0,-2z M34,88l2,0 0,2 -2,0 0,-2z M42,88l2,0 0,2 -2,0 0,-2z M44,88l2,0 0,2 -2,0 0,-2z M46,88l2,0 0,2 -2,0 0,-2z M48,88l2,0 0,2 -2,0 0,-2z M50,88l2,0 0,2 -2,0 0,-2z M52,88l2,0 0,2 -2,0 0,-2z M56,88l2,0 0,2 -2,0 0,-2z M60,88l2,0 0,2 -2,0 0,-2z M66,88l2,0 0,2 -2,0 0,-2z M70,88l2,0 0,2 -2,0 0,-2z M72,88l2,0 0,2 -2,0 0,-2z M78,88l2,0 0,2 -2,0 0,-2z M84,88l2,0 0,2 -2,0 0,-2z M86,88l2,0 0,2 -2,0 0,-2z M90,88l2,0 0,2 -2,0 0,-2z M92,88l2,0 0,2 -2,0 0,-2z M100,88l2,0 0,2 -2,0 0,-2z M108,88l2,0 0,2 -2,0 0,-2z M110,88l2,0 0,2 -2,0 0,-2z M4,90l2,0 0,2 -2,0 0,-2z M6,90l2,0 0,2 -2,0 0,-2z M10,90l2,0 0,2 -2,0 0,-2z M16,90l2,0 0,2 -2,0 0,-2z M18,90l2,0 0,2 -2,0 0,-2z M22,90l2,0 0,2 -2,0 0,-2z M32,90l2,0 0,2 -2,0 0,-2z M40,90l2,0 0,2 -2,0 0,-2z M42,90l2,0 0,2 -2,0 0,-2z M44,90l2,0 0,2 -2,0 0,-2z M46,90l2,0 0,2 -2,0 0,-2z M48,90l2,0 0,2 -2,0 0,-2z M52,90l2,0 0,2 -2,0 0,-2z M58,90l2,0 0,2 -2,0 0,-2z M60,90l2,0 0,2 -2,0 0,-2z M62,90l2,0 0,2 -2,0 0,-2z M72,90l2,0 0,2 -2,0 0,-2z M74,90l2,0 0,2 -2,0 0,-2z M80,90l2,0 0,2 -2,0 0,-2z M82,90l2,0 0,2 -2,0 0,-2z M84,90l2,0 0,2 -2,0 0,-2z M86,90l2,0 0,2 -2,0 0,-2z M96,90l2,0 0,2 -2,0 0,-2z M98,90l2,0 0,2 -2,0 0,-2z M108,90l2,0 0,2 -2,0 0,-2z M112,90l2,0 0,2 -2,0 0,-2z M0,92l2,0 0,2 -2,0 0,-2z M4,92l2,0 0,2 -2,0 0,-2z M10,92l2,0 0,2 -2,0 0,-2z M12,92l2,0 0,2 -2,0 0,-2z M24,92l2,0 0,2 -2,0 0,-2z M26,92l2,0 0,2 -2,0 0,-2z M30,92l2,0 0,2 -2,0 0,-2z M32,92l2,0 0,2 -2,0 0,-2z M36,92l2,0 0,2 -2,0 0,-2z M44,92l2,0 0,2 -2,0 0,-2z M50,92l2,0 0,2 -2,0 0,-2z M60,92l2,0 0,2 -2,0 0,-2z M66,92l2,0 0,2 -2,0 0,-2z M70,92l2,0 0,2 -2,0 0,-2z M74,92l2,0 0,2 -2,0 0,-2z M78,92l2,0 0,2 -2,0 0,-2z M88,92l2,0 0,2 -2,0 0,-2z M90,92l2,0 0,2 -2,0 0,-2z M92,92l2,0 0,2 -2,0 0,-2z M94,92l2,0 0,2 -2,0 0,-2z M96,92l2,0 0,2 -2,0 0,-2z M98,92l2,0 0,2 -2,0 0,-2z M102,92l2,0 0,2 -2,0 0,-2z M106,92l2,0 0,2 -2,0 0,-2z M110,92l2,0 0,2 -2,0 0,-2z M0,94l2,0 0,2 -2,0 0,-2z M2,94l2,0 0,2 -2,0 0,-2z M4,94l2,0 0,2 -2,0 0,-2z M6,94l2,0 0,2 -2,0 0,-2z M8,94l2,0 0,2 -2,0 0,-2z M14,94l2,0 0,2 -2,0 0,-2z M18,94l2,0 0,2 -2,0 0,-2z M20,94l2,0 0,2 -2,0 0,-2z M22,94l2,0 0,2 -2,0 0,-2z M24,94l2,0 0,2 -2,0 0,-2z M28,94l2,0 0,2 -2,0 0,-2z M30,94l2,0 0,2 -2,0 0,-2z M32,94l2,0 0,2 -2,0 0,-2z M34,94l2,0 0,2 -2,0 0,-2z M44,94l2,0 0,2 -2,0 0,-2z M48,94l2,0 0,2 -2,0 0,-2z M52,94l2,0 0,2 -2,0 0,-2z M54,94l2,0 0,2 -2,0 0,-2z M56,94l2,0 0,2 -2,0 0,-2z M58,94l2,0 0,2 -2,0 0,-2z M60,94l2,0 0,2 -2,0 0,-2z M68,94l2,0 0,2 -2,0 0,-2z M70,94l2,0 0,2 -2,0 0,-2z M72,94l2,0 0,2 -2,0 0,-2z M82,94l2,0 0,2 -2,0 0,-2z M86,94l2,0 0,2 -2,0 0,-2z M88,94l2,0 0,2 -2,0 0,-2z M90,94l2,0 0,2 -2,0 0,-2z M94,94l2,0 0,2 -2,0 0,-2z M104,94l2,0 0,2 -2,0 0,-2z M106,94l2,0 0,2 -2,0 0,-2z M108,94l2,0 0,2 -2,0 0,-2z M112,94l2,0 0,2 -2,0 0,-2z M12,96l2,0 0,2 -2,0 0,-2z M14,96l2,0 0,2 -2,0 0,-2z M24,96l2,0 0,2 -2,0 0,-2z M28,96l2,0 0,2 -2,0 0,-2z M30,96l2,0 0,2 -2,0 0,-2z M32,96l2,0 0,2 -2,0 0,-2z M34,96l2,0 0,2 -2,0 0,-2z M38,96l2,0 0,2 -2,0 0,-2z M40,96l2,0 0,2 -2,0 0,-2z M44,96l2,0 0,2 -2,0 0,-2z M52,96l2,0 0,2 -2,0 0,-2z M54,96l2,0 0,2 -2,0 0,-2z M56,96l2,0 0,2 -2,0 0,-2z M58,96l2,0 0,2 -2,0 0,-2z M60,96l2,0 0,2 -2,0 0,-2z M62,96l2,0 0,2 -2,0 0,-2z M66,96l2,0 0,2 -2,0 0,-2z M68,96l2,0 0,2 -2,0 0,-2z M70,96l2,0 0,2 -2,0 0,-2z M72,96l2,0 0,2 -2,0 0,-2z M76,96l2,0 0,2 -2,0 0,-2z M82,96l2,0 0,2 -2,0 0,-2z M84,96l2,0 0,2 -2,0 0,-2z M90,96l2,0 0,2 -2,0 0,-2z M96,96l2,0 0,2 -2,0 0,-2z M98,96l2,0 0,2 -2,0 0,-2z M100,96l2,0 0,2 -2,0 0,-2z M102,96l2,0 0,2 -2,0 0,-2z M104,96l2,0 0,2 -2,0 0,-2z M112,96l2,0 0,2 -2,0 0,-2z M16,98l2,0 0,2 -2,0 0,-2z M20,98l2,0 0,2 -2,0 0,-2z M24,98l2,0 0,2 -2,0 0,-2z M28,98l2,0 0,2 -2,0 0,-2z M30,98l2,0 0,2 -2,0 0,-2z M34,98l2,0 0,2 -2,0 0,-2z M36,98l2,0 0,2 -2,0 0,-2z M38,98l2,0 0,2 -2,0 0,-2z M40,98l2,0 0,2 -2,0 0,-2z M42,98l2,0 0,2 -2,0 0,-2z M44,98l2,0 0,2 -2,0 0,-2z M46,98l2,0 0,2 -2,0 0,-2z M48,98l2,0 0,2 -2,0 0,-2z M52,98l2,0 0,2 -2,0 0,-2z M60,98l2,0 0,2 -2,0 0,-2z M64,98l2,0 0,2 -2,0 0,-2z M68,98l2,0 0,2 -2,0 0,-2z M72,98l2,0 0,2 -2,0 0,-2z M74,98l2,0 0,2 -2,0 0,-2z M78,98l2,0 0,2 -2,0 0,-2z M80,98l2,0 0,2 -2,0 0,-2z M82,98l2,0 0,2 -2,0 0,-2z M84,98l2,0 0,2 -2,0 0,-2z M86,98l2,0 0,2 -2,0 0,-2z M88,98l2,0 0,2 -2,0 0,-2z M94,98l2,0 0,2 -2,0 0,-2z M96,98l2,0 0,2 -2,0 0,-2z M104,98l2,0 0,2 -2,0 0,-2z M106,98l2,0 0,2 -2,0 0,-2z M0,100l2,0 0,2 -2,0 0,-2z M2,100l2,0 0,2 -2,0 0,-2z M4,100l2,0 0,2 -2,0 0,-2z M6,100l2,0 0,2 -2,0 0,-2z M8,100l2,0 0,2 -2,0 0,-2z M10,100l2,0 0,2 -2,0 0,-2z M12,100l2,0 0,2 -2,0 0,-2z M24,100l2,0 0,2 -2,0 0,-2z M28,100l2,0 0,2 -2,0 0,-2z M30,100l2,0 0,2 -2,0 0,-2z M36,100l2,0 0,2 -2,0 0,-2z M38,100l2,0 0,2 -2,0 0,-2z M40,100l2,0 0,2 -2,0 0,-2z M48,100l2,0 0,2 -2,0 0,-2z M50,100l2,0 0,2 -2,0 0,-2z M52,100l2,0 0,2 -2,0 0,-2z M56,100l2,0 0,2 -2,0 0,-2z M60,100l2,0 0,2 -2,0 0,-2z M62,100l2,0 0,2 -2,0 0,-2z M64,100l2,0 0,2 -2,0 0,-2z M66,100l2,0 0,2 -2,0 0,-2z M70,100l2,0 0,2 -2,0 0,-2z M72,100l2,0 0,2 -2,0 0,-2z M78,100l2,0 0,2 -2,0 0,-2z M80,100l2,0 0,2 -2,0 0,-2z M84,100l2,0 0,2 -2,0 0,-2z M96,100l2,0 0,2 -2,0 0,-2z M100,100l2,0 0,2 -2,0 0,-2z M104,100l2,0 0,2 -2,0 0,-2z M110,100l2,0 0,2 -2,0 0,-2z M0,102l2,0 0,2 -2,0 0,-2z M12,102l2,0 0,2 -2,0 0,-2z M16,102l2,0 0,2 -2,0 0,-2z M20,102l2,0 0,2 -2,0 0,-2z M22,102l2,0 0,2 -2,0 0,-2z M24,102l2,0 0,2 -2,0 0,-2z M26,102l2,0 0,2 -2,0 0,-2z M32,102l2,0 0,2 -2,0 0,-2z M44,102l2,0 0,2 -2,0 0,-2z M46,102l2,0 0,2 -2,0 0,-2z M48,102l2,0 0,2 -2,0 0,-2z M52,102l2,0 0,2 -2,0 0,-2z M60,102l2,0 0,2 -2,0 0,-2z M62,102l2,0 0,2 -2,0 0,-2z M64,102l2,0 0,2 -2,0 0,-2z M70,102l2,0 0,2 -2,0 0,-2z M72,102l2,0 0,2 -2,0 0,-2z M78,102l2,0 0,2 -2,0 0,-2z M80,102l2,0 0,2 -2,0 0,-2z M82,102l2,0 0,2 -2,0 0,-2z M84,102l2,0 0,2 -2,0 0,-2z M92,102l2,0 0,2 -2,0 0,-2z M96,102l2,0 0,2 -2,0 0,-2z M104,102l2,0 0,2 -2,0 0,-2z M108,102l2,0 0,2 -2,0 0,-2z M112,102l2,0 0,2 -2,0 0,-2z M0,104l2,0 0,2 -2,0 0,-2z M4,104l2,0 0,2 -2,0 0,-2z M6,104l2,0 0,2 -2,0 0,-2z M8,104l2,0 0,2 -2,0 0,-2z M12,104l2,0 0,2 -2,0 0,-2z M16,104l2,0 0,2 -2,0 0,-2z M18,104l2,0 0,2 -2,0 0,-2z M22,104l2,0 0,2 -2,0 0,-2z M26,104l2,0 0,2 -2,0 0,-2z M30,104l2,0 0,2 -2,0 0,-2z M36,104l2,0 0,2 -2,0 0,-2z M44,104l2,0 0,2 -2,0 0,-2z M48,104l2,0 0,2 -2,0 0,-2z M52,104l2,0 0,2 -2,0 0,-2z M54,104l2,0 0,2 -2,0 0,-2z M56,104l2,0 0,2 -2,0 0,-2z M58,104l2,0 0,2 -2,0 0,-2z M60,104l2,0 0,2 -2,0 0,-2z M72,104l2,0 0,2 -2,0 0,-2z M76,104l2,0 0,2 -2,0 0,-2z M84,104l2,0 0,2 -2,0 0,-2z M86,104l2,0 0,2 -2,0 0,-2z M90,104l2,0 0,2 -2,0 0,-2z M92,104l2,0 0,2 -2,0 0,-2z M96,104l2,0 0,2 -2,0 0,-2z M98,104l2,0 0,2 -2,0 0,-2z M100,104l2,0 0,2 -2,0 0,-2z M102,104l2,0 0,2 -2,0 0,-2z M104,104l2,0 0,2 -2,0 0,-2z M106,104l2,0 0,2 -2,0 0,-2z M0,106l2,0 0,2 -2,0 0,-2z M4,106l2,0 0,2 -2,0 0,-2z M6,106l2,0 0,2 -2,0 0,-2z M8,106l2,0 0,2 -2,0 0,-2z M12,106l2,0 0,2 -2,0 0,-2z M16,106l2,0 0,2 -2,0 0,-2z M20,106l2,0 0,2 -2,0 0,-2z M22,106l2,0 0,2 -2,0 0,-2z M24,106l2,0 0,2 -2,0 0,-2z M26,106l2,0 0,2 -2,0 0,-2z M34,106l2,0 0,2 -2,0 0,-2z M38,106l2,0 0,2 -2,0 0,-2z M44,106l2,0 0,2 -2,0 0,-2z M46,106l2,0 0,2 -2,0 0,-2z M50,106l2,0 0,2 -2,0 0,-2z M52,106l2,0 0,2 -2,0 0,-2z M56,106l2,0 0,2 -2,0 0,-2z M60,106l2,0 0,2 -2,0 0,-2z M62,106l2,0 0,2 -2,0 0,-2z M64,106l2,0 0,2 -2,0 0,-2z M70,106l2,0 0,2 -2,0 0,-2z M72,106l2,0 0,2 -2,0 0,-2z M78,106l2,0 0,2 -2,0 0,-2z M80,106l2,0 0,2 -2,0 0,-2z M84,106l2,0 0,2 -2,0 0,-2z M86,106l2,0 0,2 -2,0 0,-2z M94,106l2,0 0,2 -2,0 0,-2z M96,106l2,0 0,2 -2,0 0,-2z M98,106l2,0 0,2 -2,0 0,-2z M102,106l2,0 0,2 -2,0 0,-2z M104,106l2,0 0,2 -2,0 0,-2z M108,106l2,0 0,2 -2,0 0,-2z M0,108l2,0 0,2 -2,0 0,-2z M4,108l2,0 0,2 -2,0 0,-2z M6,108l2,0 0,2 -2,0 0,-2z M8,108l2,0 0,2 -2,0 0,-2z M12,108l2,0 0,2 -2,0 0,-2z M16,108l2,0 0,2 -2,0 0,-2z M18,108l2,0 0,2 -2,0 0,-2z M28,108l2,0 0,2 -2,0 0,-2z M32,108l2,0 0,2 -2,0 0,-2z M34,108l2,0 0,2 -2,0 0,-2z M36,108l2,0 0,2 -2,0 0,-2z M38,108l2,0 0,2 -2,0 0,-2z M44,108l2,0 0,2 -2,0 0,-2z M50,108l2,0 0,2 -2,0 0,-2z M54,108l2,0 0,2 -2,0 0,-2z M62,108l2,0 0,2 -2,0 0,-2z M66,108l2,0 0,2 -2,0 0,-2z M72,108l2,0 0,2 -2,0 0,-2z M74,108l2,0 0,2 -2,0 0,-2z M76,108l2,0 0,2 -2,0 0,-2z M78,108l2,0 0,2 -2,0 0,-2z M80,108l2,0 0,2 -2,0 0,-2z M84,108l2,0 0,2 -2,0 0,-2z M88,108l2,0 0,2 -2,0 0,-2z M90,108l2,0 0,2 -2,0 0,-2z M92,108l2,0 0,2 -2,0 0,-2z M94,108l2,0 0,2 -2,0 0,-2z M96,108l2,0 0,2 -2,0 0,-2z M98,108l2,0 0,2 -2,0 0,-2z M100,108l2,0 0,2 -2,0 0,-2z M106,108l2,0 0,2 -2,0 0,-2z M108,108l2,0 0,2 -2,0 0,-2z M0,110l2,0 0,2 -2,0 0,-2z M12,110l2,0 0,2 -2,0 0,-2z M18,110l2,0 0,2 -2,0 0,-2z M30,110l2,0 0,2 -2,0 0,-2z M36,110l2,0 0,2 -2,0 0,-2z M38,110l2,0 0,2 -2,0 0,-2z M40,110l2,0 0,2 -2,0 0,-2z M46,110l2,0 0,2 -2,0 0,-2z M56,110l2,0 0,2 -2,0 0,-2z M58,110l2,0 0,2 -2,0 0,-2z M60,110l2,0 0,2 -2,0 0,-2z M68,110l2,0 0,2 -2,0 0,-2z M70,110l2,0 0,2 -2,0 0,-2z M80,110l2,0 0,2 -2,0 0,-2z M84,110l2,0 0,2 -2,0 0,-2z M90,110l2,0 0,2 -2,0 0,-2z M92,110l2,0 0,2 -2,0 0,-2z M94,110l2,0 0,2 -2,0 0,-2z M96,110l2,0 0,2 -2,0 0,-2z M102,110l2,0 0,2 -2,0 0,-2z M104,110l2,0 0,2 -2,0 0,-2z M106,110l2,0 0,2 -2,0 0,-2z M108,110l2,0 0,2 -2,0 0,-2z M0,112l2,0 0,2 -2,0 0,-2z M2,112l2,0 0,2 -2,0 0,-2z M4,112l2,0 0,2 -2,0 0,-2z M6,112l2,0 0,2 -2,0 0,-2z M8,112l2,0 0,2 -2,0 0,-2z M10,112l2,0 0,2 -2,0 0,-2z M12,112l2,0 0,2 -2,0 0,-2z M16,112l2,0 0,2 -2,0 0,-2z M22,112l2,0 0,2 -2,0 0,-2z M28,112l2,0 0,2 -2,0 0,-2z M30,112l2,0 0,2 -2,0 0,-2z M42,112l2,0 0,2 -2,0 0,-2z M48,112l2,0 0,2 -2,0 0,-2z M50,112l2,0 0,2 -2,0 0,-2z M58,112l2,0 0,2 -2,0 0,-2z M60,112l2,0 0,2 -2,0 0,-2z M62,112l2,0 0,2 -2,0 0,-2z M70,112l2,0 0,2 -2,0 0,-2z M72,112l2,0 0,2 -2,0 0,-2z M74,112l2,0 0,2 -2,0 0,-2z M78,112l2,0 0,2 -2,0 0,-2z M84,112l2,0 0,2 -2,0 0,-2z M86,112l2,0 0,2 -2,0 0,-2z M90,112l2,0 0,2 -2,0 0,-2z M94,112l2,0 0,2 -2,0 0,-2z M98,112l2,0 0,2 -2,0 0,-2z M100,112l2,0 0,2 -2,0 0,-2z M102,112l2,0 0,2 -2,0 0,-2z M104,112l2,0 0,2 -2,0 0,-2z M106,112l2,0 0,2 -2,0 0,-2z M110,112l2,0 0,2 -2,0 0,-2z " stroke="transparent" fill="black"/></svg>
+          </div>
+
+          <!-- Right Column: Invoice Details -->
+          <div class="zain-meta-col-right">
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Invoice No. :</span>
+              <span class="zain-field-val" style="color: #9e0e24; font-size:10.5px;">003496</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: رقم الفاتورة</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Invoice Date :</span>
+              <span class="zain-field-val">2026-10-24 19:14:27</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: تاريخ الفاتورة</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">C.R No. :</span>
+              <span class="zain-field-val">-</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: رقم السجل التجاري</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">VAT No. :</span>
+              <span class="zain-field-val">314134423400003</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: الرقم الضريبي</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Building No. :</span>
+              <span class="zain-field-val">-</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: رقم المبنى</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Street Name :</span>
+              <span class="zain-field-val zain-val-wrap">طريق الامير سلطان بن عبدالعزيز 45913</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: اسم الشارع</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Secondary No:</span>
+              <span class="zain-field-val">-</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: الرقم الإضافي</span>
+            </div>
+            <div class="zain-field-row">
+              <span class="zain-field-lbl-en">Area Name :</span>
+              <span class="zain-field-val">.....تيماء</span>
+              <span class="zain-field-lbl-ar" dir="rtl">: اسم المنطقة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Items Table (Full Height Continuous Vertical Lines) -->
+      <div class="zain-table-container">
+        <!-- Background Watermark Logo -->
+        <div class="zain-table-watermark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 60" width="100%" height="100%">
+            <g transform="translate(32, 30)">
+              <circle cx="0" cy="0" r="14" fill="#9e0e24"/>
+              <circle cx="4" cy="-4" r="11" fill="#ffffff"/>
+              <circle cx="-1" cy="1" r="5" fill="#111827"/>
+            </g>
+            <g transform="translate(98, 26)" text-anchor="middle">
+              <text x="0" y="2" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="16" fill="#111827">Al Sheik</text>
+              <text x="0" y="15" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="8.5" fill="#9e0e24" letter-spacing="3">TRADING</text>
+            </g>
+          </svg>
+        </div>
+
+        <table class="zain-table">
+          <thead>
+            <tr>
+              <th style="width: 22px;">م<br><span dir="ltr">Sl.No</span></th>
+              <th style="width: 48px;">رمز الصنف<br><span dir="ltr">SKU</span></th>
+              <th style="text-align: right; padding-right: 8px;">اسم الصنـــــــــــــــــف<br><span dir="ltr">Item Description</span></th>
+              <th style="width: 38px;">الكمية<br><span dir="ltr">Qty</span></th>
+              <th style="width: 36px;">الوحدة<br><span dir="ltr">Unit</span></th>
+              <th style="width: 46px;">سعر الوحدة<br><span dir="ltr">U. Price</span></th>
+              <th style="width: 46px;">العبوة<br><span dir="ltr">Packing</span></th>
+              <th style="width: 52px;">إجمالي الفاتورة<br><span dir="ltr">Total Price</span></th>
+              <th style="width: 30px;">الضريبة %<br><span dir="ltr">Tax%</span></th>
+              <th style="width: 44px;">الضريبة<br><span dir="ltr">Vat Amt.</span></th>
+              <th style="width: 54px;">الإجمالي<br><span dir="ltr">Amount</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="width: 22px; text-align: center; font-weight: 700;">1</td>
+              <td style="width: 48px; text-align: center; font-weight: 700; color: #1e293b;">001</td>
+              <td class="desc-cell" style="font-weight: 700; color: #0f172a;">Clorox 1x6*3.79.liter</td>
+              <td style="width: 38px; text-align: center; font-weight: 800;">100.00</td>
+              <td style="width: 36px; text-align: center;">Cartoon</td>
+              <td style="width: 46px; text-align: center;">65.22</td>
+              <td style="width: 46px; text-align: center; color: #475569;">-</td>
+              <td style="width: 52px; text-align: center; font-weight: 800;">6,522.00</td>
+              <td style="width: 30px; text-align: center; font-weight: 700; color: #9e0e24;">15</td>
+              <td style="width: 44px; text-align: center; font-weight: 700; color: #b91c1c;">978.30</td>
+              <td style="width: 54px; text-align: center; font-weight: 900; color: #111827;">7,500.30</td>
+            </tr>
+            <tr>
+              <td style="width: 22px; text-align: center; font-weight: 700;">2</td>
+              <td style="width: 48px; text-align: center; font-weight: 700; color: #1e293b;">005</td>
+              <td class="desc-cell" style="font-weight: 700; color: #0f172a;">Dac Disinfectant Rose 1x6* 3liter</td>
+              <td style="width: 38px; text-align: center; font-weight: 800;">8.00</td>
+              <td style="width: 36px; text-align: center;">Cartoon</td>
+              <td style="width: 46px; text-align: center;">63.48</td>
+              <td style="width: 46px; text-align: center; color: #475569;">-</td>
+              <td style="width: 52px; text-align: center; font-weight: 800;">507.84</td>
+              <td style="width: 30px; text-align: center; font-weight: 700; color: #9e0e24;">15</td>
+              <td style="width: 44px; text-align: center; font-weight: 700; color: #b91c1c;">76.18</td>
+              <td style="width: 54px; text-align: center; font-weight: 900; color: #111827;">584.02</td>
+            </tr>
+            <tr>
+              <td style="width: 22px; text-align: center; font-weight: 700;">3</td>
+              <td style="width: 48px; text-align: center; font-weight: 700; color: #1e293b;">0019</td>
+              <td class="desc-cell" style="font-weight: 700; color: #0f172a;">Fairy Lemon 1x12* 1liter</td>
+              <td style="width: 38px; text-align: center; font-weight: 800;">50.00</td>
+              <td style="width: 36px; text-align: center;">Cartoon</td>
+              <td style="width: 46px; text-align: center;">78.27</td>
+              <td style="width: 46px; text-align: center; color: #475569;">-</td>
+              <td style="width: 52px; text-align: center; font-weight: 800;">3,913.50</td>
+              <td style="width: 30px; text-align: center; font-weight: 700; color: #9e0e24;">15</td>
+              <td style="width: 44px; text-align: center; font-weight: 700; color: #b91c1c;">587.03</td>
+              <td style="width: 54px; text-align: center; font-weight: 900; color: #111827;">4,500.53</td>
+            </tr>
+            <tr>
+              <td style="width: 22px; text-align: center; font-weight: 700;">4</td>
+              <td style="width: 48px; text-align: center; font-weight: 700; color: #1e293b;">0021</td>
+              <td class="desc-cell" style="font-weight: 700; color: #0f172a;">Fairy Lemon 1x21* 400ML</td>
+              <td style="width: 38px; text-align: center; font-weight: 800;">50.00</td>
+              <td style="width: 36px; text-align: center;">Cartoon</td>
+              <td style="width: 46px; text-align: center;">78.27</td>
+              <td style="width: 46px; text-align: center; color: #475569;">-</td>
+              <td style="width: 52px; text-align: center; font-weight: 800;">3,913.50</td>
+              <td style="width: 30px; text-align: center; font-weight: 700; color: #9e0e24;">15</td>
+              <td style="width: 44px; text-align: center; font-weight: 700; color: #b91c1c;">587.03</td>
+              <td style="width: 54px; text-align: center; font-weight: 900; color: #111827;">4,500.53</td>
+            </tr>
+            <tr>
+              <td style="width: 22px; text-align: center; font-weight: 700;">5</td>
+              <td style="width: 48px; text-align: center; font-weight: 700; color: #1e293b;">0024</td>
+              <td class="desc-cell" style="font-weight: 700; color: #0f172a;">Tode washing powder 10kg</td>
+              <td style="width: 38px; text-align: center; font-weight: 800;">24.00</td>
+              <td style="width: 36px; text-align: center;">PC</td>
+              <td style="width: 46px; text-align: center;">56.53</td>
+              <td style="width: 46px; text-align: center; color: #475569;">-</td>
+              <td style="width: 52px; text-align: center; font-weight: 800;">1,356.72</td>
+              <td style="width: 30px; text-align: center; font-weight: 700; color: #9e0e24;">15</td>
+              <td style="width: 44px; text-align: center; font-weight: 700; color: #b91c1c;">203.51</td>
+              <td style="width: 54px; text-align: center; font-weight: 900; color: #111827;">1,560.23</td>
+            </tr>
+            <tr>
+              <td style="width: 22px; text-align: center; font-weight: 700;">6</td>
+              <td style="width: 48px; text-align: center; font-weight: 700; color: #1e293b;">0020</td>
+              <td class="desc-cell" style="font-weight: 700; color: #0f172a;">Clorox Jalon 30 liter</td>
+              <td style="width: 38px; text-align: center; font-weight: 800;">50.00</td>
+              <td style="width: 36px; text-align: center;">Jalon</td>
+              <td style="width: 46px; text-align: center;">56.33</td>
+              <td style="width: 46px; text-align: center; color: #475569;">-</td>
+              <td style="width: 52px; text-align: center; font-weight: 800;">2,816.50</td>
+              <td style="width: 30px; text-align: center; font-weight: 700; color: #9e0e24;">15</td>
+              <td style="width: 44px; text-align: center; font-weight: 700; color: #b91c1c;">422.47</td>
+              <td style="width: 54px; text-align: center; font-weight: 900; color: #111827;">3,238.98</td>
+            </tr>
+            <tr>
+              <td style="width: 22px; text-align: center; font-weight: 700;">7</td>
+              <td style="width: 48px; text-align: center; font-weight: 700; color: #1e293b;">0016</td>
+              <td class="desc-cell" style="font-weight: 700; color: #0f172a;">Tide washing powder 1x6*1.5kg</td>
+              <td style="width: 38px; text-align: center; font-weight: 800;">30.00</td>
+              <td style="width: 36px; text-align: center;">Cartoon</td>
+              <td style="width: 46px; text-align: center;">65.22</td>
+              <td style="width: 46px; text-align: center; color: #475569;">-</td>
+              <td style="width: 52px; text-align: center; font-weight: 800;">1,956.60</td>
+              <td style="width: 30px; text-align: center; font-weight: 700; color: #9e0e24;">15</td>
+              <td style="width: 44px; text-align: center; font-weight: 700; color: #b91c1c;">293.49</td>
+              <td style="width: 54px; text-align: center; font-weight: 900; color: #111827;">2,250.09</td>
+            </tr>
+            <tr>
+              <td style="width: 22px; text-align: center; font-weight: 700;">8</td>
+              <td style="width: 48px; text-align: center; font-weight: 700; color: #1e293b;">0014</td>
+              <td class="desc-cell" style="font-weight: 700; color: #0f172a;">Tide washing powder 1x72*110g</td>
+              <td style="width: 38px; text-align: center; font-weight: 800;">20.00</td>
+              <td style="width: 36px; text-align: center;">Cartoon</td>
+              <td style="width: 46px; text-align: center;">75.66</td>
+              <td style="width: 46px; text-align: center; color: #475569;">-</td>
+              <td style="width: 52px; text-align: center; font-weight: 800;">1,513.20</td>
+              <td style="width: 30px; text-align: center; font-weight: 700; color: #9e0e24;">15</td>
+              <td style="width: 44px; text-align: center; font-weight: 700; color: #b91c1c;">226.98</td>
+              <td style="width: 54px; text-align: center; font-weight: 900; color: #111827;">1,740.18</td>
+            </tr>
+            <!-- Continuous vertical column lines down to footer -->
+            <tr class="zain-table-fill-row">
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5. Bottom Footer Grid -->
+      <div class="zain-footer-grid">
+        <!-- Tafqeet & Currency Words Box -->
+        <div class="zain-tafqeet-box">
+          <div class="zain-tafqeet-en" dir="ltr">Only : Saudi Riyal TWENTY FIVE THOUSAND EIGHT HUNDRED SEVENTY FOUR AND EIGHTY FOUR Halalas ONLY ONLY</div>
+          <div class="zain-tafqeet-ar" dir="rtl">فقط ، خمسة وعشرون ألف وثمانمائة وأربعة وسبعون ريال و أربعة وثمانون هللة لاغير</div>
+        </div>
+
+        <!-- Totals & VAT Breakdown Box -->
+        <div class="zain-totals-table">
+          <div class="zain-total-row">
+            <span class="zain-t-lbl">Total (Excluding VAT)<br><span dir="rtl">الإجمالي قبل ضريبة القيمة المضافة</span></span>
+            <span class="zain-t-val">22,499.86</span>
+          </div>
+          <div class="zain-total-row">
+            <span class="zain-t-lbl">Total Taxable Amount (Excluding VAT)<br><span dir="rtl">إجمالي المبلغ الخاضع للضريبة (باستثناء ض.ق.م)</span></span>
+            <span class="zain-t-val">22,499.86</span>
+          </div>
+          <div class="zain-total-row" style="background: #fdf2f2;">
+            <span class="zain-t-lbl" style="font-weight: 800; color: #9e0e24;">TOTAL VAT AMOUNT<br><span dir="rtl">المبلغ الإجمالي شامل ضريبة القيمة المضافة</span></span>
+            <span class="zain-t-val" style="font-size: 11px; color: #9e0e24;">3,374.98</span>
+          </div>
+          <div class="zain-total-row zain-due-row">
+            <span class="zain-t-lbl">Total Amount Due<br><span dir="rtl">إجمالي المبلغ المستحق</span></span>
+            <span class="zain-t-val">25,874.84</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Bottom Signatures Row -->
+      <div class="zain-signatures-row">
+        <div>
+          <span style="font-weight: 700;">Received By</span><br>
+          <span dir="rtl">المستلم</span>
+        </div>
+        <div>
+          <span style="font-weight: 700;">Checked By</span><br>
+          <span dir="rtl">المراجع</span>
+        </div>
+        <div>
+          <span style="font-weight: 700;">Prepared By</span><br>
+          <span dir="rtl">أعدت بواسطة : 10-المدير</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

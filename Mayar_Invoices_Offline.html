@@ -4404,25 +4404,118 @@ const DB = {
   init: function() {
     if (!localStorage.getItem(this.KEYS.SETTINGS)) {
       this.seedDefaultData();
+    } else {
+      // Ensure invoice 003496 is loaded in existing data
+      try {
+        const invs = this.getInvoices();
+        if (!invs.some(i => i.number === '003496' || i.id === 'inv_003496')) {
+          invs.unshift(this.getInvoice003496());
+          localStorage.setItem(this.KEYS.INVOICES, JSON.stringify(invs));
+        }
+        const custs = this.getCustomers();
+        if (!custs.some(c => c.id === 'cust_bayraq')) {
+          custs.unshift({
+            id: 'cust_bayraq',
+            name: 'شركة ركن بيرق التوفير',
+            taxNumber: '314134423400003',
+            crNumber: '',
+            address: 'حي الشفاء - طريق الامير سلطان بن عبدالعزيز 45913',
+            district: 'حي الشفاء',
+            streetName: 'طريق الامير سلطان بن عبدالعزيز 45913',
+            cityName: 'تيماء',
+            destination: 'تيماء',
+            countryName: 'المملكة العربية السعودية',
+            phone: '',
+            postalCode: '',
+            representative: '',
+            balance: '0.00'
+          });
+          localStorage.setItem(this.KEYS.CUSTOMERS, JSON.stringify(custs));
+        }
+      } catch (e) {}
     }
+  },
+
+  getInvoice003496: function() {
+    return {
+      id: 'inv_003496',
+      type: 'tax_invoice',
+      typeNameAr: 'فاتورة ضريبية',
+      typeNameEn: 'TAX INVOICE',
+      number: '003496',
+      date: '2026-10-24',
+      hijriDate: '1448-04-13',
+      time: '19:14:27',
+      orderNo: '',
+      refNo: '',
+      currency: 'SR ريال',
+      exchangeRate: 1,
+      costCenter: 'م.تكلفة 1 - 001',
+      salesRep: '10-المدير',
+      warehouse: 'مستودع 1 - 01',
+      pageInfo: 'Page 1 of 1',
+      paymentMethod: 'cash',
+      customer: {
+        id: 'cust_bayraq',
+        name: 'شركة ركن بيرق التوفير',
+        taxNumber: '314134423400003',
+        crNumber: '',
+        address: 'حي الشفاء - طريق الامير سلطان بن عبدالعزيز 45913',
+        district: 'حي الشفاء',
+        streetName: 'طريق الامير سلطان بن عبدالعزيز 45913',
+        cityName: 'تيماء',
+        destination: 'تيماء',
+        countryName: 'المملكة العربية السعودية',
+        phone: '',
+        postalCode: '',
+        balance: '0.00',
+        representative: ''
+      },
+      items: [
+        { sr: 1, code: '001', description: 'Clorox 1x6*3.79.liter', unit: 'Cartoon', packing: '-', quantity: 100.00, price: 65.22, net: 6522.00, vatRate: 15, vatAmount: 978.30, totalWithVat: 7500.30 },
+        { sr: 2, code: '005', description: 'Dac Disinfectant Rose 1x6* 3liter', unit: 'Cartoon', packing: '-', quantity: 8.00, price: 63.48, net: 507.84, vatRate: 15, vatAmount: 76.18, totalWithVat: 584.02 },
+        { sr: 3, code: '0019', description: 'Fairy Lemon 1x12* 1liter', unit: 'Cartoon', packing: '-', quantity: 50.00, price: 78.27, net: 3913.50, vatRate: 15, vatAmount: 587.03, totalWithVat: 4500.53 },
+        { sr: 4, code: '0021', description: 'Fairy Lemon 1x21* 400ML', unit: 'Cartoon', packing: '-', quantity: 50.00, price: 78.27, net: 3913.50, vatRate: 15, vatAmount: 587.03, totalWithVat: 4500.53 },
+        { sr: 5, code: '0024', description: 'Tode washing powder 10kg', unit: 'PC', packing: '-', quantity: 24.00, price: 56.53, net: 1356.72, vatRate: 15, vatAmount: 203.51, totalWithVat: 1560.23 },
+        { sr: 6, code: '0020', description: 'Clorox Jalon 30 liter', unit: 'Jalon', packing: '-', quantity: 50.00, price: 56.33, net: 2816.50, vatRate: 15, vatAmount: 422.47, totalWithVat: 3238.98 },
+        { sr: 7, code: '0016', description: 'Tide washing powder 1x6*1.5kg', unit: 'Cartoon', packing: '-', quantity: 30.00, price: 65.22, net: 1956.60, vatRate: 15, vatAmount: 293.49, totalWithVat: 2250.09 },
+        { sr: 8, code: '0014', description: 'Tide washing powder 1x72*110g', unit: 'Cartoon', packing: '-', quantity: 20.00, price: 75.66, net: 1513.20, vatRate: 15, vatAmount: 226.98, totalWithVat: 1740.18 }
+      ],
+      totalQuantity: 332.00,
+      subtotal: 22499.86,
+      additions: 0.00,
+      grossTotal: 22499.86,
+      discountPercent: 0,
+      discountAmount: 0.00,
+      netTotal: 22499.86,
+      vatTotal: 3374.98,
+      grandTotal: 25874.84,
+      tafqeet: 'فقط ، خمسة وعشرون ألف وثمانمائة وأربعة وسبعون ريال و أربعة وثمانون هللة لاغير',
+      tafqeetEn: 'Only : Saudi Riyal TWENTY FIVE THOUSAND EIGHT HUNDRED SEVENTY FOUR AND EIGHTY FOUR Halalas ONLY',
+      paidAmount: 25874.84,
+      remainingAmount: 0.00,
+      notes: '',
+      status: 'paid',
+      createdAt: '2026-10-24T19:14:27Z'
+    };
   },
 
   seedDefaultData: function() {
     const defaultSettings = {
-      companyNameAr: 'شركة زين المتقدمة التجارية بالجملة',
-      companyNameEn: 'ZAIN ADVANCED TRADING COMPANY',
+      companyNameAr: 'شركة الشيخ للتجارة (للبلاستيك و مواد النظافة)',
+      companyNameEn: 'AL Sheikh Trading ( Plastic Cleaning material)',
       activityAr: 'خردوات والقرطاسية وأدوات التجميل بالجملة',
-      activityEn: 'Sundries, Stationary & Cosmetics Wholesale',
-      addressAr: 'جدة - المحجر - دوار النجوم - مركز النجوم',
-      addressEn: 'Jeddah - Mahjar - Dawar Nojoom - Nujoom Center',
+      activityEn: 'Sundries, Stationery & Cosmetics Wholesale',
+      addressAr: 'المقر الرئيسي : الرياض فرع المكتب : حي السامر جدة',
+      addressEn: 'Head Office Riadh,Branch Office, District, Al Samer Jeddah.',
       buildingAr: 'حي المحجر - رقم المبنى ٨٢٠٥ - رقم إضافي ٣٧٣١',
-      buildingEn: 'Mahjar - Building No. 8205 - Secondary No. 3731',
+      buildingEn: 'Mahjar - Building No: 8205 - Secondary No: 3731',
       postalAr: 'رمز بريدي ٢٢٤٢١ - جدة - المملكة العربية السعودية',
       postalEn: 'Postal Code 22421 - Jeddah - K.S.A',
-      phonesAr: '012 608 6220 / 055 886 3822 / 050 587 8700',
-      phonesEn: '012 608 6220 / 055 886 3822 / 050 587 8700',
-      email: 'wholesalezain@gmail.com',
-      taxNumber: '311186943400003',
+      phonesAr: '012 608 6220 / ',
+      phonesEn: '012 608 6220 / ',
+      email: 'info@alsheikhtrading.com',
+      taxNumber: '30207084580003',
       crNumber: '4030294347',
       branch: 'فرع 1 - 001',
       costCenter: 'م.تكلفة 1 - 001',
@@ -4433,17 +4526,17 @@ const DB = {
       exchangeRate: 1,
       defaultVatRate: 15,
       nextQuotationNumber: 64,
-      nextInvoiceNumber: 135746,
+      nextInvoiceNumber: 3497,
       showZatcaQr: true,
       qrType: 'zatca',
-      websiteUrl: 'https://www.mayarjeddah.com',
-      logoUrl: 'assets/zain_logo.svg',
+      websiteUrl: 'https://www.alsheikhtrading.com',
+      logoUrl: 'assets/alsheikh_logo.svg',
       notes: '',
       bank1Name: 'SNB',
-      bank1Account: 'شركة زين المتقدمة التجارية',
+      bank1Account: 'شركة الشيخ للتجارة',
       bank1Iban: 'SA0510000011500000186902',
       bank2Name: 'Al Rajhi Bank',
-      bank2Account: 'شركة زين المتقدمة التجارية',
+      bank2Account: 'شركة الشيخ للتجارة',
       bank2Iban: 'SA0880000 471608010461457',
       activeTemplate: 'zain'
     };
@@ -4516,6 +4609,22 @@ const DB = {
 
     const defaultCustomers = [
       {
+        id: 'cust_bayraq',
+        name: 'شركة ركن بيرق التوفير',
+        taxNumber: '314134423400003',
+        crNumber: '',
+        address: 'حي الشفاء - طريق الامير سلطان بن عبدالعزيز 45913',
+        district: 'حي الشفاء',
+        streetName: 'طريق الامير سلطان بن عبدالعزيز 45913',
+        cityName: 'تيماء',
+        destination: 'تيماء',
+        countryName: 'المملكة العربية السعودية',
+        phone: '',
+        postalCode: '',
+        representative: '',
+        balance: '0.00'
+      },
+      {
         id: 'cust_1',
         name: 'سونو',
         nameEn: 'SONU',
@@ -4546,6 +4655,164 @@ const DB = {
         balance: '48,710.780'
       }
     ];
+
+    const invoice003496 = {
+      id: 'inv_003496',
+      type: 'tax_invoice',
+      typeNameAr: 'فاتورة ضريبية',
+      typeNameEn: 'TAX INVOICE',
+      number: '003496',
+      date: '2026-10-24',
+      hijriDate: '1448-04-13',
+      time: '19:14:27',
+      orderNo: '',
+      refNo: '',
+      currency: 'SR ريال',
+      exchangeRate: 1,
+      costCenter: 'م.تكلفة 1 - 001',
+      salesRep: '10-المدير',
+      warehouse: 'مستودع 1 - 01',
+      pageInfo: 'Page 1 of 1',
+      paymentMethod: 'cash',
+      customer: {
+        id: 'cust_bayraq',
+        name: 'شركة ركن بيرق التوفير',
+        taxNumber: '314134423400003',
+        crNumber: '',
+        address: 'حي الشفاء - طريق الامير سلطان بن عبدالعزيز 45913',
+        district: 'حي الشفاء',
+        streetName: 'طريق الامير سلطان بن عبدالعزيز 45913',
+        cityName: 'تيماء',
+        destination: 'تيماء',
+        countryName: 'المملكة العربية السعودية',
+        phone: '',
+        postalCode: '',
+        balance: '0.00',
+        representative: ''
+      },
+      items: [
+        {
+          sr: 1,
+          code: '001',
+          description: 'Clorox 1x6*3.79.liter',
+          unit: 'Cartoon',
+          packing: '-',
+          quantity: 100.00,
+          price: 65.22,
+          net: 6522.00,
+          vatRate: 15,
+          vatAmount: 978.30,
+          totalWithVat: 7500.30
+        },
+        {
+          sr: 2,
+          code: '005',
+          description: 'Dac Disinfectant Rose 1x6* 3liter',
+          unit: 'Cartoon',
+          packing: '-',
+          quantity: 8.00,
+          price: 63.48,
+          net: 507.84,
+          vatRate: 15,
+          vatAmount: 76.18,
+          totalWithVat: 584.02
+        },
+        {
+          sr: 3,
+          code: '0019',
+          description: 'Fairy Lemon 1x12* 1liter',
+          unit: 'Cartoon',
+          packing: '-',
+          quantity: 50.00,
+          price: 78.27,
+          net: 3913.50,
+          vatRate: 15,
+          vatAmount: 587.03,
+          totalWithVat: 4500.53
+        },
+        {
+          sr: 4,
+          code: '0021',
+          description: 'Fairy Lemon 1x21* 400ML',
+          unit: 'Cartoon',
+          packing: '-',
+          quantity: 50.00,
+          price: 78.27,
+          net: 3913.50,
+          vatRate: 15,
+          vatAmount: 587.03,
+          totalWithVat: 4500.53
+        },
+        {
+          sr: 5,
+          code: '0024',
+          description: 'Tode washing powder 10kg',
+          unit: 'PC',
+          packing: '-',
+          quantity: 24.00,
+          price: 56.53,
+          net: 1356.72,
+          vatRate: 15,
+          vatAmount: 203.51,
+          totalWithVat: 1560.23
+        },
+        {
+          sr: 6,
+          code: '0020',
+          description: 'Clorox Jalon 30 liter',
+          unit: 'Jalon',
+          packing: '-',
+          quantity: 50.00,
+          price: 56.33,
+          net: 2816.50,
+          vatRate: 15,
+          vatAmount: 422.47,
+          totalWithVat: 3238.98
+        },
+        {
+          sr: 7,
+          code: '0016',
+          description: 'Tide washing powder 1x6*1.5kg',
+          unit: 'Cartoon',
+          packing: '-',
+          quantity: 30.00,
+          price: 65.22,
+          net: 1956.60,
+          vatRate: 15,
+          vatAmount: 293.49,
+          totalWithVat: 2250.09
+        },
+        {
+          sr: 8,
+          code: '0014',
+          description: 'Tide washing powder 1x72*110g',
+          unit: 'Cartoon',
+          packing: '-',
+          quantity: 20.00,
+          price: 75.66,
+          net: 1513.20,
+          vatRate: 15,
+          vatAmount: 226.98,
+          totalWithVat: 1740.18
+        }
+      ],
+      totalQuantity: 332.00,
+      subtotal: 22499.86,
+      additions: 0.00,
+      grossTotal: 22499.86,
+      discountPercent: 0,
+      discountAmount: 0.00,
+      netTotal: 22499.86,
+      vatTotal: 3374.98,
+      grandTotal: 25874.84,
+      tafqeet: 'فقط ، خمسة وعشرون ألف وثمانمائة وأربعة وسبعون ريال و أربعة وثمانون هللة لاغير',
+      tafqeetEn: 'Only : Saudi Riyal TWENTY FIVE THOUSAND EIGHT HUNDRED SEVENTY FOUR AND EIGHTY FOUR Halalas ONLY',
+      paidAmount: 25874.84,
+      remainingAmount: 0.00,
+      notes: '',
+      status: 'paid',
+      createdAt: '2026-10-24T19:14:27Z'
+    };
 
     const sampleInvoice = {
       id: 'inv_135744',
@@ -4632,7 +4899,7 @@ const DB = {
     localStorage.setItem(this.KEYS.UNITS, JSON.stringify(defaultUnits));
     localStorage.setItem(this.KEYS.PRODUCTS, JSON.stringify(defaultProducts));
     localStorage.setItem(this.KEYS.CUSTOMERS, JSON.stringify(defaultCustomers));
-    localStorage.setItem(this.KEYS.INVOICES, JSON.stringify([sampleInvoice]));
+    localStorage.setItem(this.KEYS.INVOICES, JSON.stringify([invoice003496, sampleInvoice]));
   },
 
   // Settings
