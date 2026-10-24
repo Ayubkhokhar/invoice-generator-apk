@@ -6022,7 +6022,49 @@ const App = {
 
     const cust = inv.customer || {};
     const custName = cust.name || 'نقدي';
-    const custDist = cust.district || (cust.address ? cust.address.split('-')[0].trim() : (cust.destination || ''));
+
+    // Helper to sanitize / normalize address (including PDF clipboard reversed Arabic)
+    const normalizeAddress = (addr) => {
+      if (!addr || typeof addr !== 'string') return '';
+      let s = addr.trim();
+      if (/(?:[\u0600-\u06FF]\s+){2,}[\u0600-\u06FF]/.test(s)) {
+        try {
+          const tokens = s.split(/\s*([.,،\-\/|])\s*/);
+          const cleaned = tokens.map(t => {
+            if (/(?:[\u0600-\u06FF]\s+){2,}/.test(t)) {
+              let rev = t.split('').reverse().join('');
+              let prev;
+              do {
+                prev = rev;
+                rev = rev.replace(/([\u0600-\u06FF])\s+([\u0600-\u06FF])/g, (m, a, b) => a + b);
+              } while (rev !== prev);
+              return rev.trim();
+            }
+            return t.trim();
+          });
+          s = cleaned.reverse().join(' ').replace(/\s+([.,،\-])\s*/g, ' $1 ').replace(/\s{2,}/g, ' ').trim();
+        } catch (e) {}
+      }
+      return s;
+    };
+
+    const rawAddr = normalizeAddress(cust.address || '');
+    let custDist = cust.district || '';
+    let custStreet = cust.streetName || '';
+
+    if (rawAddr && (!custDist || !custStreet)) {
+      const parts = rawAddr.split(/[\-،,\.\/]/).map(p => p.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        if (!custDist) custDist = parts[0];
+        if (!custStreet) custStreet = parts.slice(1).join(' - ');
+      } else {
+        if (!custStreet) custStreet = rawAddr;
+        if (!custDist) custDist = cust.destination || '';
+      }
+    }
+    if (!custDist) custDist = cust.destination || '';
+    if (!custStreet) custStreet = rawAddr || '';
+
     const custPostal = (cust.postalCode !== undefined && cust.postalCode !== null) ? String(cust.postalCode).trim() : '';
     const custCity = cust.cityName || cust.destination || 'جدة';
     const custCountry = cust.countryName || 'المملكة العربية السعودية';
@@ -6031,7 +6073,6 @@ const App = {
     const custCr = cust.crNumber || '';
     const custTax = cust.taxNumber || 'لايوجد';
     const custBuilding = cust.buildingNo || '';
-    const custStreet = cust.streetName || (cust.address || '');
     const custSecondary = cust.secondaryNo || '';
     const custArea = cust.areaName || cust.destination || 'جدة';
 
@@ -6117,7 +6158,7 @@ const App = {
               </div>
               <div class="zain-field-row">
                 <span class="zain-field-lbl-en">District :</span>
-                <span class="zain-field-val">${custDist}</span>
+                <span class="zain-field-val zain-val-wrap">${custDist}</span>
                 <span class="zain-field-lbl-ar" dir="rtl">: الحي</span>
               </div>
               <div class="zain-field-row">
@@ -6181,7 +6222,7 @@ const App = {
               </div>
               <div class="zain-field-row">
                 <span class="zain-field-lbl-en">Street Name :</span>
-                <span class="zain-field-val">${custStreet}</span>
+                <span class="zain-field-val zain-val-wrap">${custStreet}</span>
                 <span class="zain-field-lbl-ar" dir="rtl">: اسم الشارع</span>
               </div>
               <div class="zain-field-row">
