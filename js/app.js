@@ -1068,12 +1068,13 @@ const App = {
     const fmt = (num) => parseFloat(num || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtQty = (num) => parseFloat(num || 0).toLocaleString('en-US');
 
-    // Generate QR Code (Website URL or ZATCA E-Invoice)
+    // Generate QR Code (ZATCA E-Invoice for Tax Invoices; optional Website URL for Quotations)
     let qrSvgHtml = '';
     let qrCaptionText = '';
-    if (settings.showZatcaQr) {
+    if (settings.showZatcaQr !== false) {
       let qrPayload = '';
-      const isWebsiteMode = (settings.qrType === 'website');
+      const isTaxInvoice = (inv.type === 'tax_invoice' || inv.type === 'simplified_tax_invoice' || !inv.type);
+      const isWebsiteMode = (!isTaxInvoice && settings.qrType === 'website');
 
       if (isWebsiteMode) {
         qrPayload = (settings.websiteUrl || 'https://www.mayarjeddah.com').trim();
@@ -1086,10 +1087,26 @@ const App = {
           qrCaptionText = `<div style="font-weight:800;color:#002060;">زيارة الموقع / Scan Website</div><div style="font-size:10px;font-weight:800;color:#0284c7;margin-top:2px;">${displayHost}</div>`;
         }
       } else {
-        const timestamp = `${inv.date}T${inv.time || '10:15:20'}Z`;
+        // Normalize ISO-8601 date and time for strict ZATCA scanner compatibility (YYYY-MM-DDTHH:MM:SSZ)
+        const rawDate = (inv.date || new Date().toISOString().split('T')[0]).trim().replace(/\//g, '-');
+        const dateMatch = rawDate.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        const isoDate = dateMatch
+          ? `${dateMatch[1]}-${dateMatch[2].padStart(2, '0')}-${dateMatch[3].padStart(2, '0')}`
+          : new Date().toISOString().split('T')[0];
+
+        const rawTime = (inv.time || '10:15:20').trim();
+        const timeMatch = rawTime.match(/(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?/);
+        const isoTime = timeMatch
+          ? `${timeMatch[1].padStart(2, '0')}:${timeMatch[2].padStart(2, '0')}:${(timeMatch[3] || '00').padStart(2, '0')}`
+          : '10:15:20';
+
+        const timestamp = `${isoDate}T${isoTime}Z`;
+        const sellerName = (settings.companyNameAr || settings.companyNameEn || 'Company').trim();
+        const sellerVat = (settings.taxNumber || '311186943400003').trim();
+
         qrPayload = Zatca.generateQrPayload(
-          settings.companyNameAr || settings.companyNameEn || 'Company',
-          settings.taxNumber || '311186943400003',
+          sellerName,
+          sellerVat,
           timestamp,
           inv.grandTotal,
           inv.vatTotal
@@ -1101,7 +1118,7 @@ const App = {
         const qr = qrcode(0, 'M');
         qr.addData(qrPayload);
         qr.make();
-        qrSvgHtml = qr.createSvgTag(3, 0);
+        qrSvgHtml = qr.createSvgTag(3, 1);
       }
     }
 
@@ -2342,14 +2359,15 @@ const App = {
   },
 
   toggleQrSettingsView: function() {
-    const qrType = document.getElementById('setting-qr-type')?.value || 'website';
+    const qrType = document.getElementById('setting-qr-type')?.value || 'zatca';
     const webGrp = document.getElementById('group-website-url');
     if (webGrp) {
       if (qrType === 'website') {
         webGrp.style.opacity = '1';
         webGrp.style.pointerEvents = 'auto';
       } else {
-        webGrp.style.opacity = '0.5';
+        webGrp.style.opacity = '0.45';
+        webGrp.style.pointerEvents = 'none';
       }
     }
   },

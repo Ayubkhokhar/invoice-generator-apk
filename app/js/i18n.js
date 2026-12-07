@@ -548,8 +548,8 @@ const I18N = {
       ar: 'محتوى نوع رمز الـ QR'
     },
     optQrWebsite: {
-      en: '🌐 Company Website URL (Opens Website on Scan)',
-      ar: '🌐 رابط موقع المنشأة (يفتح موقع الشركة عند المسح)'
+      en: '🌐 Company Website URL (Quotations Only)',
+      ar: '🌐 رابط موقع المنشأة (لعروض الأسعار فقط)'
     },
     optQrZatca: {
       en: '🇸🇦 ZATCA Saudi Tax E-Invoice (TLV Base64)',
@@ -560,8 +560,8 @@ const I18N = {
       ar: 'رابط موقع الشركة الإلكتروني'
     },
     helpWebsiteUrl: {
-      en: 'When customers scan the QR code with phone camera, it opens this website directly.',
-      ar: 'عند مسح الرمز بكاميرا الجوال، سيفتح موقع الشركة مباشرة.'
+      en: 'Tax Invoices always use ZATCA QR for Saudi scanner apps. Website URL is used only on Quotations when selected.',
+      ar: 'تستخدم الفواتير الضريبية دائماً رمز هيئة الزكاة (ZATCA). يُستخدم رابط الموقع في عروض الأسعار فقط عند اختياره.'
     },
     lblZatcaQrOption: {
       en: 'Enable ZATCA Phase 1 & 2 Electronic QR Code',

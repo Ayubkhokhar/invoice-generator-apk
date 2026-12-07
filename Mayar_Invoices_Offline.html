@@ -620,8 +620,8 @@
               <div class="form-group">
                 <label data-i18n="lblQrCodeType">QR Code Content / Mode</label>
                 <select class="form-control" id="setting-qr-type" onchange="App.toggleQrSettingsView()">
-                  <option value="website" selected data-i18n="optQrWebsite">🌐 Company Website URL (Opens Website on Scan)</option>
-                  <option value="zatca" data-i18n="optQrZatca">🇸🇦 ZATCA Saudi Tax E-Invoice (TLV Base64)</option>
+                  <option value="zatca" selected data-i18n="optQrZatca">🇸🇦 ZATCA Saudi Tax E-Invoice (TLV Base64)</option>
+                  <option value="website" data-i18n="optQrWebsite">🌐 Company Website URL (Quotations Only)</option>
                 </select>
               </div>
 
@@ -1085,10 +1085,14 @@ if (typeof module !== 'undefined' && module.exports) {
 const Zatca = {
   getTlv: function(tagNum, tagValue) {
     const encoder = new TextEncoder();
-    const valueBytes = encoder.encode(tagValue || '');
+    const strVal = (tagValue !== undefined && tagValue !== null) ? String(tagValue).trim() : '';
+    let valueBytes = encoder.encode(strVal);
+    if (valueBytes.length > 255) {
+      valueBytes = valueBytes.slice(0, 255);
+    }
     const tag = tagNum;
     const length = valueBytes.length;
-    
+
     const buffer = new Uint8Array(2 + length);
     buffer[0] = tag;
     buffer[1] = length;
@@ -1096,13 +1100,19 @@ const Zatca = {
     return buffer;
   },
 
+  parseAmount: function(val) {
+    const cleaned = (val !== undefined && val !== null) ? String(val).replace(/,/g, '').trim() : '0';
+    const num = parseFloat(cleaned);
+    return (isNaN(num) ? 0 : num).toFixed(2);
+  },
+
   generateQrPayload: function(sellerName, vatNumber, timestamp, totalWithVat, vatTotal) {
     try {
-      const tlv1 = this.getTlv(1, sellerName);
-      const tlv2 = this.getTlv(2, vatNumber);
-      const tlv3 = this.getTlv(3, timestamp);
-      const tlv4 = this.getTlv(4, parseFloat(totalWithVat).toFixed(2));
-      const tlv5 = this.getTlv(5, parseFloat(vatTotal).toFixed(2));
+      const tlv1 = this.getTlv(1, sellerName || 'Company');
+      const tlv2 = this.getTlv(2, vatNumber || '');
+      const tlv3 = this.getTlv(3, timestamp || '');
+      const tlv4 = this.getTlv(4, this.parseAmount(totalWithVat));
+      const tlv5 = this.getTlv(5, this.parseAmount(vatTotal));
 
       const totalLength = tlv1.length + tlv2.length + tlv3.length + tlv4.length + tlv5.length;
       const combined = new Uint8Array(totalLength);
@@ -3984,8 +3994,8 @@ const I18N = {
       ar: 'محتوى نوع رمز الـ QR'
     },
     optQrWebsite: {
-      en: '🌐 Company Website URL (Opens Website on Scan)',
-      ar: '🌐 رابط موقع المنشأة (يفتح موقع الشركة عند المسح)'
+      en: '🌐 Company Website URL (Quotations Only)',
+      ar: '🌐 رابط موقع المنشأة (لعروض الأسعار فقط)'
     },
     optQrZatca: {
       en: '🇸🇦 ZATCA Saudi Tax E-Invoice (TLV Base64)',
@@ -3996,8 +4006,8 @@ const I18N = {
       ar: 'رابط موقع الشركة الإلكتروني'
     },
     helpWebsiteUrl: {
-      en: 'When customers scan the QR code with phone camera, it opens this website directly.',
-      ar: 'عند مسح الرمز بكاميرا الجوال، سيفتح موقع الشركة مباشرة.'
+      en: 'Tax Invoices always use ZATCA QR for Saudi scanner apps. Website URL is used only on Quotations when selected.',
+      ar: 'تستخدم الفواتير الضريبية دائماً رمز هيئة الزكاة (ZATCA). يُستخدم رابط الموقع في عروض الأسعار فقط عند اختياره.'
     },
     lblZatcaQrOption: {
       en: 'Enable ZATCA Phase 1 & 2 Electronic QR Code',
@@ -4405,6 +4415,18 @@ const DB = {
     if (!localStorage.getItem(this.KEYS.SETTINGS)) {
       this.seedDefaultData();
     } else {
+      // One-time migration: switch legacy 'website' QR mode to Saudi ZATCA TLV QR mode
+      try {
+        if (!localStorage.getItem('mjc_zatca_qr_fix_v1')) {
+          const s = this.getSettings();
+          if (!s.qrType || s.qrType === 'website') {
+            s.qrType = 'zatca';
+            s.showZatcaQr = true;
+            this.saveSettings(s);
+          }
+          localStorage.setItem('mjc_zatca_qr_fix_v1', '1');
+        }
+      } catch (e) {}
       // Ensure invoice 003496 is loaded in existing data
       try {
         const invs = this.getInvoices();
@@ -6193,12 +6215,13 @@ const App = {
     const fmt = (num) => parseFloat(num || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtQty = (num) => parseFloat(num || 0).toLocaleString('en-US');
 
-    // Generate QR Code (Website URL or ZATCA E-Invoice)
+    // Generate QR Code (ZATCA E-Invoice for Tax Invoices; optional Website URL for Quotations)
     let qrSvgHtml = '';
     let qrCaptionText = '';
-    if (settings.showZatcaQr) {
+    if (settings.showZatcaQr !== false) {
       let qrPayload = '';
-      const isWebsiteMode = (settings.qrType === 'website');
+      const isTaxInvoice = (inv.type === 'tax_invoice' || inv.type === 'simplified_tax_invoice' || !inv.type);
+      const isWebsiteMode = (!isTaxInvoice && settings.qrType === 'website');
 
       if (isWebsiteMode) {
         qrPayload = (settings.websiteUrl || 'https://www.mayarjeddah.com').trim();
@@ -6211,10 +6234,26 @@ const App = {
           qrCaptionText = `<div style="font-weight:800;color:#002060;">زيارة الموقع / Scan Website</div><div style="font-size:10px;font-weight:800;color:#0284c7;margin-top:2px;">${displayHost}</div>`;
         }
       } else {
-        const timestamp = `${inv.date}T${inv.time || '10:15:20'}Z`;
+        // Normalize ISO-8601 date and time for strict ZATCA scanner compatibility (YYYY-MM-DDTHH:MM:SSZ)
+        const rawDate = (inv.date || new Date().toISOString().split('T')[0]).trim().replace(/\//g, '-');
+        const dateMatch = rawDate.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        const isoDate = dateMatch
+          ? `${dateMatch[1]}-${dateMatch[2].padStart(2, '0')}-${dateMatch[3].padStart(2, '0')}`
+          : new Date().toISOString().split('T')[0];
+
+        const rawTime = (inv.time || '10:15:20').trim();
+        const timeMatch = rawTime.match(/(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?/);
+        const isoTime = timeMatch
+          ? `${timeMatch[1].padStart(2, '0')}:${timeMatch[2].padStart(2, '0')}:${(timeMatch[3] || '00').padStart(2, '0')}`
+          : '10:15:20';
+
+        const timestamp = `${isoDate}T${isoTime}Z`;
+        const sellerName = (settings.companyNameAr || settings.companyNameEn || 'Company').trim();
+        const sellerVat = (settings.taxNumber || '311186943400003').trim();
+
         qrPayload = Zatca.generateQrPayload(
-          settings.companyNameAr || settings.companyNameEn || 'Company',
-          settings.taxNumber || '311186943400003',
+          sellerName,
+          sellerVat,
           timestamp,
           inv.grandTotal,
           inv.vatTotal
@@ -6226,7 +6265,7 @@ const App = {
         const qr = qrcode(0, 'M');
         qr.addData(qrPayload);
         qr.make();
-        qrSvgHtml = qr.createSvgTag(3, 0);
+        qrSvgHtml = qr.createSvgTag(3, 1);
       }
     }
 
@@ -7467,14 +7506,15 @@ const App = {
   },
 
   toggleQrSettingsView: function() {
-    const qrType = document.getElementById('setting-qr-type')?.value || 'website';
+    const qrType = document.getElementById('setting-qr-type')?.value || 'zatca';
     const webGrp = document.getElementById('group-website-url');
     if (webGrp) {
       if (qrType === 'website') {
         webGrp.style.opacity = '1';
         webGrp.style.pointerEvents = 'auto';
       } else {
-        webGrp.style.opacity = '0.5';
+        webGrp.style.opacity = '0.45';
+        webGrp.style.pointerEvents = 'none';
       }
     }
   },

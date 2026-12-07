@@ -16,6 +16,18 @@ const DB = {
     if (!localStorage.getItem(this.KEYS.SETTINGS)) {
       this.seedDefaultData();
     } else {
+      // One-time migration: switch legacy 'website' QR mode to Saudi ZATCA TLV QR mode
+      try {
+        if (!localStorage.getItem('mjc_zatca_qr_fix_v1')) {
+          const s = this.getSettings();
+          if (!s.qrType || s.qrType === 'website') {
+            s.qrType = 'zatca';
+            s.showZatcaQr = true;
+            this.saveSettings(s);
+          }
+          localStorage.setItem('mjc_zatca_qr_fix_v1', '1');
+        }
+      } catch (e) {}
       // Ensure invoice 003496 is loaded in existing data
       try {
         const invs = this.getInvoices();
