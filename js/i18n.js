@@ -137,6 +137,34 @@ const I18N = {
       en: 'Sales Quotation (عرض سعر مبيعات)',
       ar: 'عرض سعر مبيعات (Sales Quotation)'
     },
+    optReceiptVoucher: {
+      en: '🧾 Cash Receipt Voucher (سند قبض نقدي)',
+      ar: '🧾 سند قبض نقدي (Cash Receipt Voucher)'
+    },
+    secReceiptVoucherHeading: {
+      en: 'Cash Receipt Voucher Details (تفاصيل سند القبض)',
+      ar: 'تفاصيل سند القبض النقدي (Cash Receipt Voucher)'
+    },
+    lblRvLinkInvoice: {
+      en: 'Link Saved Invoice (Optional)',
+      ar: 'ربط بفاتورة مسجلة (اختياري)'
+    },
+    lblRvRefInvoice: {
+      en: 'Invoice Reference No.',
+      ar: 'رقم مرجع الفاتورة'
+    },
+    lblRvAmount: {
+      en: 'Received Amount (SAR)',
+      ar: 'المبلغ المستلم (ر.س)'
+    },
+    lblRvBeingAr: {
+      en: 'Being / Purpose (Arabic)',
+      ar: 'وذلك عن (عربي)'
+    },
+    lblRvBeingEn: {
+      en: 'Being / Purpose (English)',
+      ar: 'وذلك عن (إنجليزي)'
+    },
     lblDocNumber: {
       en: 'Sequential Doc No.',
       ar: 'رقم المستند (الرقم التسلسلي)'

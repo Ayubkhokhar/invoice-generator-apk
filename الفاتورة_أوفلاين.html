@@ -131,6 +131,7 @@
               <option value="simplified_tax_invoice" selected data-i18n="optSimplifiedTaxInvoice">Simplified Tax Invoice (فاتورة ضريبية مبسطة)</option>
               <option value="tax_invoice" data-i18n="optTaxInvoice">Tax Invoice (فاتورة ضريبية)</option>
               <option value="quotation" data-i18n="optQuotation">Sales Quotation (عرض سعر مبيعات)</option>
+              <option value="receipt_voucher" data-i18n="optReceiptVoucher">🧾 Cash Receipt Voucher (سند قبض نقدي)</option>
             </select>
           </div>
 
@@ -261,8 +262,52 @@
         </details>
       </div>
 
+      <!-- STEP 2B: RECEIPT VOUCHER DETAILS (Shown only for Cash Receipt Voucher) -->
+      <div class="card" id="receipt-voucher-card" style="display: none; border: 1.5px solid #93c5fd; background: #f8fafc;">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="step-num" style="background: #1e3a8a;">2</span>
+            <span data-i18n="secReceiptVoucherHeading">Cash Receipt Voucher Details (تفاصيل سند القبض)</span>
+          </div>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px;">
+          <div class="form-group">
+            <label data-i18n="lblRvLinkInvoice" style="font-weight:700; color: #1e3a8a;">Link Saved Invoice (اختيار فاتورة مسجلة)</label>
+            <select class="form-control" id="rv-invoice-picker" onchange="App.onReceiptInvoiceSelect(this.value)">
+              <option value="">-- Optional: Pick Saved Invoice --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lblRvRefInvoice" style="font-weight:700;">Invoice Reference No. (مرجع الفاتورة)</label>
+            <input type="text" class="form-control" id="rv-ref-invoice" placeholder="e.g. 20342221046409" oninput="App.onReceiptRefInput(this.value)">
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lblRvAmount" style="font-weight:700; color: #1e3a8a;">Received Amount SAR (المبلغ المستلم)</label>
+            <input type="number" step="0.01" class="form-control" id="rv-amount" placeholder="0.00" style="font-size: 16px; font-weight: 800; color: #1e3a8a;" oninput="App.recalculateInvoice()">
+          </div>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div class="form-group">
+            <label data-i18n="lblRvBeingAr" style="font-weight:600;">Being / Purpose - Arabic (وذلك عن - عربي)</label>
+            <textarea class="form-control" id="rv-being-ar" rows="2" dir="rtl" placeholder="سداد قيمة الفاتورة الضريبية رقم (...) كاملة شاملة ضريبة القيمة المضافة"></textarea>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lblRvBeingEn" style="font-weight:600;">Being / Purpose - English</label>
+            <textarea class="form-control" id="rv-being-en" rows="2" dir="ltr" placeholder="Full settlement against VAT Tax Invoice No. (...) inclusive of VAT"></textarea>
+          </div>
+        </div>
+
+        <div class="tafqeet-banner-box" id="rv-summary-tafqeet">
+          <!-- Calculated dynamically -->
+        </div>
+      </div>
+
       <!-- STEP 2 & 3: PRODUCTS & QUANTITY -->
-      <div class="card">
+      <div class="card" id="invoice-items-card">
         <div class="card-header">
           <div class="card-title">
             <span class="step-num">2</span>
@@ -368,8 +413,12 @@
           </div>
         </div>
 
-        <!-- Bottom Action Buttons -->
-        <div class="invoice-bottom-actions">
+        </div>
+      </div>
+
+      <!-- Bottom Action Buttons (Always Visible) -->
+      <div class="card" style="padding: 14px 20px;">
+        <div class="invoice-bottom-actions" style="margin-top: 0; border-top: none; padding-top: 0;">
           <button type="button" class="btn btn-secondary" data-i18n="btnResetDraft" onclick="App.initNewInvoice();">
             🔄 Clear / New Form
           </button>
@@ -470,6 +519,7 @@
             <select class="form-control" id="setting-template" style="font-weight: 700; color: #9e0e24; border-color: #f87171;">
               <option value="zain" selected>🔴 Zain Red Continuous Dot-Matrix Format (فاتورة زين الحمراء - طبق الأصل)</option>
               <option value="mayar">🔵 Mayar Blue Modern ZATCA Format (فاتورة معيار الزرقاء)</option>
+              <option value="b2b">🔷 B2B Clean VAT Tax Invoice (فاتورة ضريبية قياسية - نموذج 2)</option>
             </select>
           </div>
 
@@ -831,7 +881,7 @@
         <!-- Print Format Selector Bar -->
         <div class="print-toolbar" style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
           <!-- Template Chooser -->
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center;">
+          <div id="print-tpl-row" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center;">
             <div style="font-weight: 800; font-size: 13px;">🎨 Invoice Design / شكل الفاتورة:</div>
             <div class="print-format-group">
               <button type="button" class="btn-print-tpl active" data-ptpl="zain" onclick="App.setPrintTemplate('zain')">
@@ -839,6 +889,9 @@
               </button>
               <button type="button" class="btn-print-tpl" data-ptpl="mayar" onclick="App.setPrintTemplate('mayar')">
                 🔵 Mayar Blue Format (فاتورة معيار الزرقاء)
+              </button>
+              <button type="button" class="btn-print-tpl" data-ptpl="b2b" onclick="App.setPrintTemplate('b2b')">
+                🔷 B2B Clean VAT (فاتورة ضريبية قياسية)
               </button>
             </div>
           </div>
@@ -1023,6 +1076,20 @@ const Tafqeet = {
     }
     res += ' ONLY';
     return res;
+  },
+
+  toEnglishTitleWords: function(amount, currencyName = 'Saudi Riyals', subunitName = 'Halalas') {
+    if (amount === null || amount === undefined || isNaN(amount)) return '';
+    const raw = this.toEnglishWords(amount, '', '').trim();
+    // Convert ALL CAPS words into clean Title Case (e.g. Thirty-Five Thousand One Hundred Ninety)
+    let wordsPart = raw.replace(/\s+ONLY$/i, '').trim();
+    const formatted = wordsPart
+      .toLowerCase()
+      .replace(/\b[a-z]/g, c => c.toUpperCase())
+      .replace(/\bAnd\b/g, 'and');
+    const val = parseFloat(amount) || 0;
+    const formattedNum = val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `${formatted} ${currencyName} Only (SAR ${formattedNum})`;
   }
 };
 
@@ -3583,6 +3650,34 @@ const I18N = {
       en: 'Sales Quotation (عرض سعر مبيعات)',
       ar: 'عرض سعر مبيعات (Sales Quotation)'
     },
+    optReceiptVoucher: {
+      en: '🧾 Cash Receipt Voucher (سند قبض نقدي)',
+      ar: '🧾 سند قبض نقدي (Cash Receipt Voucher)'
+    },
+    secReceiptVoucherHeading: {
+      en: 'Cash Receipt Voucher Details (تفاصيل سند القبض)',
+      ar: 'تفاصيل سند القبض النقدي (Cash Receipt Voucher)'
+    },
+    lblRvLinkInvoice: {
+      en: 'Link Saved Invoice (Optional)',
+      ar: 'ربط بفاتورة مسجلة (اختياري)'
+    },
+    lblRvRefInvoice: {
+      en: 'Invoice Reference No.',
+      ar: 'رقم مرجع الفاتورة'
+    },
+    lblRvAmount: {
+      en: 'Received Amount (SAR)',
+      ar: 'المبلغ المستلم (ر.س)'
+    },
+    lblRvBeingAr: {
+      en: 'Being / Purpose (Arabic)',
+      ar: 'وذلك عن (عربي)'
+    },
+    lblRvBeingEn: {
+      en: 'Being / Purpose (English)',
+      ar: 'وذلك عن (إنجليزي)'
+    },
     lblDocNumber: {
       en: 'Sequential Doc No.',
       ar: 'رقم المستند (الرقم التسلسلي)'
@@ -4954,6 +5049,7 @@ const DB = {
       defaultVatRate: 15,
       nextQuotationNumber: 64,
       nextInvoiceNumber: 135746,
+      nextReceiptNumber: 1,
       showZatcaQr: true,
       qrType: 'zatca',
       websiteUrl: 'https://www.mayarjeddah.com',
@@ -4980,10 +5076,23 @@ const DB = {
         }
       });
       return maxNum;
+    } else if (type === 'receipt_voucher') {
+      let maxNum = parseInt(settings.nextReceiptNumber, 10) || 1;
+      invoices.forEach(inv => {
+        if (inv.type === 'receipt_voucher') {
+          const clean = String(inv.number || '').replace(/^CRV-/i, '');
+          const n = parseInt(clean, 10);
+          // Only auto-increment short sequential numbers, not long invoice-derived CRV refs
+          if (!isNaN(n) && n < 10000000 && n >= maxNum) {
+            maxNum = n + 1;
+          }
+        }
+      });
+      return maxNum;
     } else {
       let maxNum = parseInt(settings.nextInvoiceNumber, 10) || 135746;
       invoices.forEach(inv => {
-        if (inv.type !== 'quotation') {
+        if (inv.type !== 'quotation' && inv.type !== 'receipt_voucher') {
           const n = parseInt(inv.number, 10);
           if (!isNaN(n) && n >= maxNum) {
             maxNum = n + 1;
@@ -4996,11 +5105,16 @@ const DB = {
 
   incrementNextNumber: function(type, currentNumber) {
     const settings = this.getSettings();
-    const numInt = parseInt(currentNumber, 10);
+    const clean = String(currentNumber || '').replace(/^CRV-/i, '');
+    const numInt = parseInt(clean, 10);
     if (!isNaN(numInt)) {
       if (type === 'quotation') {
         if (numInt >= (parseInt(settings.nextQuotationNumber, 10) || 1)) {
           settings.nextQuotationNumber = numInt + 1;
+        }
+      } else if (type === 'receipt_voucher') {
+        if (numInt < 10000000 && numInt >= (parseInt(settings.nextReceiptNumber, 10) || 1)) {
+          settings.nextReceiptNumber = numInt + 1;
         }
       } else {
         if (numInt >= (parseInt(settings.nextInvoiceNumber, 10) || 1)) {
@@ -5387,7 +5501,167 @@ const App = {
     const notesEl = document.getElementById('inv-notes');
     if (notesEl) notesEl.value = inv.notes || '';
 
+    // Receipt Voucher fields
+    const rvRefEl = document.getElementById('rv-ref-invoice');
+    if (rvRefEl) rvRefEl.value = inv.refNo || '';
+    const rvAmtEl = document.getElementById('rv-amount');
+    if (rvAmtEl) rvAmtEl.value = (inv.rvAmount !== undefined ? inv.rvAmount : (inv.type === 'receipt_voucher' ? (inv.grandTotal || 0) : '')) || '';
+    const rvBeingArEl = document.getElementById('rv-being-ar');
+    if (rvBeingArEl) rvBeingArEl.value = inv.beingAr || '';
+    const rvBeingEnEl = document.getElementById('rv-being-en');
+    if (rvBeingEnEl) rvBeingEnEl.value = inv.beingEn || '';
+
+    this.populateReceiptInvoiceSelect(inv.refNo || '');
+    this.toggleReceiptVoucherUI(inv.type === 'receipt_voucher');
+
     this.renderInvoiceItemsRows();
+  },
+
+  toggleReceiptVoucherUI: function(isReceipt) {
+    const rvCard = document.getElementById('receipt-voucher-card');
+    const itemsCard = document.getElementById('invoice-items-card');
+    if (rvCard) rvCard.style.display = isReceipt ? 'block' : 'none';
+    if (itemsCard) itemsCard.style.display = isReceipt ? 'none' : 'block';
+  },
+
+  populateReceiptInvoiceSelect: function(selectedRef = '') {
+    const picker = document.getElementById('rv-invoice-picker');
+    if (!picker) return;
+    const isEn = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
+    const invoices = DB.getInvoices().filter(i => i.type !== 'quotation' && i.type !== 'receipt_voucher');
+    picker.innerHTML = `<option value="">${isEn ? '-- Optional: Pick Saved Invoice --' : '-- اختياري: اختر فاتورة مسجلة --'}</option>`;
+    invoices.forEach(i => {
+      const opt = document.createElement('option');
+      opt.value = i.id;
+      const cName = i.customer && i.customer.name ? i.customer.name : (isEn ? 'Cash Customer' : 'عميل نقدي');
+      const amt = parseFloat(i.grandTotal || 0).toLocaleString('en-US', { minimumFractionDigits: 2 });
+      opt.textContent = `#${i.number} - ${cName} (${amt} SAR)`;
+      if (selectedRef && i.number === selectedRef) opt.selected = true;
+      picker.appendChild(opt);
+    });
+  },
+
+  onReceiptInvoiceSelect: function(invoiceId) {
+    if (!invoiceId) return;
+    const src = DB.getInvoiceById(invoiceId);
+    if (!src) return;
+
+    const inv = this.currentInvoice;
+    const refNo = src.number || '';
+    inv.refNo = refNo;
+    if (!inv.id) {
+      inv.number = 'CRV-' + refNo;
+      const numEl = document.getElementById('inv-number');
+      if (numEl) numEl.value = inv.number;
+    }
+
+    const refEl = document.getElementById('rv-ref-invoice');
+    if (refEl) refEl.value = refNo;
+    const drawerRefEl = document.getElementById('inv-ref');
+    if (drawerRefEl) drawerRefEl.value = refNo;
+
+    const amt = parseFloat(src.grandTotal || 0);
+    const rvAmtEl = document.getElementById('rv-amount');
+    if (rvAmtEl) rvAmtEl.value = amt.toFixed(2);
+
+    const pm = (src.paymentMethod === 'bank' || src.paymentMethod === 'card') ? src.paymentMethod : 'cash';
+    inv.paymentMethod = pm;
+    const pmEl = document.getElementById('inv-payment-method');
+    if (pmEl) pmEl.value = pm;
+
+    // Copy Customer / Buyer details
+    if (src.customer) {
+      inv.customer = JSON.parse(JSON.stringify(src.customer));
+      this.populateCustomerSelect(inv.customer.id || '');
+      const setF = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setF('inv-cust-name', inv.customer.name || '');
+      setF('inv-cust-tax', inv.customer.taxNumber || 'لايوجد');
+      setF('inv-cust-phone', inv.customer.phone || '');
+      setF('inv-cust-cr', inv.customer.crNumber || '');
+      setF('inv-cust-postal', inv.customer.postalCode || '');
+      setF('inv-cust-address', inv.customer.address || '');
+      setF('inv-cust-dest', inv.customer.destination || 'محلي');
+      setF('inv-cust-rep', inv.customer.representative || '');
+    }
+
+    const beingAr = `سداد قيمة الفاتورة الضريبية رقم (${refNo}) كاملة شاملة ضريبة القيمة المضافة`;
+    const beingEn = `Full settlement against VAT Tax Invoice No. (${refNo}) inclusive of VAT`;
+    inv.beingAr = beingAr;
+    inv.beingEn = beingEn;
+    const bArEl = document.getElementById('rv-being-ar');
+    if (bArEl) bArEl.value = beingAr;
+    const bEnEl = document.getElementById('rv-being-en');
+    if (bEnEl) bEnEl.value = beingEn;
+
+    this.recalculateInvoice();
+  },
+
+  onReceiptRefInput: function(val) {
+    const ref = (val || '').trim();
+    if (!this.currentInvoice) return;
+    this.currentInvoice.refNo = ref;
+    const bArEl = document.getElementById('rv-being-ar');
+    const bEnEl = document.getElementById('rv-being-en');
+    if (bArEl && (!bArEl.value.trim() || bArEl.value.includes('سداد قيمة الفاتورة الضريبية رقم'))) {
+      bArEl.value = ref ? `سداد قيمة الفاتورة الضريبية رقم (${ref}) كاملة شاملة ضريبة القيمة المضافة` : '';
+    }
+    if (bEnEl && (!bEnEl.value.trim() || bEnEl.value.includes('Full settlement against VAT Tax Invoice No.'))) {
+      bEnEl.value = ref ? `Full settlement against VAT Tax Invoice No. (${ref}) inclusive of VAT` : '';
+    }
+  },
+
+  createReceiptVoucherFromInvoice: function(invoiceId) {
+    const src = DB.getInvoiceById(invoiceId);
+    if (!src) return;
+    const settings = DB.getSettings();
+    const today = new Date();
+    const dateStr = today.toISOString().split('T')[0];
+    const timeStr = today.toTimeString().split(' ')[0];
+    const refNo = src.number || '';
+
+    const rvDraft = {
+      id: null,
+      type: 'receipt_voucher',
+      typeNameAr: 'سند قبض نقدي',
+      typeNameEn: 'Cash Receipt Voucher',
+      number: 'CRV-' + refNo,
+      date: dateStr,
+      hijriDate: (typeof HijriConverter !== 'undefined') ? HijriConverter.toHijri(dateStr, -1) : '',
+      time: timeStr,
+      paymentMethod: (src.paymentMethod === 'bank' || src.paymentMethod === 'card') ? src.paymentMethod : 'cash',
+      orderNo: '',
+      refNo: refNo,
+      currency: settings.currency || 'SR ريال',
+      exchangeRate: 1,
+      costCenter: settings.costCenter || 'م.تكلفة 1 - 001',
+      salesRep: settings.salesRep || '10-المدير',
+      warehouse: settings.warehouse || 'مستودع 1 - 01',
+      pageInfo: '1 من 1',
+      customer: src.customer ? JSON.parse(JSON.stringify(src.customer)) : { name: '', taxNumber: 'لايوجد' },
+      items: [],
+      rvAmount: parseFloat(src.grandTotal || 0),
+      beingAr: `سداد قيمة الفاتورة الضريبية رقم (${refNo}) كاملة شاملة ضريبة القيمة المضافة`,
+      beingEn: `Full settlement against VAT Tax Invoice No. (${refNo}) inclusive of VAT`,
+      totalQuantity: 1,
+      subtotal: parseFloat(src.grandTotal || 0),
+      additions: 0,
+      grossTotal: parseFloat(src.grandTotal || 0),
+      discountPercent: 0,
+      discountAmount: 0,
+      netTotal: parseFloat(src.grandTotal || 0),
+      vatTotal: 0,
+      grandTotal: parseFloat(src.grandTotal || 0),
+      tafqeet: '',
+      paidAmount: parseFloat(src.grandTotal || 0),
+      remainingAmount: 0,
+      user: settings.salesRep || '10-المدير',
+      versionNo: 0,
+      notes: '',
+      status: 'paid'
+    };
+
+    this.initNewInvoice(rvDraft);
+    this.switchTab('new-invoice-tab');
   },
 
   onPaymentMethodChange: function() {
@@ -5407,17 +5681,43 @@ const App = {
     } else if (docType === 'tax_invoice') {
       this.currentInvoice.typeNameAr = 'فاتورة ضريبية';
       this.currentInvoice.typeNameEn = 'Tax Invoice';
+    } else if (docType === 'receipt_voucher') {
+      this.currentInvoice.typeNameAr = 'سند قبض نقدي';
+      this.currentInvoice.typeNameEn = 'Cash Receipt Voucher';
     } else {
       this.currentInvoice.typeNameAr = 'فاتورة ضريبية مبسطة';
       this.currentInvoice.typeNameEn = 'Simplified Tax Invoice';
     }
-    
+
+    this.toggleReceiptVoucherUI(docType === 'receipt_voucher');
+    if (docType === 'receipt_voucher') {
+      this.populateReceiptInvoiceSelect(this.currentInvoice.refNo || '');
+      if (!this.currentInvoice.items) this.currentInvoice.items = [];
+    } else if (!this.currentInvoice.items || this.currentInvoice.items.length === 0) {
+      this.currentInvoice.items = [{
+        sr: 1,
+        code: '',
+        description: '',
+        unit: 'كرتون',
+        quantity: 1,
+        price: 0,
+        net: 0,
+        vatRate: DB.getSettings().defaultVatRate || 15,
+        vatAmount: 0,
+        totalWithVat: 0
+      }];
+      this.renderInvoiceItemsRows();
+    }
+
     if (!this.currentInvoice.id) {
-      const nextNum = String(DB.getNextInvoiceNumber(docType)).padStart(6, '0');
+      const seq = String(DB.getNextInvoiceNumber(docType)).padStart(6, '0');
+      const nextNum = (docType === 'receipt_voucher') ? ('CRV-' + seq) : seq;
       this.currentInvoice.number = nextNum;
       const numEl = document.getElementById('inv-number');
       if (numEl) numEl.value = nextNum;
     }
+
+    this.recalculateInvoice();
   },
 
   populateCustomerSelect: function(selectedId = '') {
@@ -5737,11 +6037,39 @@ const App = {
   },
 
   recalculateInvoice: function() {
+    const isEn = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
+
+    // Special calculation path for Cash Receipt Voucher
+    if (this.currentInvoice && this.currentInvoice.type === 'receipt_voucher') {
+      const rvAmt = parseFloat(document.getElementById('rv-amount')?.value) || 0;
+      this.currentInvoice.totalQuantity = 1;
+      this.currentInvoice.subtotal = rvAmt;
+      this.currentInvoice.additions = 0;
+      this.currentInvoice.grossTotal = rvAmt;
+      this.currentInvoice.discountPercent = 0;
+      this.currentInvoice.discountAmount = 0;
+      this.currentInvoice.netTotal = rvAmt;
+      this.currentInvoice.vatTotal = 0;
+      this.currentInvoice.grandTotal = rvAmt;
+      this.currentInvoice.rvAmount = rvAmt;
+      this.currentInvoice.paidAmount = rvAmt;
+      this.currentInvoice.remainingAmount = 0;
+
+      const arWords = (typeof Tafqeet !== 'undefined') ? (Tafqeet.toArabicWords ? Tafqeet.toArabicWords(rvAmt, 'ريالاً سعودياً', 'هللة') : Tafqeet.convert(rvAmt)) : '';
+      const enWords = (typeof Tafqeet !== 'undefined' && Tafqeet.toEnglishTitleWords) ? Tafqeet.toEnglishTitleWords(rvAmt, 'Saudi Riyals', 'Halalas') : '';
+      this.currentInvoice.tafqeet = isEn ? enWords : arWords;
+
+      const rvTafqeetEl = document.getElementById('rv-summary-tafqeet');
+      if (rvTafqeetEl) {
+        rvTafqeetEl.innerHTML = `<div>${arWords}</div>${enWords ? `<div style="font-size:11px;font-weight:600;color:#1e3a8a;margin-top:3px;">${enWords}</div>` : ''}`;
+      }
+      return;
+    }
+
     let totalQty = 0;
     let subtotal = 0;
     let totalVat = 0;
 
-    const isEn = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
     const defaultVat = (DB.getSettings().defaultVatRate !== undefined && DB.getSettings().defaultVatRate !== null && !isNaN(parseFloat(DB.getSettings().defaultVatRate))) ? parseFloat(DB.getSettings().defaultVatRate) : 15;
 
     this.currentInvoice.items.forEach((item, idx) => {
@@ -5848,18 +6176,37 @@ const App = {
     // Read form headers into state
     const inv = this.currentInvoice;
     inv.type = document.getElementById('inv-type')?.value || 'quotation';
-    inv.typeNameAr = inv.type === 'quotation' ? 'عرض سعر مبيعات' : 'فاتورة ضريبية';
-    inv.typeNameEn = inv.type === 'quotation' ? 'Sales Quotation' : 'Tax Invoice';
+    if (inv.type === 'quotation') {
+      inv.typeNameAr = 'عرض سعر مبيعات';
+      inv.typeNameEn = 'Sales Quotation';
+    } else if (inv.type === 'receipt_voucher') {
+      inv.typeNameAr = 'سند قبض نقدي';
+      inv.typeNameEn = 'Cash Receipt Voucher';
+    } else if (inv.type === 'simplified_tax_invoice') {
+      inv.typeNameAr = 'فاتورة ضريبية مبسطة';
+      inv.typeNameEn = 'Simplified Tax Invoice';
+    } else {
+      inv.typeNameAr = 'فاتورة ضريبية';
+      inv.typeNameEn = 'Tax Invoice';
+    }
     inv.number = document.getElementById('inv-number')?.value || '000001';
     inv.date = document.getElementById('inv-date')?.value || new Date().toISOString().split('T')[0];
     inv.hijriDate = document.getElementById('inv-hijri-date')?.value || '';
     inv.time = document.getElementById('inv-time')?.value || new Date().toTimeString().split(' ')[0];
     inv.orderNo = document.getElementById('inv-order')?.value || document.getElementById('inv-order-no')?.value || '';
-    inv.refNo = document.getElementById('inv-ref')?.value || document.getElementById('inv-ref-no')?.value || '';
+    inv.refNo = (inv.type === 'receipt_voucher')
+      ? (document.getElementById('rv-ref-invoice')?.value?.trim() || document.getElementById('inv-ref')?.value || '')
+      : (document.getElementById('inv-ref')?.value || document.getElementById('inv-ref-no')?.value || '');
     inv.paymentMethod = document.getElementById('inv-payment-method')?.value || 'cash';
     inv.costCenter = document.getElementById('inv-cost-center')?.value || '';
     inv.salesRep = document.getElementById('inv-sales-rep')?.value || '';
     inv.warehouse = document.getElementById('inv-warehouse')?.value || '';
+    if (inv.type === 'receipt_voucher') {
+      inv.rvAmount = parseFloat(document.getElementById('rv-amount')?.value) || 0;
+      inv.beingAr = document.getElementById('rv-being-ar')?.value?.trim() || '';
+      inv.beingEn = document.getElementById('rv-being-en')?.value?.trim() || '';
+      inv.status = 'paid';
+    }
 
     inv.customer = {
       id: document.getElementById('inv-customer-picker')?.value || '',
@@ -5922,6 +6269,12 @@ const App = {
 
       this.renderPrintInvoiceTemplate(inv, lang, tpl);
 
+      // Hide invoice design switcher when viewing Cash Receipt Voucher (uses its own dedicated format)
+      const tplRow = document.getElementById('print-tpl-row');
+      if (tplRow) {
+        tplRow.style.display = (inv.type === 'receipt_voucher') ? 'none' : 'flex';
+      }
+
       // Update active button state in print modal
       document.querySelectorAll('.btn-print-lang').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.plang === lang);
@@ -5968,7 +6321,7 @@ const App = {
     const printEl = document.getElementById('invoice-print-wrapper');
     if (!printEl) return;
 
-    const prefix = (inv.type === 'quotation') ? 'Quotation' : 'Invoice';
+    const prefix = (inv.type === 'quotation') ? 'Quotation' : ((inv.type === 'receipt_voucher') ? 'ReceiptVoucher' : 'Invoice');
     const filename = `${prefix}-${inv.number || '000001'}.pdf`;
 
     const dlBtn = document.querySelector('button[onclick*="downloadPdf"]');
@@ -6299,11 +6652,352 @@ const App = {
 
     const tpl = templateOverride || this.currentPrintTemplate || settings.activeTemplate || 'zain';
 
-    if (tpl === 'mayar') {
+    if (inv.type === 'receipt_voucher') {
+      this.renderReceiptVoucherTemplate(inv, pLang, settings, fmt);
+    } else if (tpl === 'mayar') {
       this.renderMayarInvoiceTemplate(inv, pLang, settings, lbl, fmt, qrSvgHtml, logoHtml, qrCaptionText, tafqeetText);
+    } else if (tpl === 'b2b') {
+      this.renderB2BInvoiceTemplate(inv, pLang, settings, lbl, fmt, qrSvgHtml);
     } else {
       this.renderZainInvoiceTemplate(inv, pLang, settings, fmt, qrSvgHtml, logoHtml, arTafqeet, enTafqeet);
     }
+  },
+
+  // -------------------------------------------------------------------------
+  // 🧾 CASH RECEIPT VOUCHER FORMAT (Exact 1:1 Replica - PDF 1)
+  // -------------------------------------------------------------------------
+  renderReceiptVoucherTemplate: function(inv, pLang, settings, fmt) {
+    const printEl = document.getElementById('invoice-print-wrapper');
+    if (!printEl) return;
+
+    const amount = parseFloat(inv.rvAmount !== undefined ? inv.rvAmount : (inv.grandTotal || 0)) || 0;
+    const cust = inv.customer || {};
+
+    // Format date DD/MM/YYYY
+    let dispDate = inv.date || '';
+    const dMatch = dispDate.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (dMatch) dispDate = `${dMatch[3].padStart(2, '0')}/${dMatch[2].padStart(2, '0')}/${dMatch[1]}`;
+
+    const payModeMap = {
+      cash: '<span dir="rtl">نقدًا</span> / <span dir="ltr">Cash</span>',
+      bank: '<span dir="rtl">تحويل بنكي</span> / <span dir="ltr">Bank Transfer</span>',
+      card: '<span dir="rtl">شبكة (مدى)</span> / <span dir="ltr">Card / Mada</span>',
+      credit: '<span dir="rtl">آجل</span> / <span dir="ltr">Credit</span>'
+    };
+    const payModeText = payModeMap[inv.paymentMethod || 'cash'] || payModeMap.cash;
+
+    const buyerAddressParts = [cust.address, cust.destination, cust.postalCode].filter(Boolean);
+    const buyerAddr = buyerAddressParts.length > 0 ? buyerAddressParts.join(' - ') : '-';
+
+    const arWords = (typeof Tafqeet !== 'undefined' && Tafqeet.toArabicWords)
+      ? `${Tafqeet.toArabicWords(amount, 'ريالاً سعودياً', 'هللة')} (${fmt(amount)} ر.س)`
+      : `${fmt(amount)} ر.س`;
+    const enWords = (typeof Tafqeet !== 'undefined' && Tafqeet.toEnglishTitleWords)
+      ? Tafqeet.toEnglishTitleWords(amount, 'Saudi Riyals', 'Halalas')
+      : `SAR ${fmt(amount)}`;
+
+    const refNo = inv.refNo || '-';
+    const beingAr = inv.beingAr || (inv.refNo ? `سداد قيمة الفاتورة الضريبية رقم (${inv.refNo}) كاملة شاملة ضريبة القيمة المضافة` : 'دفعة نقدية مستلمة من العميل');
+    const beingEn = inv.beingEn || (inv.refNo ? `Full settlement against VAT Tax Invoice No. (${inv.refNo}) inclusive of VAT` : 'Cash payment received from customer');
+
+    const sellerAddrEn = settings.addressEn || settings.address || 'Jeddah, KSA';
+    const sellerAddrAr = settings.addressAr || settings.address || 'جدة، المملكة العربية السعودية';
+
+    printEl.innerHTML = `
+      <div class="crv-container">
+        <div class="crv-top-content">
+          <!-- Header -->
+          <div class="crv-header">
+            <div class="crv-header-en" dir="ltr">
+              <div class="crv-comp-name">${settings.companyNameEn || 'Company Name'}</div>
+              <div>VAT No: ${settings.taxNumber || ''}</div>
+              <div>CR No: ${settings.crNumber || ''}</div>
+              <div>${sellerAddrEn}</div>
+            </div>
+            <div class="crv-header-ar" dir="rtl">
+              <div class="crv-comp-name">${settings.companyNameAr || 'اسم المنشأة'}</div>
+              <div>الرقم الضريبي / VAT No: ${settings.taxNumber || ''}</div>
+              <div>السجل التجاري / CR No: ${settings.crNumber || ''}</div>
+              <div>العنوان: ${sellerAddrAr}</div>
+            </div>
+          </div>
+
+          <!-- Centered Voucher Title Pill -->
+          <div class="crv-title-pill-wrap">
+            <div class="crv-title-pill">
+              <span dir="ltr">CASH RECEIPT VOUCHER</span> / <span dir="rtl">سند قبض نقدي</span>
+            </div>
+          </div>
+
+          <!-- 4-Cell Metadata Grid -->
+          <table class="crv-meta-table">
+            <tbody>
+              <tr>
+                <td class="crv-meta-val" dir="ltr" style="text-align:right;">${dispDate}</td>
+                <td class="crv-meta-lbl"><span dir="rtl">التاريخ</span> / <span dir="ltr">Date:</span></td>
+                <td class="crv-meta-val" dir="ltr" style="text-align:right;">${inv.number || 'CRV-000001'}</td>
+                <td class="crv-meta-lbl"><span dir="rtl">رقم السند</span><br><span dir="ltr">Voucher No:</span></td>
+              </tr>
+              <tr>
+                <td class="crv-meta-val">${payModeText}</td>
+                <td class="crv-meta-lbl"><span dir="rtl">طريقة الدفع</span><br><span dir="ltr">Payment Mode:</span></td>
+                <td class="crv-meta-val" dir="ltr" style="text-align:right;">${refNo}</td>
+                <td class="crv-meta-lbl"><span dir="rtl">مرجع الفاتورة</span><br><span dir="ltr">Invoice Ref:</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Received Amount Banner -->
+          <div class="crv-amount-banner">
+            <div class="crv-amount-num">${fmt(amount)} SAR / ر.س</div>
+            <div class="crv-amount-lbl"><span dir="rtl">المبلغ المستلم</span> / <span dir="ltr">Received Amount:</span></div>
+          </div>
+
+          <!-- Main Details Card -->
+          <div class="crv-details-card">
+            <div class="crv-detail-row">
+              <div class="crv-detail-val"><strong>${cust.name || 'نقدي'}</strong></div>
+              <div class="crv-detail-lbl"><span dir="rtl">استلمنا من السادة</span> / <span dir="ltr">Received From:</span></div>
+            </div>
+            <div class="crv-detail-row">
+              <div class="crv-detail-val" dir="ltr" style="text-align:right;">${cust.taxNumber || 'لايوجد'}</div>
+              <div class="crv-detail-lbl"><span dir="rtl">الرقم الضريبي</span> / <span dir="ltr">Buyer VAT No:</span></div>
+            </div>
+            <div class="crv-detail-row">
+              <div class="crv-detail-val">${buyerAddr}</div>
+              <div class="crv-detail-lbl"><span dir="rtl">العنوان</span> / <span dir="ltr">Address:</span></div>
+            </div>
+            <div class="crv-detail-row">
+              <div class="crv-detail-val">
+                <div dir="rtl">${arWords}</div>
+                <div dir="ltr" style="margin-top: 3px; color: #334155;">${enWords}</div>
+              </div>
+              <div class="crv-detail-lbl"><span dir="rtl">مبلغ وقدره</span> / <span dir="ltr">The Sum Of:</span></div>
+            </div>
+            <div class="crv-detail-row">
+              <div class="crv-detail-val">
+                <div dir="rtl">${beingAr}</div>
+                <div dir="ltr" style="margin-top: 3px; color: #334155;">${beingEn}</div>
+              </div>
+              <div class="crv-detail-lbl"><span dir="rtl">وذلك عن</span> / <span dir="ltr">Being:</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Signatures & Footer -->
+        <div>
+          <div class="crv-signatures">
+            <div class="crv-sig-box">
+              <div class="sig-ar">الختم والاعتماد</div>
+              <div class="sig-en">Authorized Signature &amp; Stamp</div>
+            </div>
+            <div class="crv-sig-box">
+              <div class="sig-ar">المستلم</div>
+              <div class="sig-en">Receiver</div>
+            </div>
+            <div class="crv-sig-box">
+              <div class="sig-ar">المحاسب</div>
+              <div class="sig-en">Accountant</div>
+            </div>
+          </div>
+
+          <div class="crv-footer-bar">
+            <div>Page 1 of 1</div>
+            <div dir="rtl">${settings.companyNameAr || ''} - سند قبض / Cash Receipt Voucher</div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  // -------------------------------------------------------------------------
+  // 🔷 B2B CLEAN VAT TAX INVOICE FORMAT (Exact 1:1 Replica - PDF 2)
+  // -------------------------------------------------------------------------
+  renderB2BInvoiceTemplate: function(inv, pLang, settings, lbl, fmt, qrSvgHtml) {
+    const printEl = document.getElementById('invoice-print-wrapper');
+    if (!printEl) return;
+
+    let titleAr = 'فاتورة ضريبية';
+    let titleEn = 'VAT TAX INVOICE';
+    if (inv.type === 'quotation') {
+      titleAr = 'عرض سعر مبيعات';
+      titleEn = 'SALES QUOTATION';
+    } else if (inv.type === 'simplified_tax_invoice') {
+      titleAr = 'فاتورة ضريبية مبسطة';
+      titleEn = 'SIMPLIFIED TAX INVOICE';
+    }
+
+    // Format date DD/MM/YYYY
+    let dispDate = inv.date || '';
+    const dMatch = dispDate.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (dMatch) dispDate = `${dMatch[3].padStart(2, '0')}/${dMatch[2].padStart(2, '0')}/${dMatch[1]}`;
+
+    const cust = inv.customer || {};
+    const custAddrText = [cust.address, cust.destination].filter(Boolean).join(' / ') || '-';
+    const custPostal = (cust.postalCode !== undefined && cust.postalCode !== null && String(cust.postalCode).trim() !== '') ? String(cust.postalCode).trim() : '-';
+
+    // Extract seller city & postal digits cleanly if formatted
+    const sellerStreet = settings.addressAr ? (settings.addressEn ? `${settings.addressAr} / ${settings.addressEn}` : settings.addressAr) : (settings.addressEn || '-');
+    const postalMatch = String(settings.postalEn || settings.postalAr || '').match(/\d{5}/);
+    const sellerPostal = postalMatch ? postalMatch[0] : (settings.postalEn || settings.postalAr || '-');
+    const sellerCity = (settings.addressEn && /riyadh/i.test(settings.addressEn)) ? 'الرياض / RIYADH' : 'جدة / JEDDAH';
+
+    const rowsHtml = (inv.items || []).map((item, idx) => `
+      <tr>
+        <td style="width: 28px; font-weight: 700;">${item.sr || (idx + 1)}</td>
+        <td class="b2b-desc">${item.description || ''}</td>
+        <td style="width: 52px; font-weight: 700;">${parseFloat(item.quantity || 0).toLocaleString('en-US')}</td>
+        <td style="width: 68px;">${item.unit || ''}</td>
+        <td style="width: 72px;">${fmt(item.price)}</td>
+        <td style="width: 78px; font-weight: 700;">${fmt(item.net)}</td>
+        <td style="width: 72px;">${fmt(item.vatAmount)}</td>
+        <td style="width: 82px; font-weight: 800;">${fmt(item.totalWithVat)}</td>
+      </tr>
+    `).join('');
+
+    const discAmt = parseFloat(inv.discountAmount || 0);
+
+    printEl.innerHTML = `
+      <div class="b2b-container">
+        <div>
+          <!-- Top Clean Header -->
+          <div class="b2b-header">
+            <div class="b2b-header-meta">
+              <div>Invoice No / <span dir="rtl">رقم الفاتورة</span>: <strong>${inv.number || '000001'}</strong></div>
+              <div>Date / <span dir="rtl">التاريخ</span>: <strong>${dispDate}</strong>${inv.time ? ` <span style="font-size:10px; color:#64748b;">(${inv.time})</span>` : ''}</div>
+            </div>
+            <div class="b2b-header-title">
+              <div class="b2b-title-ar">${titleAr}</div>
+              <div class="b2b-title-en">${titleEn}</div>
+            </div>
+          </div>
+
+          <!-- Buyer & Seller Side-by-Side Cards -->
+          <div class="b2b-parties-grid">
+            <!-- Buyer Details Card -->
+            <div class="b2b-party-card">
+              <div class="b2b-party-card-head">
+                <span>Buyer Details</span>
+                <span dir="rtl">تفاصيل العميل</span>
+              </div>
+              <div class="b2b-party-row">
+                <div class="b2b-party-val" style="text-align:right;">${cust.name || 'نقدي'}</div>
+                <div class="b2b-party-lbl"><span dir="rtl">الاسم</span> / Name:</div>
+              </div>
+              <div class="b2b-party-row">
+                <div class="b2b-party-val">${cust.taxNumber || 'لايوجد'}</div>
+                <div class="b2b-party-lbl"><span dir="rtl">الرقم الضريبي</span> / VAT No:</div>
+              </div>
+              <div class="b2b-party-row">
+                <div class="b2b-party-val" style="text-align:right;">${custAddrText}</div>
+                <div class="b2b-party-lbl"><span dir="rtl">العنوان</span> / Address:</div>
+              </div>
+              <div class="b2b-party-row">
+                <div class="b2b-party-val">${custPostal}</div>
+                <div class="b2b-party-lbl"><span dir="rtl">الرمز البريدي</span> / Postal Code:</div>
+              </div>
+            </div>
+
+            <!-- Seller Details Card -->
+            <div class="b2b-party-card">
+              <div class="b2b-party-card-head">
+                <span>Seller Details</span>
+                <span dir="rtl">تفاصيل المورد</span>
+              </div>
+              <div class="b2b-party-row">
+                <div class="b2b-party-val" style="text-align:right;">${settings.companyNameAr || settings.companyNameEn || ''}</div>
+                <div class="b2b-party-lbl"><span dir="rtl">الاسم</span> / Name:</div>
+              </div>
+              <div class="b2b-party-row">
+                <div class="b2b-party-val">${settings.taxNumber || ''}</div>
+                <div class="b2b-party-lbl"><span dir="rtl">الرقم الضريبي</span> / VAT No:</div>
+              </div>
+              <div class="b2b-party-row">
+                <div class="b2b-party-val" dir="ltr" style="text-align:right;">${settings.crNumber || ''}</div>
+                <div class="b2b-party-lbl"><span dir="rtl">رقم السجل</span> / CR No:</div>
+              </div>
+              <div class="b2b-party-row">
+                <div class="b2b-party-val" style="text-align:right;">${sellerStreet}</div>
+                <div class="b2b-party-lbl"><span dir="rtl">الشارع</span> / Street:</div>
+              </div>
+              <div class="b2b-party-row">
+                <div class="b2b-party-val">${sellerCity}</div>
+                <div class="b2b-party-lbl"><span dir="rtl">المدينة</span> / City:</div>
+              </div>
+              <div class="b2b-party-row">
+                <div class="b2b-party-val">${sellerPostal}</div>
+                <div class="b2b-party-lbl"><span dir="rtl">الرمز البريدي</span> / Postal Code:</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Items Table (RTL order matching reference: # on right, Total on left) -->
+          <table class="b2b-table" dir="rtl">
+            <thead>
+              <tr>
+                <th style="width: 28px;">#</th>
+                <th>البيان<br>Description</th>
+                <th style="width: 52px;">الكمية<br>Qty</th>
+                <th style="width: 68px;">الوحدة<br>Unit</th>
+                <th style="width: 72px;">سعر الوحدة<br>Unit Price</th>
+                <th style="width: 78px;">الصافي<br>Net Amt</th>
+                <th style="width: 72px;">الضريبة<br>VAT 15%</th>
+                <th style="width: 82px;">الإجمالي<br>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+
+          <!-- Bottom Totals + QR -->
+          <div class="b2b-bottom-grid">
+            <div class="b2b-totals-box">
+              <div class="b2b-total-row">
+                <div class="b2b-total-val">${fmt(inv.netTotal || inv.subtotal)} SAR</div>
+                <div class="b2b-total-lbl">
+                  <div dir="rtl">الإجمالي غير شامل الضريبة</div>
+                  <div>Total Excl. VAT</div>
+                </div>
+              </div>
+              ${discAmt > 0 ? `
+                <div class="b2b-total-row">
+                  <div class="b2b-total-val">-${fmt(discAmt)} SAR</div>
+                  <div class="b2b-total-lbl">
+                    <div dir="rtl">الخصم</div>
+                    <div>Discount</div>
+                  </div>
+                </div>
+              ` : ''}
+              <div class="b2b-total-row">
+                <div class="b2b-total-val">${fmt(inv.vatTotal)} SAR</div>
+                <div class="b2b-total-lbl">
+                  <div dir="rtl">ضريبة القيمة المضافة (15%)</div>
+                  <div>VAT (15%)</div>
+                </div>
+              </div>
+              <div class="b2b-total-row b2b-grand-row">
+                <div class="b2b-total-val">${fmt(inv.grandTotal)} SAR</div>
+                <div class="b2b-total-lbl">
+                  <div dir="rtl">المبلغ الإجمالي شامل الضريبة</div>
+                  <div>Grand Total Incl. VAT</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="b2b-qr-box">
+              ${qrSvgHtml || '<div style="font-size:10px;color:#888;">ZATCA QR</div>'}
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Footer Strip -->
+        <div class="b2b-footer-bar">
+          <div>Page 1 of 1</div>
+          <div>ZATCA ${titleEn} - <span dir="rtl">${titleAr}</span></div>
+        </div>
+      </div>
+    `;
   },
 
   // -------------------------------------------------------------------------
@@ -6890,14 +7584,17 @@ const App = {
     }
 
     listContainer.innerHTML = invoices.map(inv => {
-      const typeLabel = isEn 
-        ? (inv.type === 'quotation' ? 'Quotation' : 'Tax Invoice')
-        : (inv.typeNameAr || (inv.type === 'quotation' ? 'عرض سعر' : 'فاتورة ضريبية'));
+      const typeLabel = isEn
+        ? (inv.type === 'quotation' ? 'Quotation' : (inv.type === 'receipt_voucher' ? 'Receipt Voucher' : 'Tax Invoice'))
+        : (inv.typeNameAr || (inv.type === 'quotation' ? 'عرض سعر' : (inv.type === 'receipt_voucher' ? 'سند قبض نقدي' : 'فاتورة ضريبية')));
+      const badgeClass = inv.type === 'quotation' ? 'badge-info' : (inv.type === 'receipt_voucher' ? 'badge-success' : 'badge-primary');
       const isPaid = (inv.paymentMethod !== 'credit') || (inv.remainingAmount <= 0);
-      const statusText = isPaid
-        ? (isEn ? 'Paid in Full' : 'مدفوع بالكامل')
-        : ((isEn ? 'Due: ' : 'متبقي: ') + (inv.remainingAmount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 }));
-      const statusColor = isPaid ? '#059669' : '#d97706';
+      const statusText = (inv.type === 'receipt_voucher')
+        ? (isEn ? 'Receipt Issued' : 'سند قبض معتمد')
+        : (isPaid
+          ? (isEn ? 'Paid in Full' : 'مدفوع بالكامل')
+          : ((isEn ? 'Due: ' : 'متبقي: ') + (inv.remainingAmount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })));
+      const statusColor = (isPaid || inv.type === 'receipt_voucher') ? '#059669' : '#d97706';
       const custName = inv.customer && inv.customer.name ? inv.customer.name : (isEn ? 'Cash Customer' : 'عميل نقدي');
 
       return `
@@ -6905,7 +7602,7 @@ const App = {
           <td class="col-docno" style="font-weight: bold;">
             <div class="mobile-card-header">
               <span class="mobile-docno-badge">#${inv.number}</span>
-              <span class="badge ${inv.type === 'quotation' ? 'badge-info' : 'badge-primary'} mobile-type-badge">
+              <span class="badge ${badgeClass} mobile-type-badge">
                 ${typeLabel}
               </span>
               <span class="mobile-date-text">${inv.date}</span>
@@ -6913,7 +7610,7 @@ const App = {
             <span class="desktop-cell-text">${inv.number}</span>
           </td>
           <td class="col-doctype desktop-only-cell">
-            <span class="badge ${inv.type === 'quotation' ? 'badge-info' : 'badge-primary'}">
+            <span class="badge ${badgeClass}">
               ${typeLabel}
             </span>
           </td>
@@ -6944,6 +7641,11 @@ const App = {
               <button type="button" class="btn btn-sm btn-primary action-btn-main" onclick="event.stopPropagation(); App.printInvoice('${inv.id}')" title="${isEn ? 'View & Print' : 'عرض وطباعة'}">
                 🖨️ ${isEn ? 'View / Print' : 'عرض وطباعة'}
               </button>
+              ${(inv.type !== 'quotation' && inv.type !== 'receipt_voucher') ? `
+                <button type="button" class="btn btn-sm btn-outline action-btn-sec" onclick="event.stopPropagation(); App.createReceiptVoucherFromInvoice('${inv.id}')" title="${isEn ? 'Create Cash Receipt Voucher' : 'إنشاء سند قبض نقدي'}">
+                  🧾
+                </button>
+              ` : ''}
               <button type="button" class="btn btn-sm btn-outline action-btn-sec" onclick="event.stopPropagation(); App.editInvoice('${inv.id}')" title="${isEn ? 'Edit' : 'تعديل'}">
                 ✏️ ${isEn ? 'Edit' : 'تعديل'}
               </button>
@@ -6973,7 +7675,8 @@ const App = {
     if (inv) {
       const copy = JSON.parse(JSON.stringify(inv));
       copy.id = null;
-      copy.number = String(DB.getNextInvoiceNumber(copy.type)).padStart(6, '0');
+      const seq = String(DB.getNextInvoiceNumber(copy.type)).padStart(6, '0');
+      copy.number = (copy.type === 'receipt_voucher') ? ('CRV-' + seq) : seq;
       copy.date = new Date().toISOString().split('T')[0];
       copy.time = new Date().toTimeString().split(' ')[0];
       copy.hijriDate = HijriConverter.toHijri(copy.date, -1);

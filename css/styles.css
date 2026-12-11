@@ -2164,3 +2164,436 @@ textarea.form-control {
   color: #fff;
 }
 
+/* ==========================================================================
+   CASH RECEIPT VOUCHER FORMAT (Exact 1:1 Replica - PDF 1)
+   ========================================================================== */
+.crv-container {
+  width: 100%;
+  max-width: 100%;
+  min-height: 270mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #1e293b;
+  font-family: 'Arial', 'Cairo', sans-serif;
+  font-size: 11px;
+  line-height: 1.45;
+  padding: 6mm 6mm 4mm;
+  box-sizing: border-box;
+  background: #ffffff;
+  direction: ltr;
+  letter-spacing: normal !important;
+}
+
+.crv-top-content {
+  width: 100%;
+}
+
+.crv-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.crv-header-en {
+  text-align: left;
+  font-size: 10.5px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.crv-header-en .crv-comp-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin-bottom: 2px;
+}
+
+.crv-header-ar {
+  text-align: right;
+  direction: rtl;
+  font-size: 10.5px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.crv-header-ar .crv-comp-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin-bottom: 2px;
+}
+
+.crv-title-pill-wrap {
+  text-align: center;
+  margin: 6px 0 18px;
+}
+
+.crv-title-pill {
+  display: inline-block;
+  border: 1.5px solid #2b4c7e;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 6px 34px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+}
+
+.crv-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  table-layout: fixed;
+}
+
+.crv-meta-table td {
+  border: 1px solid #cbd5e1;
+  padding: 9px 12px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.crv-meta-lbl {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  text-align: right;
+  width: 23%;
+}
+
+.crv-meta-val {
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: right;
+  width: 27%;
+  word-break: break-word;
+}
+
+.crv-amount-banner {
+  border: 1.5px solid #2b4c7e;
+  background: #f0f7ff;
+  border-radius: 6px;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.crv-amount-num {
+  font-size: 19px;
+  font-weight: 900;
+  color: #1e3a8a;
+  direction: ltr;
+}
+
+.crv-amount-lbl {
+  font-size: 12px;
+  font-weight: 800;
+  color: #1e3a8a;
+  text-align: right;
+}
+
+.crv-details-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px 18px;
+  background: #ffffff;
+  margin-bottom: 24px;
+}
+
+.crv-detail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #cbd5e1;
+  align-items: start;
+}
+
+.crv-detail-row:last-child {
+  border-bottom: none;
+}
+
+.crv-detail-val {
+  text-align: right;
+  font-size: 11px;
+  color: #0f172a;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.crv-detail-val strong {
+  font-weight: 800;
+}
+
+.crv-detail-lbl {
+  text-align: right;
+  font-weight: 700;
+  font-size: 11px;
+  color: #334155;
+}
+
+.crv-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  margin-top: 26px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.crv-sig-box {
+  border-top: 1px solid #94a3b8;
+  padding-top: 7px;
+  font-size: 10.5px;
+  color: #334155;
+}
+
+.crv-sig-box .sig-ar {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.crv-sig-box .sig-en {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.crv-footer-bar {
+  border-top: 1px solid #cbd5e1;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5px;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   B2B CLEAN VAT TAX INVOICE FORMAT (Exact 1:1 Replica - PDF 2)
+   ========================================================================== */
+.b2b-container {
+  width: 100%;
+  max-width: 100%;
+  min-height: 270mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #0f172a;
+  font-family: 'Arial', 'Cairo', sans-serif;
+  font-size: 10.5px;
+  line-height: 1.4;
+  padding: 6mm 6mm 4mm;
+  box-sizing: border-box;
+  background: #ffffff;
+  direction: ltr;
+  letter-spacing: normal !important;
+}
+
+.b2b-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.b2b-header-meta {
+  text-align: left;
+  font-size: 11px;
+  color: #334155;
+  line-height: 1.65;
+}
+
+.b2b-header-meta strong {
+  color: #0f172a;
+}
+
+.b2b-header-title {
+  text-align: right;
+  direction: rtl;
+}
+
+.b2b-title-ar {
+  font-size: 21px;
+  font-weight: 900;
+  color: #1e3a8a;
+  line-height: 1.2;
+}
+
+.b2b-title-en {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin-top: 2px;
+}
+
+.b2b-parties-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.b2b-party-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #f8fafc;
+}
+
+.b2b-party-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+  font-weight: 800;
+  color: #1e3a8a;
+  font-size: 11px;
+}
+
+.b2b-party-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 10.5px;
+  align-items: baseline;
+}
+
+.b2b-party-row:last-child {
+  margin-bottom: 0;
+}
+
+.b2b-party-val {
+  text-align: right;
+  font-weight: 700;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.b2b-party-lbl {
+  text-align: right;
+  color: #475569;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.b2b-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+  table-layout: fixed;
+}
+
+.b2b-table th {
+  background: #1e3a8a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 10px;
+  padding: 8px 6px;
+  border: 1px solid #1e3a8a;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.b2b-table td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 6px;
+  font-size: 10.5px;
+  color: #0f172a;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.b2b-table td.b2b-desc {
+  text-align: right;
+  font-weight: 700;
+}
+
+.b2b-bottom-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.b2b-totals-box {
+  width: 55%;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.b2b-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 10.5px;
+}
+
+.b2b-total-row:last-child {
+  border-bottom: none;
+}
+
+.b2b-total-val {
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 11.5px;
+}
+
+.b2b-total-lbl {
+  text-align: right;
+  color: #334155;
+  line-height: 1.35;
+}
+
+.b2b-grand-row {
+  background: #1e3a8a !important;
+  color: #ffffff !important;
+}
+
+.b2b-grand-row .b2b-total-val,
+.b2b-grand-row .b2b-total-lbl {
+  color: #ffffff !important;
+  font-weight: 800;
+}
+
+.b2b-qr-box {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.b2b-qr-box svg {
+  width: 106px !important;
+  height: 106px !important;
+  display: block;
+}
+
+.b2b-footer-bar {
+  border-top: 1px solid #cbd5e1;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5px;
+  color: #64748b;
+}
+
+

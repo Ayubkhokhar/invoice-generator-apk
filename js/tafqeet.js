@@ -140,6 +140,20 @@ const Tafqeet = {
     }
     res += ' ONLY';
     return res;
+  },
+
+  toEnglishTitleWords: function(amount, currencyName = 'Saudi Riyals', subunitName = 'Halalas') {
+    if (amount === null || amount === undefined || isNaN(amount)) return '';
+    const raw = this.toEnglishWords(amount, '', '').trim();
+    // Convert ALL CAPS words into clean Title Case (e.g. Thirty-Five Thousand One Hundred Ninety)
+    let wordsPart = raw.replace(/\s+ONLY$/i, '').trim();
+    const formatted = wordsPart
+      .toLowerCase()
+      .replace(/\b[a-z]/g, c => c.toUpperCase())
+      .replace(/\bAnd\b/g, 'and');
+    const val = parseFloat(amount) || 0;
+    const formattedNum = val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `${formatted} ${currencyName} Only (SAR ${formattedNum})`;
   }
 };
 

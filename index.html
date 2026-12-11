@@ -131,6 +131,7 @@
               <option value="simplified_tax_invoice" selected data-i18n="optSimplifiedTaxInvoice">Simplified Tax Invoice (فاتورة ضريبية مبسطة)</option>
               <option value="tax_invoice" data-i18n="optTaxInvoice">Tax Invoice (فاتورة ضريبية)</option>
               <option value="quotation" data-i18n="optQuotation">Sales Quotation (عرض سعر مبيعات)</option>
+              <option value="receipt_voucher" data-i18n="optReceiptVoucher">🧾 Cash Receipt Voucher (سند قبض نقدي)</option>
             </select>
           </div>
 
@@ -261,8 +262,52 @@
         </details>
       </div>
 
+      <!-- STEP 2B: RECEIPT VOUCHER DETAILS (Shown only for Cash Receipt Voucher) -->
+      <div class="card" id="receipt-voucher-card" style="display: none; border: 1.5px solid #93c5fd; background: #f8fafc;">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="step-num" style="background: #1e3a8a;">2</span>
+            <span data-i18n="secReceiptVoucherHeading">Cash Receipt Voucher Details (تفاصيل سند القبض)</span>
+          </div>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px;">
+          <div class="form-group">
+            <label data-i18n="lblRvLinkInvoice" style="font-weight:700; color: #1e3a8a;">Link Saved Invoice (اختيار فاتورة مسجلة)</label>
+            <select class="form-control" id="rv-invoice-picker" onchange="App.onReceiptInvoiceSelect(this.value)">
+              <option value="">-- Optional: Pick Saved Invoice --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lblRvRefInvoice" style="font-weight:700;">Invoice Reference No. (مرجع الفاتورة)</label>
+            <input type="text" class="form-control" id="rv-ref-invoice" placeholder="e.g. 20342221046409" oninput="App.onReceiptRefInput(this.value)">
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lblRvAmount" style="font-weight:700; color: #1e3a8a;">Received Amount SAR (المبلغ المستلم)</label>
+            <input type="number" step="0.01" class="form-control" id="rv-amount" placeholder="0.00" style="font-size: 16px; font-weight: 800; color: #1e3a8a;" oninput="App.recalculateInvoice()">
+          </div>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div class="form-group">
+            <label data-i18n="lblRvBeingAr" style="font-weight:600;">Being / Purpose - Arabic (وذلك عن - عربي)</label>
+            <textarea class="form-control" id="rv-being-ar" rows="2" dir="rtl" placeholder="سداد قيمة الفاتورة الضريبية رقم (...) كاملة شاملة ضريبة القيمة المضافة"></textarea>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lblRvBeingEn" style="font-weight:600;">Being / Purpose - English</label>
+            <textarea class="form-control" id="rv-being-en" rows="2" dir="ltr" placeholder="Full settlement against VAT Tax Invoice No. (...) inclusive of VAT"></textarea>
+          </div>
+        </div>
+
+        <div class="tafqeet-banner-box" id="rv-summary-tafqeet">
+          <!-- Calculated dynamically -->
+        </div>
+      </div>
+
       <!-- STEP 2 & 3: PRODUCTS & QUANTITY -->
-      <div class="card">
+      <div class="card" id="invoice-items-card">
         <div class="card-header">
           <div class="card-title">
             <span class="step-num">2</span>
@@ -368,8 +413,12 @@
           </div>
         </div>
 
-        <!-- Bottom Action Buttons -->
-        <div class="invoice-bottom-actions">
+        </div>
+      </div>
+
+      <!-- Bottom Action Buttons (Always Visible) -->
+      <div class="card" style="padding: 14px 20px;">
+        <div class="invoice-bottom-actions" style="margin-top: 0; border-top: none; padding-top: 0;">
           <button type="button" class="btn btn-secondary" data-i18n="btnResetDraft" onclick="App.initNewInvoice();">
             🔄 Clear / New Form
           </button>
@@ -470,6 +519,7 @@
             <select class="form-control" id="setting-template" style="font-weight: 700; color: #9e0e24; border-color: #f87171;">
               <option value="zain" selected>🔴 Zain Red Continuous Dot-Matrix Format (فاتورة زين الحمراء - طبق الأصل)</option>
               <option value="mayar">🔵 Mayar Blue Modern ZATCA Format (فاتورة معيار الزرقاء)</option>
+              <option value="b2b">🔷 B2B Clean VAT Tax Invoice (فاتورة ضريبية قياسية - نموذج 2)</option>
             </select>
           </div>
 
@@ -831,7 +881,7 @@
         <!-- Print Format Selector Bar -->
         <div class="print-toolbar" style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
           <!-- Template Chooser -->
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center;">
+          <div id="print-tpl-row" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center;">
             <div style="font-weight: 800; font-size: 13px;">🎨 Invoice Design / شكل الفاتورة:</div>
             <div class="print-format-group">
               <button type="button" class="btn-print-tpl active" data-ptpl="zain" onclick="App.setPrintTemplate('zain')">
@@ -839,6 +889,9 @@
               </button>
               <button type="button" class="btn-print-tpl" data-ptpl="mayar" onclick="App.setPrintTemplate('mayar')">
                 🔵 Mayar Blue Format (فاتورة معيار الزرقاء)
+              </button>
+              <button type="button" class="btn-print-tpl" data-ptpl="b2b" onclick="App.setPrintTemplate('b2b')">
+                🔷 B2B Clean VAT (فاتورة ضريبية قياسية)
               </button>
             </div>
           </div>

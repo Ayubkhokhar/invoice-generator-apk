@@ -555,6 +555,7 @@ const DB = {
       defaultVatRate: 15,
       nextQuotationNumber: 64,
       nextInvoiceNumber: 135746,
+      nextReceiptNumber: 1,
       showZatcaQr: true,
       qrType: 'zatca',
       websiteUrl: 'https://www.mayarjeddah.com',
@@ -581,10 +582,23 @@ const DB = {
         }
       });
       return maxNum;
+    } else if (type === 'receipt_voucher') {
+      let maxNum = parseInt(settings.nextReceiptNumber, 10) || 1;
+      invoices.forEach(inv => {
+        if (inv.type === 'receipt_voucher') {
+          const clean = String(inv.number || '').replace(/^CRV-/i, '');
+          const n = parseInt(clean, 10);
+          // Only auto-increment short sequential numbers, not long invoice-derived CRV refs
+          if (!isNaN(n) && n < 10000000 && n >= maxNum) {
+            maxNum = n + 1;
+          }
+        }
+      });
+      return maxNum;
     } else {
       let maxNum = parseInt(settings.nextInvoiceNumber, 10) || 135746;
       invoices.forEach(inv => {
-        if (inv.type !== 'quotation') {
+        if (inv.type !== 'quotation' && inv.type !== 'receipt_voucher') {
           const n = parseInt(inv.number, 10);
           if (!isNaN(n) && n >= maxNum) {
             maxNum = n + 1;
@@ -597,11 +611,16 @@ const DB = {
 
   incrementNextNumber: function(type, currentNumber) {
     const settings = this.getSettings();
-    const numInt = parseInt(currentNumber, 10);
+    const clean = String(currentNumber || '').replace(/^CRV-/i, '');
+    const numInt = parseInt(clean, 10);
     if (!isNaN(numInt)) {
       if (type === 'quotation') {
         if (numInt >= (parseInt(settings.nextQuotationNumber, 10) || 1)) {
           settings.nextQuotationNumber = numInt + 1;
+        }
+      } else if (type === 'receipt_voucher') {
+        if (numInt < 10000000 && numInt >= (parseInt(settings.nextReceiptNumber, 10) || 1)) {
+          settings.nextReceiptNumber = numInt + 1;
         }
       } else {
         if (numInt >= (parseInt(settings.nextInvoiceNumber, 10) || 1)) {
