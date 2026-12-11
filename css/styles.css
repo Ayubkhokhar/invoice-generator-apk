@@ -2170,7 +2170,7 @@ textarea.form-control {
 .crv-container {
   width: 100%;
   max-width: 100%;
-  min-height: 270mm;
+  min-height: 256mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2178,7 +2178,7 @@ textarea.form-control {
   font-family: 'Arial', 'Cairo', sans-serif;
   font-size: 11px;
   line-height: 1.45;
-  padding: 6mm 6mm 4mm;
+  padding: 3mm 4mm 3mm;
   box-sizing: border-box;
   background: #ffffff;
   direction: ltr;
@@ -2381,7 +2381,7 @@ textarea.form-control {
 .b2b-container {
   width: 100%;
   max-width: 100%;
-  min-height: 270mm;
+  min-height: 256mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2389,7 +2389,7 @@ textarea.form-control {
   font-family: 'Arial', 'Cairo', sans-serif;
   font-size: 10.5px;
   line-height: 1.4;
-  padding: 6mm 6mm 4mm;
+  padding: 3mm 4mm 3mm;
   box-sizing: border-box;
   background: #ffffff;
   direction: ltr;
@@ -2595,5 +2595,72 @@ textarea.form-control {
   font-size: 9.5px;
   color: #64748b;
 }
+
+/* Badges & Document Space Filter Bar */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-primary {
+  background: #fee2e2;
+  color: #9e0e24;
+  border: 1px solid #fecaca;
+}
+
+.badge-b2b {
+  background: #dbeafe;
+  color: #1e3a8a;
+  border: 1px solid #bfdbfe;
+}
+
+.badge-info {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.badge-success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.doc-filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.doc-filter-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.doc-filter-pill:hover {
+  border-color: #94a3b8;
+  background: #f1f5f9;
+}
+
+.doc-filter-pill.active {
+  background: #1e3a8a;
+  color: #ffffff;
+  border-color: #1e3a8a;
+}
+
 
 

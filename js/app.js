@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
 const App = {
   currentInvoice: null,
   activeTab: 'invoices-tab',
+  currentInvoicesFilter: 'all',
+  currentPrintTemplate: null,
 
   init: function() {
     this.bindEvents();
@@ -121,13 +123,16 @@ const App = {
 
     if (existingInvoice) {
       this.currentInvoice = JSON.parse(JSON.stringify(existingInvoice));
+      this.currentPrintTemplate = this.currentInvoice.printTemplate || null;
     } else {
+      this.currentPrintTemplate = null;
       const nextNum = String(DB.getNextInvoiceNumber('simplified_tax_invoice')).padStart(6, '0');
       this.currentInvoice = {
         id: null,
         type: 'simplified_tax_invoice',
         typeNameAr: 'فاتورة ضريبية مبسطة',
         typeNameEn: 'Simplified Tax Invoice',
+        printTemplate: null,
         number: nextNum,
         date: dateStr,
         hijriDate: HijriConverter.toHijri(dateStr, -1),
@@ -187,6 +192,26 @@ const App = {
 
     this.renderInvoiceForm();
     this.recalculateInvoice();
+  },
+
+  createNewDocument: function(docType = 'simplified_tax_invoice', printTpl = null) {
+    this.initNewInvoice();
+    const typeEl = document.getElementById('inv-type');
+    if (typeEl) typeEl.value = docType;
+    this.onDocTypeChange();
+    if (printTpl) {
+      this.currentInvoice.printTemplate = printTpl;
+      this.currentPrintTemplate = printTpl;
+    }
+    this.switchTab('new-invoice-tab');
+  },
+
+  setInvoicesFilter: function(filter) {
+    this.currentInvoicesFilter = filter || 'all';
+    document.querySelectorAll('#doc-filter-bar .doc-filter-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.filter === this.currentInvoicesFilter);
+    });
+    this.renderInvoicesList();
   },
 
   renderInvoiceForm: function() {
@@ -431,7 +456,8 @@ const App = {
     this.toggleReceiptVoucherUI(docType === 'receipt_voucher');
     if (docType === 'receipt_voucher') {
       this.populateReceiptInvoiceSelect(this.currentInvoice.refNo || '');
-      if (!this.currentInvoice.items) this.currentInvoice.items = [];
+      this.currentInvoice.items = [];
+      this.currentInvoice.printTemplate = null;
     } else if (!this.currentInvoice.items || this.currentInvoice.items.length === 0) {
       this.currentInvoice.items = [{
         sr: 1,
@@ -1003,7 +1029,7 @@ const App = {
 
       this.currentInvoice = inv;
       const lang = pLang || (typeof I18N !== 'undefined' ? I18N.printLang : 'bilingual');
-      const tpl = this.currentPrintTemplate || DB.getSettings().activeTemplate || 'zain';
+      const tpl = inv.printTemplate || DB.getSettings().activeTemplate || 'zain';
       this.currentPrintTemplate = tpl;
 
       this.renderPrintInvoiceTemplate(inv, lang, tpl);
@@ -1045,6 +1071,11 @@ const App = {
       b.classList.toggle('active', b.dataset.ptpl === tpl);
     });
     if (this.currentInvoice) {
+      this.currentInvoice.printTemplate = tpl;
+      if (this.currentInvoice.id) {
+        DB.saveInvoice(this.currentInvoice);
+        this.renderInvoicesList();
+      }
       this.renderPrintInvoiceTemplate(this.currentInvoice, null, tpl);
     }
   },
@@ -1389,7 +1420,7 @@ const App = {
       console.error('Tafqeet error:', e);
     }
 
-    const tpl = templateOverride || this.currentPrintTemplate || settings.activeTemplate || 'zain';
+    const tpl = templateOverride || (inv && inv.printTemplate) || this.currentPrintTemplate || settings.activeTemplate || 'zain';
 
     if (inv.type === 'receipt_voucher') {
       this.renderReceiptVoucherTemplate(inv, pLang, settings, fmt);
@@ -2313,20 +2344,32 @@ const App = {
   renderInvoicesList: function() {
     const listContainer = document.getElementById('invoices-table-body');
     if (!listContainer) return;
-    const invoices = DB.getInvoices();
+    const allInvoices = DB.getInvoices();
+    const filter = this.currentInvoicesFilter || 'all';
+    const invoices = allInvoices.filter(inv => {
+      if (filter === 'all') return true;
+      if (filter === 'receipt_voucher') return inv.type === 'receipt_voucher';
+      if (filter === 'quotation') return inv.type === 'quotation';
+      if (filter === 'b2b') return inv.type !== 'quotation' && inv.type !== 'receipt_voucher' && inv.printTemplate === 'b2b';
+      if (filter === 'invoices') return inv.type !== 'quotation' && inv.type !== 'receipt_voucher' && inv.printTemplate !== 'b2b';
+      return true;
+    });
     const isEn = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
 
     if (invoices.length === 0) {
-      const emptyMsg = (typeof I18N !== 'undefined') ? I18N.t('emptyInvoices') : 'No invoices found. Click "Create Invoice" to start.';
+      const emptyMsg = (allInvoices.length === 0)
+        ? ((typeof I18N !== 'undefined') ? I18N.t('emptyInvoices') : 'No invoices found. Click "Create Invoice" to start.')
+        : (isEn ? 'No records in this category yet.' : 'لا توجد مستندات في هذا القسم حتى الآن.');
       listContainer.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 24px; color: #888;">${emptyMsg}</td></tr>`;
       return;
     }
 
     listContainer.innerHTML = invoices.map(inv => {
+      const isB2b = (inv.type !== 'quotation' && inv.type !== 'receipt_voucher' && inv.printTemplate === 'b2b');
       const typeLabel = isEn
-        ? (inv.type === 'quotation' ? 'Quotation' : (inv.type === 'receipt_voucher' ? 'Receipt Voucher' : 'Tax Invoice'))
-        : (inv.typeNameAr || (inv.type === 'quotation' ? 'عرض سعر' : (inv.type === 'receipt_voucher' ? 'سند قبض نقدي' : 'فاتورة ضريبية')));
-      const badgeClass = inv.type === 'quotation' ? 'badge-info' : (inv.type === 'receipt_voucher' ? 'badge-success' : 'badge-primary');
+        ? (inv.type === 'quotation' ? 'Quotation' : (inv.type === 'receipt_voucher' ? 'Receipt Voucher' : (isB2b ? 'B2B VAT Invoice' : 'Tax Invoice')))
+        : (isB2b ? 'فاتورة ضريبية B2B' : (inv.typeNameAr || (inv.type === 'quotation' ? 'عرض سعر' : (inv.type === 'receipt_voucher' ? 'سند قبض نقدي' : 'فاتورة ضريبية'))));
+      const badgeClass = inv.type === 'quotation' ? 'badge-info' : (inv.type === 'receipt_voucher' ? 'badge-success' : (isB2b ? 'badge-b2b' : 'badge-primary'));
       const isPaid = (inv.paymentMethod !== 'credit') || (inv.remainingAmount <= 0);
       const statusText = (inv.type === 'receipt_voucher')
         ? (isEn ? 'Receipt Issued' : 'سند قبض معتمد')
