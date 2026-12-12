@@ -43,6 +43,19 @@
     </div>
   </header>
 
+  <!-- 2-Company Profile Switcher Bar -->
+  <div class="company-switcher-bar no-print" id="company-switcher-bar">
+    <div class="company-switcher-label" data-i18n="lblActiveCompanyBar">🏢 Active Company Profile:</div>
+    <div class="company-switcher-pills">
+      <button type="button" class="company-pill-btn active" id="top-profile-p1" onclick="App.switchCompanyProfile('p1')">
+        🏢 Company 1
+      </button>
+      <button type="button" class="company-pill-btn" id="top-profile-p2" onclick="App.switchCompanyProfile('p2')">
+        🏢 Company 2
+      </button>
+    </div>
+  </div>
+
   <!-- Navigation Tabs -->
   <nav class="nav-tabs-wrapper no-print">
     <div class="nav-tab active" data-tab="invoices-tab" data-i18n="tabInvoices">
@@ -528,6 +541,20 @@
           </button>
         </div>
 
+        <div class="settings-profile-banner">
+          <div style="font-weight: 800; font-size: 13.5px; color: #1e3a8a;" id="settings-active-profile-label">
+            🏢 Currently Managing Settings For: Company 1
+          </div>
+          <div class="company-switcher-pills">
+            <button type="button" class="company-pill-btn active" id="settings-profile-p1" onclick="App.switchCompanyProfile('p1')">
+              🏢 Company 1
+            </button>
+            <button type="button" class="company-pill-btn" id="settings-profile-p2" onclick="App.switchCompanyProfile('p2')">
+              🏢 Company 2
+            </button>
+          </div>
+        </div>
+
         <div class="form-grid">
           <!-- Template Selection -->
           <div class="form-group" style="grid-column: 1 / -1; background: #fff1f2; padding: 12px; border-radius: 6px; border: 1.5px solid #fecdd3;">
@@ -627,6 +654,11 @@
           <div class="form-group">
             <label data-i18n="lblNextQuoteNo">Next Quotation Number</label>
             <input type="number" class="form-control" id="setting-next-quotation" value="64">
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lblNextReceiptNo">Next CRV Receipt No. (14+ Digits)</label>
+            <input type="text" class="form-control" id="setting-next-receipt" value="20261212000001">
           </div>
 
 

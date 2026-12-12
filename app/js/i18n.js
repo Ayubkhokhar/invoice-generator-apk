@@ -539,6 +539,14 @@ const I18N = {
       en: 'Next Quotation Number',
       ar: 'الرقم التسلسلي التالي لعرض السعر'
     },
+    lblNextReceiptNo: {
+      en: 'Next CRV Receipt No. (14+ Digits)',
+      ar: 'الرقم التالي لسند القبض (14 رقم فأكثر)'
+    },
+    lblActiveCompanyBar: {
+      en: '🏢 Active Company Profile:',
+      ar: '🏢 ملف الشركة النشط:'
+    },
     lblCompLogo: {
       en: '🏢 Middle Header Logo (Center Branding)',
       ar: '🏢 شعار المنشأة بالمنتصف (ترويسة الفاتورة)'
@@ -898,6 +906,7 @@ const I18N = {
 
     // Re-render lists to update status texts and action buttons
     if (typeof App !== 'undefined') {
+      if (App.updateProfileSwitcherUI) App.updateProfileSwitcherUI();
       if (App.activeTab === 'invoices-tab') App.renderInvoicesList();
       if (App.activeTab === 'products-tab') App.renderProductsList();
       if (App.activeTab === 'customers-tab') App.renderCustomersList();

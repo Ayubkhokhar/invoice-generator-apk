@@ -3,6 +3,8 @@
  * Uses localStorage for fast, 100% offline, persistent storage
  */
 const DB = {
+  ACTIVE_PROFILE_KEY: 'mjc_active_profile',
+  _lastCrvByProfile: {},
   KEYS: {
     PRODUCTS: 'mjc_products',
     CATEGORIES: 'mjc_categories',
@@ -12,10 +14,138 @@ const DB = {
     SETTINGS: 'mjc_settings'
   },
 
+  getActiveProfile: function() {
+    const p = localStorage.getItem(this.ACTIVE_PROFILE_KEY);
+    return (p === 'p2') ? 'p2' : 'p1';
+  },
+
+  getKeysForProfile: function(profileId) {
+    if (profileId === 'p2') {
+      return {
+        PRODUCTS: 'mjc_p2_products',
+        CATEGORIES: 'mjc_p2_categories',
+        UNITS: 'mjc_p2_units',
+        CUSTOMERS: 'mjc_p2_customers',
+        INVOICES: 'mjc_p2_invoices',
+        SETTINGS: 'mjc_p2_settings'
+      };
+    }
+    return {
+      PRODUCTS: 'mjc_products',
+      CATEGORIES: 'mjc_categories',
+      UNITS: 'mjc_units',
+      CUSTOMERS: 'mjc_customers',
+      INVOICES: 'mjc_invoices',
+      SETTINGS: 'mjc_settings'
+    };
+  },
+
+  applyActiveProfileKeys: function() {
+    this.KEYS = this.getKeysForProfile(this.getActiveProfile());
+  },
+
+  setActiveProfile: function(profileId) {
+    const target = (profileId === 'p2') ? 'p2' : 'p1';
+    localStorage.setItem(this.ACTIVE_PROFILE_KEY, target);
+    this.applyActiveProfileKeys();
+    this.init();
+    return target;
+  },
+
+  getDefaultSettingsForProfile: function(profileId) {
+    if (profileId === 'p2') {
+      return {
+        companyNameAr: 'الشركة الثانية للتجارة',
+        companyNameEn: 'SECOND TRADING COMPANY',
+        activityAr: 'تجارة عامة',
+        activityEn: 'General Trading',
+        addressAr: 'جدة - المملكة العربية السعودية',
+        addressEn: 'Jeddah - Kingdom of Saudi Arabia',
+        buildingAr: 'رقم المبنى ١٠٠٠ - رقم إضافي ٢٠٠٠',
+        buildingEn: 'Building No: 1000 - Secondary No: 2000',
+        postalAr: 'رمز بريدي ٢٢٤٢١ - جدة - المملكة العربية السعودية',
+        postalEn: 'Postal Code 22421 - Jeddah - K.S.A',
+        phonesAr: '050 000 0000',
+        phonesEn: '050 000 0000',
+        email: 'info@company2.com',
+        taxNumber: '300000000000003',
+        crNumber: '4030000000',
+        branch: 'فرع 1 - 001',
+        costCenter: 'م.تكلفة 1 - 001',
+        warehouse: 'مستودع 1 - 01',
+        salesRep: '10-المدير',
+        preparedBy: 'المدير',
+        currency: 'SR ريال',
+        currencySubunit: 'هللة',
+        exchangeRate: 1,
+        defaultVatRate: 15,
+        nextQuotationNumber: 1,
+        nextInvoiceNumber: 1,
+        nextReceiptNumber: '20261212000001',
+        showZatcaQr: true,
+        qrType: 'zatca',
+        websiteUrl: 'https://www.company2.com',
+        logoUrl: 'assets/logo.svg',
+        notes: '',
+        activeTemplate: 'zain'
+      };
+    }
+    return {
+      companyNameAr: 'شركة الشيخ للتجارة (للبلاستيك و مواد النظافة)',
+      companyNameEn: 'AL Sheikh Trading ( Plastic Cleaning material)',
+      activityAr: 'خردوات والقرطاسية وأدوات التجميل بالجملة',
+      activityEn: 'Sundries, Stationery & Cosmetics Wholesale',
+      addressAr: 'المقر الرئيسي : الرياض فرع المكتب : حي السامر جدة',
+      addressEn: 'Head Office Riadh,Branch Office, District, Al Samer Jeddah.',
+      buildingAr: 'حي المحجر - رقم المبنى ٨٢٠٥ - رقم إضافي ٣٧٣١',
+      buildingEn: 'Mahjar - Building No: 8205 - Secondary No: 3731',
+      postalAr: 'رمز بريدي ٢٢٤٢١ - جدة - المملكة العربية السعودية',
+      postalEn: 'Postal Code 22421 - Jeddah - K.S.A',
+      phonesAr: '012 608 6220 / ',
+      phonesEn: '012 608 6220 / ',
+      email: 'info@alsheikhtrading.com',
+      taxNumber: '30207084580003',
+      crNumber: '4030294347',
+      branch: 'فرع 1 - 001',
+      costCenter: 'م.تكلفة 1 - 001',
+      warehouse: 'مستودع 1 - 01',
+      salesRep: '10-المدير',
+      preparedBy: 'المدير',
+      currency: 'SR ريال',
+      currencySubunit: 'هللة',
+      exchangeRate: 1,
+      defaultVatRate: 15,
+      nextQuotationNumber: 64,
+      nextInvoiceNumber: 3497,
+      nextReceiptNumber: '20261212000001',
+      showZatcaQr: true,
+      qrType: 'zatca',
+      websiteUrl: 'https://www.alsheikhtrading.com',
+      logoUrl: 'assets/alsheikh_logo.svg',
+      notes: '',
+      bank1Name: 'SNB',
+      bank1Account: 'شركة الشيخ للتجارة',
+      bank1Iban: 'SA0510000011500000186902',
+      bank2Name: 'Al Rajhi Bank',
+      bank2Account: 'شركة الشيخ للتجارة',
+      bank2Iban: 'SA0880000 471608010461457',
+      activeTemplate: 'zain'
+    };
+  },
+
+  getProfileSettings: function(profileId) {
+    const keys = this.getKeysForProfile(profileId);
+    const s = localStorage.getItem(keys.SETTINGS);
+    const parsed = s ? JSON.parse(s) : {};
+    return Object.assign({}, this.getDefaultSettingsForProfile(profileId), parsed);
+  },
+
   init: function() {
+    this.applyActiveProfileKeys();
+    const profile = this.getActiveProfile();
     if (!localStorage.getItem(this.KEYS.SETTINGS)) {
-      this.seedDefaultData();
-    } else {
+      this.seedDefaultData(profile);
+    } else if (profile === 'p1') {
       // One-time migration: switch legacy 'website' QR mode to Saudi ZATCA TLV QR mode
       try {
         if (!localStorage.getItem('mjc_zatca_qr_fix_v1')) {
@@ -123,46 +253,10 @@ const DB = {
     };
   },
 
-  seedDefaultData: function() {
-    const defaultSettings = {
-      companyNameAr: 'شركة الشيخ للتجارة (للبلاستيك و مواد النظافة)',
-      companyNameEn: 'AL Sheikh Trading ( Plastic Cleaning material)',
-      activityAr: 'خردوات والقرطاسية وأدوات التجميل بالجملة',
-      activityEn: 'Sundries, Stationery & Cosmetics Wholesale',
-      addressAr: 'المقر الرئيسي : الرياض فرع المكتب : حي السامر جدة',
-      addressEn: 'Head Office Riadh,Branch Office, District, Al Samer Jeddah.',
-      buildingAr: 'حي المحجر - رقم المبنى ٨٢٠٥ - رقم إضافي ٣٧٣١',
-      buildingEn: 'Mahjar - Building No: 8205 - Secondary No: 3731',
-      postalAr: 'رمز بريدي ٢٢٤٢١ - جدة - المملكة العربية السعودية',
-      postalEn: 'Postal Code 22421 - Jeddah - K.S.A',
-      phonesAr: '012 608 6220 / ',
-      phonesEn: '012 608 6220 / ',
-      email: 'info@alsheikhtrading.com',
-      taxNumber: '30207084580003',
-      crNumber: '4030294347',
-      branch: 'فرع 1 - 001',
-      costCenter: 'م.تكلفة 1 - 001',
-      warehouse: 'مستودع 1 - 01',
-      salesRep: '10-المدير',
-      currency: 'SR ريال',
-      currencySubunit: 'هللة',
-      exchangeRate: 1,
-      defaultVatRate: 15,
-      nextQuotationNumber: 64,
-      nextInvoiceNumber: 3497,
-      showZatcaQr: true,
-      qrType: 'zatca',
-      websiteUrl: 'https://www.alsheikhtrading.com',
-      logoUrl: 'assets/alsheikh_logo.svg',
-      notes: '',
-      bank1Name: 'SNB',
-      bank1Account: 'شركة الشيخ للتجارة',
-      bank1Iban: 'SA0510000011500000186902',
-      bank2Name: 'Al Rajhi Bank',
-      bank2Account: 'شركة الشيخ للتجارة',
-      bank2Iban: 'SA0880000 471608010461457',
-      activeTemplate: 'zain'
-    };
+  seedDefaultData: function(profileId = null) {
+    const targetProfile = profileId || this.getActiveProfile();
+    const keys = this.getKeysForProfile(targetProfile);
+    const defaultSettings = this.getDefaultSettingsForProfile(targetProfile);
 
     const defaultCategories = [
       { id: 'cat_1', name: 'منظفات', nameEn: 'Cleaning Materials' },
@@ -517,62 +611,84 @@ const DB = {
       createdAt: '2026-09-08T10:15:20Z'
     };
 
-    localStorage.setItem(this.KEYS.SETTINGS, JSON.stringify(defaultSettings));
-    localStorage.setItem(this.KEYS.CATEGORIES, JSON.stringify(defaultCategories));
-    localStorage.setItem(this.KEYS.UNITS, JSON.stringify(defaultUnits));
-    localStorage.setItem(this.KEYS.PRODUCTS, JSON.stringify(defaultProducts));
-    localStorage.setItem(this.KEYS.CUSTOMERS, JSON.stringify(defaultCustomers));
-    localStorage.setItem(this.KEYS.INVOICES, JSON.stringify([invoice003496, sampleInvoice]));
+    if (targetProfile === 'p2') {
+      localStorage.setItem(keys.SETTINGS, JSON.stringify(defaultSettings));
+      localStorage.setItem(keys.CATEGORIES, JSON.stringify(defaultCategories));
+      localStorage.setItem(keys.UNITS, JSON.stringify(defaultUnits));
+      localStorage.setItem(keys.PRODUCTS, JSON.stringify([]));
+      localStorage.setItem(keys.CUSTOMERS, JSON.stringify([]));
+      localStorage.setItem(keys.INVOICES, JSON.stringify([]));
+      return;
+    }
+
+    localStorage.setItem(keys.SETTINGS, JSON.stringify(defaultSettings));
+    localStorage.setItem(keys.CATEGORIES, JSON.stringify(defaultCategories));
+    localStorage.setItem(keys.UNITS, JSON.stringify(defaultUnits));
+    localStorage.setItem(keys.PRODUCTS, JSON.stringify(defaultProducts));
+    localStorage.setItem(keys.CUSTOMERS, JSON.stringify(defaultCustomers));
+    localStorage.setItem(keys.INVOICES, JSON.stringify([invoice003496, sampleInvoice]));
   },
 
   // Settings
   getSettings: function() {
+    const profile = this.getActiveProfile();
     const s = localStorage.getItem(this.KEYS.SETTINGS);
     const parsed = s ? JSON.parse(s) : {};
-    return Object.assign({
-      companyNameAr: 'شركة زين المتقدمة التجارية بالجملة',
-      companyNameEn: 'ZAIN ADVANCED TRADING COMPANY',
-      activityAr: 'خردوات والقرطاسية وأدوات التجميل بالجملة',
-      activityEn: 'Sundries, Stationary & Cosmetics Wholesale',
-      addressAr: 'جدة - المحجر - دوار النجوم - مركز النجوم',
-      addressEn: 'Jeddah - Mahjar - Dawar Nojoom - Nujoom Center',
-      buildingAr: 'حي المحجر - رقم المبنى ٨٢٠٥ - رقم إضافي ٣٧٣١',
-      buildingEn: 'Mahjar - Building No. 8205 - Secondary No. 3731',
-      postalAr: 'رمز بريدي ٢٢٤٢١ - جدة - المملكة العربية السعودية',
-      postalEn: 'Postal Code 22421 - Jeddah - K.S.A',
-      phonesAr: '012 608 6220 / 055 886 3822 / 050 587 8700',
-      phonesEn: '012 608 6220 / 055 886 3822 / 050 587 8700',
-      email: 'wholesalezain@gmail.com',
-      taxNumber: '311186943400003',
-      crNumber: '4030294347',
-      branch: 'فرع 1 - 001',
-      costCenter: 'م.تكلفة 1 - 001',
-      warehouse: 'مستودع 1 - 01',
-      salesRep: '10-المدير',
-      currency: 'SR ريال',
-      currencySubunit: 'هللة',
-      exchangeRate: 1,
-      defaultVatRate: 15,
-      nextQuotationNumber: 64,
-      nextInvoiceNumber: 135746,
-      nextReceiptNumber: 1,
-      showZatcaQr: true,
-      qrType: 'zatca',
-      websiteUrl: 'https://www.mayarjeddah.com',
-      logoUrl: 'assets/zain_logo.svg',
-      notes: '',
-      activeTemplate: 'zain'
-    }, parsed);
+    return Object.assign({}, this.getDefaultSettingsForProfile(profile), parsed);
   },
   saveSettings: function(settings) {
     localStorage.setItem(this.KEYS.SETTINGS, JSON.stringify(settings));
   },
 
+  getNextReceiptVoucherNumber: function() {
+    const profile = this.getActiveProfile();
+    const settings = this.getSettings();
+    const invoices = this.getInvoices();
+    const now = new Date();
+    const pad2 = n => String(n).padStart(2, '0');
+    // Current 14-digit timestamp: YYYYMMDDHHmmss
+    const nowDigits = `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
+
+    let candidate = BigInt(nowDigits);
+    const min14 = 10000000000000n;
+    if (candidate < min14) candidate = min14;
+
+    // Check configured nextReceiptNumber in settings
+    const sNext = String(settings.nextReceiptNumber || '').replace(/\D/g, '');
+    if (sNext.length >= 14) {
+      const sBig = BigInt(sNext);
+      if (sBig > candidate) candidate = sBig;
+    }
+
+    // Check all existing receipt_voucher records in DB so there is never a collision
+    invoices.forEach(inv => {
+      if (inv.type === 'receipt_voucher') {
+        const clean = String(inv.number || '').replace(/^CRV-/i, '').replace(/\D/g, '');
+        if (clean.length >= 14) {
+          const nBig = BigInt(clean);
+          if (nBig >= candidate) candidate = nBig + 1n;
+        }
+      }
+    });
+
+    // Ensure every new generation changes even if called repeatedly before saving
+    const lastIssued = this._lastCrvByProfile[profile];
+    if (lastIssued && lastIssued >= candidate) {
+      candidate = lastIssued + 1n;
+    }
+    this._lastCrvByProfile[profile] = candidate;
+
+    return candidate.toString().padStart(14, '0');
+  },
+
   getNextInvoiceNumber: function(type = 'simplified_tax_invoice') {
+    if (type === 'receipt_voucher') {
+      return this.getNextReceiptVoucherNumber();
+    }
     const settings = this.getSettings();
     const invoices = this.getInvoices();
     if (type === 'quotation') {
-      let maxNum = parseInt(settings.nextQuotationNumber, 10) || 64;
+      let maxNum = parseInt(settings.nextQuotationNumber, 10) || 1;
       invoices.forEach(inv => {
         if (inv.type === 'quotation') {
           const n = parseInt(inv.number, 10);
@@ -582,21 +698,8 @@ const DB = {
         }
       });
       return maxNum;
-    } else if (type === 'receipt_voucher') {
-      let maxNum = parseInt(settings.nextReceiptNumber, 10) || 1;
-      invoices.forEach(inv => {
-        if (inv.type === 'receipt_voucher') {
-          const clean = String(inv.number || '').replace(/^CRV-/i, '');
-          const n = parseInt(clean, 10);
-          // Only auto-increment short sequential numbers, not long invoice-derived CRV refs
-          if (!isNaN(n) && n < 10000000 && n >= maxNum) {
-            maxNum = n + 1;
-          }
-        }
-      });
-      return maxNum;
     } else {
-      let maxNum = parseInt(settings.nextInvoiceNumber, 10) || 135746;
+      let maxNum = parseInt(settings.nextInvoiceNumber, 10) || 1;
       invoices.forEach(inv => {
         if (inv.type !== 'quotation' && inv.type !== 'receipt_voucher') {
           const n = parseInt(inv.number, 10);
@@ -611,16 +714,24 @@ const DB = {
 
   incrementNextNumber: function(type, currentNumber) {
     const settings = this.getSettings();
-    const clean = String(currentNumber || '').replace(/^CRV-/i, '');
+    const clean = String(currentNumber || '').replace(/^CRV-/i, '').replace(/\D/g, '');
+    if (type === 'receipt_voucher') {
+      if (clean.length >= 14) {
+        const nextBig = BigInt(clean) + 1n;
+        const curSetting = String(settings.nextReceiptNumber || '').replace(/\D/g, '');
+        const curBig = (curSetting.length >= 14) ? BigInt(curSetting) : 0n;
+        if (nextBig > curBig) {
+          settings.nextReceiptNumber = nextBig.toString().padStart(14, '0');
+          this.saveSettings(settings);
+        }
+      }
+      return;
+    }
     const numInt = parseInt(clean, 10);
     if (!isNaN(numInt)) {
       if (type === 'quotation') {
         if (numInt >= (parseInt(settings.nextQuotationNumber, 10) || 1)) {
           settings.nextQuotationNumber = numInt + 1;
-        }
-      } else if (type === 'receipt_voucher') {
-        if (numInt < 10000000 && numInt >= (parseInt(settings.nextReceiptNumber, 10) || 1)) {
-          settings.nextReceiptNumber = numInt + 1;
         }
       } else {
         if (numInt >= (parseInt(settings.nextInvoiceNumber, 10) || 1)) {
@@ -731,28 +842,56 @@ const DB = {
     localStorage.setItem(this.KEYS.INVOICES, JSON.stringify(invoices));
   },
 
-  // Backup & Restore
+  // Backup & Restore (Supports both active single-profile & full 2-profile backup)
   exportBackup: function() {
+    const readProfileData = (profileId) => {
+      const k = this.getKeysForProfile(profileId);
+      const parseOr = (key, fb) => {
+        try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch (e) { return fb; }
+      };
+      return {
+        settings: this.getProfileSettings(profileId),
+        categories: parseOr(k.CATEGORIES, []),
+        units: parseOr(k.UNITS, []),
+        products: parseOr(k.PRODUCTS, []),
+        customers: parseOr(k.CUSTOMERS, []),
+        invoices: parseOr(k.INVOICES, [])
+      };
+    };
     return JSON.stringify({
-      version: '1.0',
+      version: '2.0',
+      activeProfile: this.getActiveProfile(),
       timestamp: new Date().toISOString(),
       settings: this.getSettings(),
       categories: this.getCategories(),
       units: this.getUnits(),
       products: this.getProducts(),
       customers: this.getCustomers(),
-      invoices: this.getInvoices()
+      invoices: this.getInvoices(),
+      profiles: {
+        p1: readProfileData('p1'),
+        p2: readProfileData('p2')
+      }
     }, null, 2);
   },
   importBackup: function(jsonStr) {
     try {
       const data = JSON.parse(jsonStr);
-      if (data.settings) localStorage.setItem(this.KEYS.SETTINGS, JSON.stringify(data.settings));
-      if (data.categories) localStorage.setItem(this.KEYS.CATEGORIES, JSON.stringify(data.categories));
-      if (data.units) localStorage.setItem(this.KEYS.UNITS, JSON.stringify(data.units));
-      if (data.products) localStorage.setItem(this.KEYS.PRODUCTS, JSON.stringify(data.products));
-      if (data.customers) localStorage.setItem(this.KEYS.CUSTOMERS, JSON.stringify(data.customers));
-      if (data.invoices) localStorage.setItem(this.KEYS.INVOICES, JSON.stringify(data.invoices));
+      const writeProfile = (keys, pData) => {
+        if (!pData) return;
+        if (pData.settings) localStorage.setItem(keys.SETTINGS, JSON.stringify(pData.settings));
+        if (pData.categories) localStorage.setItem(keys.CATEGORIES, JSON.stringify(pData.categories));
+        if (pData.units) localStorage.setItem(keys.UNITS, JSON.stringify(pData.units));
+        if (pData.products) localStorage.setItem(keys.PRODUCTS, JSON.stringify(pData.products));
+        if (pData.customers) localStorage.setItem(keys.CUSTOMERS, JSON.stringify(pData.customers));
+        if (pData.invoices) localStorage.setItem(keys.INVOICES, JSON.stringify(pData.invoices));
+      };
+      if (data.profiles) {
+        if (data.profiles.p1) writeProfile(this.getKeysForProfile('p1'), data.profiles.p1);
+        if (data.profiles.p2) writeProfile(this.getKeysForProfile('p2'), data.profiles.p2);
+      } else {
+        writeProfile(this.KEYS, data);
+      }
       return true;
     } catch (e) {
       console.error('Backup import error:', e);

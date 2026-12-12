@@ -17,6 +17,7 @@ const App = {
 
   init: function() {
     this.bindEvents();
+    this.updateProfileSwitcherUI();
     this.renderProductsList();
     this.renderCustomersList();
     this.renderInvoicesList();
@@ -26,6 +27,57 @@ const App = {
     // Register service worker if available
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration note:', err));
+    }
+  },
+
+  switchCompanyProfile: function(profileId) {
+    DB.setActiveProfile(profileId);
+    this.currentInvoicesFilter = 'all';
+    document.querySelectorAll('#doc-filter-bar .doc-filter-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.filter === 'all');
+    });
+    this.updateProfileSwitcherUI();
+    this.loadSettingsForm();
+    this.renderProductsList();
+    this.renderCustomersList();
+    this.renderInvoicesList();
+    this.initNewInvoice();
+  },
+
+  updateProfileSwitcherUI: function() {
+    const active = DB.getActiveProfile();
+    const s1 = DB.getProfileSettings('p1');
+    const s2 = DB.getProfileSettings('p2');
+    const isEn = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
+
+    const shortName = (s, num) => {
+      const n = (isEn ? (s.companyNameEn || s.companyNameAr) : (s.companyNameAr || s.companyNameEn)) || `Company ${num}`;
+      return n.length > 24 ? n.slice(0, 22) + '...' : n;
+    };
+    const label1 = `🏢 1: ${shortName(s1, 1)}`;
+    const label2 = `🏢 2: ${shortName(s2, 2)}`;
+
+    ['top-profile-p1', 'settings-profile-p1'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = label1;
+        el.classList.toggle('active', active === 'p1');
+      }
+    });
+    ['top-profile-p2', 'settings-profile-p2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = label2;
+        el.classList.toggle('active', active === 'p2');
+      }
+    });
+
+    const bannerLbl = document.getElementById('settings-active-profile-label');
+    if (bannerLbl) {
+      const curName = active === 'p2' ? (s2.companyNameEn || s2.companyNameAr || 'Company 2') : (s1.companyNameEn || s1.companyNameAr || 'Company 1');
+      bannerLbl.textContent = isEn
+        ? `🏢 Currently Managing Settings For: Company ${active === 'p2' ? '2' : '1'} (${curName})`
+        : `🏢 تقوم حالياً بتعديل إعدادات: الشركة ${active === 'p2' ? '2' : '1'} (${curName})`;
     }
   },
 
@@ -314,9 +366,12 @@ const App = {
     const refNo = src.number || '';
     inv.refNo = refNo;
     if (!inv.id) {
-      inv.number = 'CRV-' + refNo;
-      const numEl = document.getElementById('inv-number');
-      if (numEl) numEl.value = inv.number;
+      const cleanCur = String(inv.number || '').replace(/^CRV-/i, '').replace(/\D/g, '');
+      if (!String(inv.number || '').startsWith('CRV-') || cleanCur.length < 14) {
+        inv.number = 'CRV-' + DB.getNextReceiptVoucherNumber();
+        const numEl = document.getElementById('inv-number');
+        if (numEl) numEl.value = inv.number;
+      }
     }
 
     const refEl = document.getElementById('rv-ref-invoice');
@@ -388,7 +443,7 @@ const App = {
       type: 'receipt_voucher',
       typeNameAr: 'سند قبض نقدي',
       typeNameEn: 'Cash Receipt Voucher',
-      number: 'CRV-' + refNo,
+      number: 'CRV-' + DB.getNextReceiptVoucherNumber(),
       date: dateStr,
       hijriDate: (typeof HijriConverter !== 'undefined') ? HijriConverter.toHijri(dateStr, -1) : '',
       time: timeStr,
@@ -475,8 +530,10 @@ const App = {
     }
 
     if (!this.currentInvoice.id) {
-      const seq = String(DB.getNextInvoiceNumber(docType)).padStart(6, '0');
-      const nextNum = (docType === 'receipt_voucher') ? ('CRV-' + seq) : seq;
+      const seqRaw = DB.getNextInvoiceNumber(docType);
+      const nextNum = (docType === 'receipt_voucher')
+        ? ('CRV-' + String(seqRaw).padStart(14, '0'))
+        : String(seqRaw).padStart(6, '0');
       this.currentInvoice.number = nextNum;
       const numEl = document.getElementById('inv-number');
       if (numEl) numEl.value = nextNum;
@@ -2457,8 +2514,10 @@ const App = {
     if (inv) {
       const copy = JSON.parse(JSON.stringify(inv));
       copy.id = null;
-      const seq = String(DB.getNextInvoiceNumber(copy.type)).padStart(6, '0');
-      copy.number = (copy.type === 'receipt_voucher') ? ('CRV-' + seq) : seq;
+      const seqRaw = DB.getNextInvoiceNumber(copy.type);
+      copy.number = (copy.type === 'receipt_voucher')
+        ? ('CRV-' + String(seqRaw).padStart(14, '0'))
+        : String(seqRaw).padStart(6, '0');
       copy.date = new Date().toISOString().split('T')[0];
       copy.time = new Date().toTimeString().split(' ')[0];
       copy.hijriDate = HijriConverter.toHijri(copy.date, -1);
@@ -2947,6 +3006,7 @@ const App = {
     setFld('setting-vat', 'setting-vat', s.defaultVatRate || 15);
     setFld('setting-next-quotation', 'setting-next-quote', s.nextQuotationNumber || 64);
     setFld('setting-next-invoice', 'setting-next-inv', s.nextInvoiceNumber || 135746);
+    setFld('setting-next-receipt', 'setting-next-rv', s.nextReceiptNumber || '20261212000001');
 
     const qrCheck = document.getElementById('setting-show-zatca-qr') || document.getElementById('setting-show-qr');
     if (qrCheck) qrCheck.checked = s.showZatcaQr !== false;
@@ -3049,6 +3109,10 @@ const App = {
       })(),
       nextQuotationNumber: parseInt(getFld('setting-next-quotation', 'setting-next-quote', '1')) || 1,
       nextInvoiceNumber: parseInt(getFld('setting-next-invoice', 'setting-next-inv', '1')) || 1,
+      nextReceiptNumber: (() => {
+        const raw = getFld('setting-next-receipt', 'setting-next-rv', prev.nextReceiptNumber || '20261212000001').replace(/\D/g, '');
+        return raw.length >= 14 ? raw : (prev.nextReceiptNumber && String(prev.nextReceiptNumber).length >= 14 ? prev.nextReceiptNumber : '20261212000001');
+      })(),
       showZatcaQr: (document.getElementById('setting-show-zatca-qr') || document.getElementById('setting-show-qr'))?.checked !== false,
       qrType: document.getElementById('setting-qr-type')?.value || 'zatca',
       websiteUrl: (document.getElementById('setting-website-url')?.value || 'https://www.mayarjeddah.com').trim(),
@@ -3057,6 +3121,7 @@ const App = {
 
     DB.saveSettings(s);
     this.currentPrintTemplate = s.activeTemplate;
+    this.updateProfileSwitcherUI();
     const msg = (typeof I18N !== 'undefined') ? I18N.t('msgSettingsSaved') : 'Settings saved successfully!';
     alert(msg);
   },
