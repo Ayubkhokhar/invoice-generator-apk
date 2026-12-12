@@ -799,7 +799,7 @@ textarea.form-control {
   color: #ffffff;
   padding: 3.5px 6px;
   border-bottom: 1.5px solid #0284c7;
-  letter-spacing: 0.3px;
+  letter-spacing: normal !important;
 }
 
 .inv-meta-center-details {
@@ -2240,7 +2240,7 @@ textarea.form-control {
   font-size: 14px;
   padding: 6px 34px;
   border-radius: 6px;
-  letter-spacing: 0.3px;
+  letter-spacing: normal !important;
 }
 
 .crv-meta-table {

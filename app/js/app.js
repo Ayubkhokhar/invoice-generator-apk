@@ -1157,15 +1157,28 @@ const App = {
 
     const self = this;
 
-    const createPdfFromCanvas = (canvas) => {
+    const createPdfFromCanvas = async (canvas) => {
       try {
+        let doc = null;
         const jsPdfObj = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : (typeof jsPDF !== 'undefined' ? jsPDF : (typeof html2pdf !== 'undefined' && html2pdf().jsPDF ? html2pdf().jsPDF : null));
         if (jsPdfObj) {
-          const doc = new jsPdfObj({
+          doc = new jsPdfObj({
             orientation: 'portrait',
             unit: 'mm',
             format: 'a4'
           });
+        } else if (typeof html2pdf !== 'undefined') {
+          const blankHolder = document.createElement('div');
+          blankHolder.style.width = '1px';
+          blankHolder.style.height = '1px';
+          doc = await html2pdf()
+            .set({ margin: 0, jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' } })
+            .from(blankHolder)
+            .toPdf()
+            .get('pdf');
+        }
+
+        if (doc) {
           const imgData = canvas.toDataURL('image/jpeg', 0.98);
           const pdfW = 210;
           const pdfH = 297;
@@ -1206,7 +1219,9 @@ const App = {
           const rules = document.styleSheets[i].cssRules;
           if (rules) {
             for (let j = 0; j < rules.length; j++) {
-              styles += rules[j].cssText + '\n';
+              const ruleText = rules[j].cssText || '';
+              if (/^\s*@import/i.test(ruleText)) continue;
+              styles += ruleText + '\n';
             }
           }
         } catch (e) {}
@@ -1231,16 +1246,18 @@ const App = {
         }
       }
 
-      const wrapper = document.createElement('div');
-      wrapper.appendChild(clone);
-      const htmlContent = wrapper.innerHTML;
+      // Serialize clone as valid XHTML so SVG foreignObject XML parser never breaks on <br> or entities
+      const serializer = new XMLSerializer();
+      const htmlContent = serializer.serializeToString(clone);
 
       const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
         <foreignObject width="100%" height="100%">
           <div xmlns="http://www.w3.org/1999/xhtml" style="background:#ffffff; font-family:'Segoe UI', Tahoma, Arial, 'Noto Sans Arabic', sans-serif; letter-spacing: normal !important;">
             <style>
+              <![CDATA[
               ${styles}
               * { letter-spacing: normal !important; }
+              ]]>
             </style>
             ${htmlContent}
           </div>
@@ -1249,8 +1266,8 @@ const App = {
 
       return new Promise((resolve, reject) => {
         const img = new Image();
-        const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(svgBlob);
+        const b64 = btoa(unescape(encodeURIComponent(svgString)));
+        const dataUrl = 'data:image/svg+xml;base64,' + b64;
 
         img.onload = function() {
           const canvas = document.createElement('canvas');
@@ -1262,22 +1279,20 @@ const App = {
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.scale(scale, scale);
           ctx.drawImage(img, 0, 0);
-          URL.revokeObjectURL(url);
           resolve(canvas);
         };
 
         img.onerror = function(err) {
-          URL.revokeObjectURL(url);
           reject(err);
         };
 
-        img.src = url;
+        img.src = dataUrl;
       });
     };
 
     renderViaSvgForeignObject()
-      .then(canvas => {
-        const success = createPdfFromCanvas(canvas);
+      .then(async canvas => {
+        const success = await createPdfFromCanvas(canvas);
         if (!success) throw new Error('Could not create PDF from canvas');
       })
       .catch(err => {
