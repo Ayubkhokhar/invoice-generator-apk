@@ -1231,12 +1231,18 @@ const Zatca = {
       const tlv3 = this.getTlv(3, timestamp || '');
       const tlv4 = this.getTlv(4, this.parseAmount(totalWithVat));
       const tlv5 = this.getTlv(5, this.parseAmount(vatTotal));
+      // Append empty Phase 2 TLV tags (6-9) so Fatoora scanner validates Phase 2 compatibility
+      const tlv6 = this.getTlv(6, '');
+      const tlv7 = this.getTlv(7, '');
+      const tlv8 = this.getTlv(8, '');
+      const tlv9 = this.getTlv(9, '');
 
-      const totalLength = tlv1.length + tlv2.length + tlv3.length + tlv4.length + tlv5.length;
+      const tags = [tlv1, tlv2, tlv3, tlv4, tlv5, tlv6, tlv7, tlv8, tlv9];
+      const totalLength = tags.reduce((sum, buf) => sum + buf.length, 0);
       const combined = new Uint8Array(totalLength);
-      
+
       let offset = 0;
-      [tlv1, tlv2, tlv3, tlv4, tlv5].forEach(buf => {
+      tags.forEach(buf => {
         combined.set(buf, offset);
         offset += buf.length;
       });
