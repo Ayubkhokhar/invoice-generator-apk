@@ -178,12 +178,13 @@ const App = {
       this.currentPrintTemplate = this.currentInvoice.printTemplate || null;
     } else {
       this.currentPrintTemplate = null;
-      const nextNum = String(DB.getNextInvoiceNumber('simplified_tax_invoice')).padStart(6, '0');
+      const defaultDocType = (settings.activeTemplate === 'b2b') ? 'tax_invoice' : 'simplified_tax_invoice';
+      const nextNum = String(DB.getNextInvoiceNumber(defaultDocType)).padStart(6, '0');
       this.currentInvoice = {
         id: null,
-        type: 'simplified_tax_invoice',
-        typeNameAr: 'فاتورة ضريبية مبسطة',
-        typeNameEn: 'Simplified Tax Invoice',
+        type: defaultDocType,
+        typeNameAr: defaultDocType === 'tax_invoice' ? 'فاتورة ضريبية' : 'فاتورة ضريبية مبسطة',
+        typeNameEn: defaultDocType === 'tax_invoice' ? 'Tax Invoice' : 'Simplified Tax Invoice',
         printTemplate: null,
         number: nextNum,
         date: dateStr,
@@ -1095,6 +1096,22 @@ const App = {
       const tplRow = document.getElementById('print-tpl-row');
       if (tplRow) {
         tplRow.style.display = (inv.type === 'receipt_voucher') ? 'none' : 'flex';
+      }
+
+      // Check 15-digit ZATCA TRN validity and warn in preview toolbar if invalid
+      const trnWarnEl = document.getElementById('print-trn-warning');
+      if (trnWarnEl) {
+        const s = DB.getSettings();
+        const trn = String(s.taxNumber || '').replace(/\s+/g, '');
+        if (inv.type !== 'receipt_voucher' && inv.type !== 'quotation' && !/^3\d{13}3$/.test(trn)) {
+          const isEnUi = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
+          trnWarnEl.textContent = isEnUi
+            ? `⚠️ Company VAT / TRN "${trn || 'empty'}" has ${trn.length} digits. Saudi Fatoora app requires 15 digits starting & ending with 3 — please fix it in Company Profile Settings.`
+            : `⚠️ الرقم الضريبي للمنشأة "${trn || 'فارغ'}" مكوّن من ${trn.length} أرقام. تطبيق فاتورة السعودي يشترط 15 رقماً يبدأ وينتهي بـ 3 — يرجى تعديله من الإعدادات.`;
+          trnWarnEl.style.display = 'block';
+        } else {
+          trnWarnEl.style.display = 'none';
+        }
       }
 
       // Update active button state in print modal
@@ -3029,6 +3046,8 @@ const App = {
     const qrTypeEl = document.getElementById('setting-qr-type');
     if (qrTypeEl) qrTypeEl.value = s.qrType || 'zatca';
 
+    this.validateTrnInput();
+
     const websiteEl = document.getElementById('setting-website-url');
     if (websiteEl) websiteEl.value = s.websiteUrl || 'https://www.mayarjeddah.com';
 
@@ -3065,6 +3084,27 @@ const App = {
     if (fileInput) fileInput.value = '';
   },
 
+  validateTrnInput: function() {
+    const inputEl = document.getElementById('setting-tax-number') || document.getElementById('setting-tax');
+    const hintEl = document.getElementById('setting-tax-hint');
+    if (!inputEl || !hintEl) return true;
+    const cleaned = inputEl.value.replace(/[\s\-]/g, '');
+    const isEnUi = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
+    if (/^3\d{13}3$/.test(cleaned)) {
+      hintEl.style.color = '#059669';
+      hintEl.textContent = isEnUi ? '✅ Valid 15-digit Saudi ZATCA TRN' : '✅ رقم ضريبي سعودي صحيح (15 رقم)';
+      inputEl.style.borderColor = '#10b981';
+      return true;
+    } else {
+      hintEl.style.color = '#dc2626';
+      hintEl.textContent = isEnUi
+        ? `⚠️ Entered ${cleaned.length} digits. Saudi ZATCA TRN must be 15 digits starting & ending with 3 (e.g. 311140931200003).`
+        : `⚠️ المدخل ${cleaned.length} أرقام. الرقم الضريبي السعودي يجب أن يكون 15 رقماً يبدأ وينتهي بالرقم 3.`;
+      inputEl.style.borderColor = '#ef4444';
+      return false;
+    }
+  },
+
   toggleQrSettingsView: function() {
     const qrType = document.getElementById('setting-qr-type')?.value || 'zatca';
     const webGrp = document.getElementById('group-website-url');
@@ -3086,13 +3126,25 @@ const App = {
     };
     const prev = DB.getSettings();
     const logoInputVal = document.getElementById('setting-logo-url')?.value;
+    const rawTax = getFld('setting-tax-number', 'setting-tax', prev.taxNumber).replace(/[\s\-]/g, '');
+    if (rawTax && !/^3\d{13}3$/.test(rawTax)) {
+      const isEnUi = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
+      const proceed = confirm(isEnUi
+        ? `Warning: VAT Registration Number "${rawTax}" has ${rawTax.length} digits.\n\nSaudi ZATCA / Fatoora requires exactly 15 digits starting and ending with 3.\n\nClick Cancel to fix it now, or OK to save anyway.`
+        : `تنبيه: الرقم الضريبي "${rawTax}" يتكون من ${rawTax.length} أرقام.\n\nتطبيق فاتورة السعودي يشترط 15 رقماً يبدأ وينتهي بالرقم 3.\n\nاضغط إلغاء لتعديله الآن، أو موافق للحفظ على أي حال.`);
+      if (!proceed) {
+        const taxEl = document.getElementById('setting-tax-number') || document.getElementById('setting-tax');
+        if (taxEl) taxEl.focus();
+        return;
+      }
+    }
     const s = {
       ...prev,
       companyNameAr: getFld('setting-comp-ar', 'setting-name-ar', prev.companyNameAr),
       companyNameEn: getFld('setting-comp-en', 'setting-name-en', prev.companyNameEn),
       activityAr: getFld('setting-activity-ar', 'setting-activity-ar', prev.activityAr),
       activityEn: getFld('setting-activity-en', 'setting-activity-en', prev.activityEn),
-      taxNumber: getFld('setting-tax-number', 'setting-tax', prev.taxNumber),
+      taxNumber: rawTax || prev.taxNumber,
       crNumber: getFld('setting-cr-number', 'setting-cr', prev.crNumber),
       branch: getFld('setting-branch', 'setting-branch', prev.branch),
       preparedBy: getFld('setting-prepared-by', 'setting-prepared-by', prev.preparedBy || 'المدير'),

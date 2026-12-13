@@ -55,21 +55,21 @@ const DB = {
   getDefaultSettingsForProfile: function(profileId) {
     if (profileId === 'p2') {
       return {
-        companyNameAr: 'الشركة الثانية للتجارة',
-        companyNameEn: 'SECOND TRADING COMPANY',
+        companyNameAr: 'مؤسسة سعد جمعان مبروك الغامدي للتجارة',
+        companyNameEn: 'Saad Jumaan Mabrook Al-Ghamdi Est.',
         activityAr: 'تجارة عامة',
         activityEn: 'General Trading',
-        addressAr: 'جدة - المملكة العربية السعودية',
-        addressEn: 'Jeddah - Kingdom of Saudi Arabia',
-        buildingAr: 'رقم المبنى ١٠٠٠ - رقم إضافي ٢٠٠٠',
-        buildingEn: 'Building No: 1000 - Secondary No: 2000',
-        postalAr: 'رمز بريدي ٢٢٤٢١ - جدة - المملكة العربية السعودية',
-        postalEn: 'Postal Code 22421 - Jeddah - K.S.A',
+        addressAr: 'وادي زمزم، الرياض ١٤٧٢٤، المملكة العربية السعودية',
+        addressEn: 'Wadi Zamzam, Riyadh 14724, KSA',
+        buildingAr: 'حي وادي زمزم - الرياض',
+        buildingEn: 'Wadi Zamzam - Riyadh',
+        postalAr: 'رمز بريدي ١٤٧٢٤ - الرياض - المملكة العربية السعودية',
+        postalEn: '14724',
         phonesAr: '050 000 0000',
         phonesEn: '050 000 0000',
         email: 'info@company2.com',
-        taxNumber: '300000000000003',
-        crNumber: '4030000000',
+        taxNumber: '311140931200003',
+        crNumber: '1010769331',
         branch: 'فرع 1 - 001',
         costCenter: 'م.تكلفة 1 - 001',
         warehouse: 'مستودع 1 - 01',
@@ -87,7 +87,7 @@ const DB = {
         websiteUrl: 'https://www.company2.com',
         logoUrl: 'assets/logo.svg',
         notes: '',
-        activeTemplate: 'zain'
+        activeTemplate: 'b2b'
       };
     }
     return {
@@ -145,7 +145,22 @@ const DB = {
     const profile = this.getActiveProfile();
     if (!localStorage.getItem(this.KEYS.SETTINGS)) {
       this.seedDefaultData(profile);
-    } else if (profile === 'p1') {
+    }
+    // Auto-correct known 14-digit TRN typo (31114093100003 -> 311140931200003) on both profiles
+    try {
+      ['p1', 'p2'].forEach(pid => {
+        const k = this.getKeysForProfile(pid);
+        const raw = localStorage.getItem(k.SETTINGS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && String(parsed.taxNumber || '').trim() === '31114093100003') {
+            parsed.taxNumber = '311140931200003';
+            localStorage.setItem(k.SETTINGS, JSON.stringify(parsed));
+          }
+        }
+      });
+    } catch (e) {}
+    if (profile === 'p1' && localStorage.getItem(this.KEYS.SETTINGS)) {
       // One-time migration: switch legacy 'website' QR mode to Saudi ZATCA TLV QR mode
       try {
         if (!localStorage.getItem('mjc_zatca_qr_fix_v1')) {
