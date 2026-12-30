@@ -7040,8 +7040,8 @@ const App = {
     const beingAr = inv.beingAr || (inv.refNo ? `سداد قيمة الفاتورة الضريبية رقم (${inv.refNo}) كاملة شاملة ضريبة القيمة المضافة` : 'دفعة نقدية مستلمة من العميل');
     const beingEn = inv.beingEn || (inv.refNo ? `Full settlement against VAT Tax Invoice No. (${inv.refNo}) inclusive of VAT` : 'Cash payment received from customer');
 
-    const sellerAddrEn = settings.addressEn || settings.address || 'Jeddah, KSA';
-    const sellerAddrAr = settings.addressAr || settings.address || 'جدة، المملكة العربية السعودية';
+    const sellerAddrEn = (settings.addressEn !== undefined && settings.addressEn !== null) ? settings.addressEn.trim() : (settings.address || '').trim();
+    const sellerAddrAr = (settings.addressAr !== undefined && settings.addressAr !== null) ? settings.addressAr.trim() : (settings.address || '').trim();
 
     printEl.innerHTML = `
       <div class="crv-container">
@@ -7049,16 +7049,16 @@ const App = {
           <!-- Header -->
           <div class="crv-header">
             <div class="crv-header-en" dir="ltr">
-              <div class="crv-comp-name">${settings.companyNameEn || 'Company Name'}</div>
-              <div>VAT No: ${settings.taxNumber || ''}</div>
-              <div>CR No: ${settings.crNumber || ''}</div>
-              <div>${sellerAddrEn}</div>
+              <div class="crv-comp-name">${settings.companyNameEn || ''}</div>
+              ${settings.taxNumber ? `<div>VAT No: ${settings.taxNumber}</div>` : ''}
+              ${settings.crNumber ? `<div>CR No: ${settings.crNumber}</div>` : ''}
+              ${sellerAddrEn ? `<div>${sellerAddrEn}</div>` : ''}
             </div>
             <div class="crv-header-ar" dir="rtl">
-              <div class="crv-comp-name">${settings.companyNameAr || 'اسم المنشأة'}</div>
-              <div>الرقم الضريبي / VAT No: ${settings.taxNumber || ''}</div>
-              <div>السجل التجاري / CR No: ${settings.crNumber || ''}</div>
-              <div>العنوان: ${sellerAddrAr}</div>
+              <div class="crv-comp-name">${settings.companyNameAr || ''}</div>
+              ${settings.taxNumber ? `<div>الرقم الضريبي / VAT No: ${settings.taxNumber}</div>` : ''}
+              ${settings.crNumber ? `<div>السجل التجاري / CR No: ${settings.crNumber}</div>` : ''}
+              ${sellerAddrAr ? `<div>العنوان: ${sellerAddrAr}</div>` : ''}
             </div>
           </div>
 
@@ -7432,36 +7432,53 @@ const App = {
       </tr>
     `).join('');
 
+    const valStr = (v) => (v !== undefined && v !== null) ? String(v).trim() : '';
+    const compNameEn = valStr(settings.companyNameEn);
+    const actEn = valStr(settings.activityEn);
+    const addrEn = valStr(settings.addressEn !== undefined ? settings.addressEn : settings.address);
+    const bldEn = valStr(settings.buildingEn);
+    const postEn = valStr(settings.postalEn);
+    const phEn = valStr(settings.phonesEn !== undefined ? settings.phonesEn : settings.phone);
+    const compNameAr = valStr(settings.companyNameAr);
+    const actAr = valStr(settings.activityAr);
+    const addrAr = valStr(settings.addressAr !== undefined ? settings.addressAr : settings.address);
+    const bldAr = valStr(settings.buildingAr);
+    const postAr = valStr(settings.postalAr);
+    const phAr = valStr(settings.phonesAr !== undefined ? settings.phonesAr : settings.phone);
+    const emailVal = valStr(settings.email);
+    const crVal = valStr(settings.crNumber);
+    const vatVal = valStr(settings.taxNumber);
+    const zainLogoSrc = (settings.logoUrl === 'none') ? '' : (settings.logoUrl || 'assets/zain_logo.svg');
+    const prepByVal = (inv.user !== undefined && inv.user !== null) ? String(inv.user) : valStr(settings.preparedBy !== undefined ? settings.preparedBy : settings.salesRep);
+
     printEl.innerHTML = `
       <div class="zain-inv-container">
         <!-- 1. Red Header Box -->
         <div class="zain-top-header">
           <!-- Left: English Details -->
           <div class="zain-header-left">
-            <div class="comp-title">${settings.companyNameEn || 'ZAIN ADVANCED TRADING COMPANY'}</div>
-            <div style="font-style: italic; opacity: 0.95; margin-bottom: 2px;">${settings.activityEn || 'Sundries, Stationary & Cosmetics Wholesale'}</div>
-            <div>${settings.addressEn || 'Jeddah - Mahjar - Dawar Nojoom - Nujoom Center'}</div>
-            <div>${settings.buildingEn || 'Mahjar - Building No. 8205 - Secondary No. 3731'}</div>
-            <div>${settings.postalEn || 'Postal Code 22421 - Jeddah - K.S.A'}</div>
-            <div style="margin-top: 2px; font-weight: 700;">${settings.phonesEn || '📞 012 608 6220 📱 055 886 3822 📱 050 587 8700'}</div>
+            ${compNameEn ? `<div class="comp-title">${compNameEn}</div>` : ''}
+            ${actEn ? `<div style="font-style: italic; opacity: 0.95; margin-bottom: 2px;">${actEn}</div>` : ''}
+            ${addrEn ? `<div>${addrEn}</div>` : ''}
+            ${bldEn ? `<div>${bldEn}</div>` : ''}
+            ${postEn ? `<div>${postEn}</div>` : ''}
+            ${phEn ? `<div style="margin-top: 2px; font-weight: 700;">${phEn}</div>` : ''}
           </div>
 
           <!-- Center: Logo & Email -->
           <div class="zain-header-center">
-            <div class="zain-logo-badge">
-              <img src="${settings.logoUrl || 'assets/zain_logo.svg'}" alt="Logo">
-            </div>
-            <div class="zain-header-email">E-mail: ${settings.email || 'wholesalezain@gmail.com'}</div>
+            ${zainLogoSrc ? `<div class="zain-logo-badge"><img src="${zainLogoSrc}" alt="Logo"></div>` : ''}
+            ${emailVal ? `<div class="zain-header-email">E-mail: ${emailVal}</div>` : ''}
           </div>
 
           <!-- Right: Arabic Details -->
           <div class="zain-header-right" dir="rtl">
-            <div class="comp-title">${settings.companyNameAr || 'شركة زين المتقدمة التجارية بالجملة'}</div>
-            <div style="opacity: 0.95; margin-bottom: 2px;">${settings.activityAr || 'خردوات والقرطاسية وأدوات التجميل بالجملة'}</div>
-            <div>${settings.addressAr || 'جدة - المحجر - دوار النجوم - مركز النجوم'}</div>
-            <div>${settings.buildingAr || 'حي المحجر - رقم المبنى ٨٢٠٥ - رقم إضافي ٣٧٣١'}</div>
-            <div>${settings.postalAr || 'رمز بريدي ٢٢٤٢١ - جدة - المملكة العربية السعودية'}</div>
-            <div style="margin-top: 2px; font-weight: 700;">${settings.phonesAr || '📞 ٠١٢٦٠٨٦٢٢٠ 📱 ٠٥٥٨٨٦٣٨٢٢ 📱 ٠٥٠٥٨٧٨٧٠٠'}</div>
+            ${compNameAr ? `<div class="comp-title">${compNameAr}</div>` : ''}
+            ${actAr ? `<div style="opacity: 0.95; margin-bottom: 2px;">${actAr}</div>` : ''}
+            ${addrAr ? `<div>${addrAr}</div>` : ''}
+            ${bldAr ? `<div>${bldAr}</div>` : ''}
+            ${postAr ? `<div>${postAr}</div>` : ''}
+            ${phAr ? `<div style="margin-top: 2px; font-weight: 700;">${phAr}</div>` : ''}
           </div>
         </div>
 
@@ -7474,8 +7491,8 @@ const App = {
             ${docTitle}
           </div>
           <div class="zain-sub-right">
-            <span>C.R No. : <b>${settings.crNumber || '4030294347'}</b></span><br>
-            <span>VAT No. : <b>${settings.taxNumber || '311186943400003'}</b></span>
+            ${crVal ? `<span>C.R No. : <b>${crVal}</b></span>${vatVal ? '<br>' : ''}` : ''}
+            ${vatVal ? `<span>VAT No. : <b>${vatVal}</b></span>` : ''}
           </div>
         </div>
 
@@ -7581,7 +7598,7 @@ const App = {
 
         <!-- 4. Items Table (11 Columns) with Continuous Vertical Column Lines -->
         <div class="zain-table-container">
-          <img src="${settings.logoUrl || 'assets/zain_logo.svg'}" class="zain-table-watermark" alt="Watermark">
+          ${zainLogoSrc ? `<img src="${zainLogoSrc}" class="zain-table-watermark" alt="Watermark">` : ''}
           <table class="zain-table">
             <thead>
               <tr>
@@ -7631,7 +7648,7 @@ const App = {
             <div class="zain-signatures-row">
               <div>Received By<br><span dir="rtl">المستلم</span></div>
               <div>Checked by<br><span dir="rtl">المراجع</span></div>
-              <div>Prepared By<br><span dir="rtl">اعدت بواسطة : <b>${inv.user || settings.preparedBy || settings.salesRep || 'المدير'}</b></span></div>
+              <div>Prepared By<br><span dir="rtl">اعدت بواسطة : <b>${prepByVal}</b></span></div>
             </div>
           </div>
 
@@ -7732,15 +7749,17 @@ const App = {
       </div>
 
       <!-- Tax Numbers Row -->
+      ${settings.taxNumber ? `
       <div class="inv-tax-numbers-row">
-        <div>Tax Number ${settings.taxNumber || '311193748100003'}</div>
-        <div>الرقم الضريبي ${settings.taxNumber || '311193748100003'}</div>
-      </div>
+        <div>Tax Number ${settings.taxNumber}</div>
+        <div>الرقم الضريبي ${settings.taxNumber}</div>
+      </div>` : ''}
 
       <!-- Branch -->
+      ${settings.branch ? `
       <div class="inv-branch-label">
-        ${settings.branch || 'فرع 1 - 001'}
-      </div>
+        ${settings.branch}
+      </div>` : ''}
 
       <!-- 2. Document Meta Box -->
       <div class="inv-meta-box">
@@ -8491,25 +8510,25 @@ const App = {
     };
     setFld('setting-comp-ar', 'setting-name-ar', s.companyNameAr);
     setFld('setting-comp-en', 'setting-name-en', s.companyNameEn);
-    setFld('setting-activity-ar', 'setting-activity-ar', s.activityAr || 'خردوات والقرطاسية وأدوات التجميل بالجملة');
-    setFld('setting-activity-en', 'setting-activity-en', s.activityEn || 'Sundries, Stationary & Cosmetics Wholesale');
+    setFld('setting-activity-ar', 'setting-activity-ar', s.activityAr !== undefined ? s.activityAr : '');
+    setFld('setting-activity-en', 'setting-activity-en', s.activityEn !== undefined ? s.activityEn : '');
     setFld('setting-tax-number', 'setting-tax', s.taxNumber);
     setFld('setting-cr-number', 'setting-cr', s.crNumber);
     setFld('setting-branch', 'setting-branch', s.branch);
-    setFld('setting-prepared-by', 'setting-prepared-by', s.preparedBy || s.salesRep || 'المدير');
-    setFld('setting-phone', 'setting-phone', s.phonesEn || s.phone);
-    setFld('setting-address', 'setting-address', s.addressEn || s.address);
-    setFld('setting-address-ar', 'setting-address-ar', s.addressAr || s.address);
-    setFld('setting-building-en', 'setting-building-en', s.buildingEn || '');
-    setFld('setting-building-ar', 'setting-building-ar', s.buildingAr || '');
-    setFld('setting-postal-en', 'setting-postal-en', s.postalEn || '');
-    setFld('setting-postal-ar', 'setting-postal-ar', s.postalAr || '');
-    setFld('setting-email', 'setting-email', s.email || 'wholesalezain@gmail.com');
-    setFld('setting-bank1-name', 'setting-bank1-name', s.bank1Name || 'SNB');
-    setFld('setting-bank1-acc', 'setting-bank1-acc', s.bank1Account || s.companyNameAr);
+    setFld('setting-prepared-by', 'setting-prepared-by', s.preparedBy !== undefined ? s.preparedBy : (s.salesRep || ''));
+    setFld('setting-phone', 'setting-phone', s.phonesEn !== undefined ? s.phonesEn : (s.phone || ''));
+    setFld('setting-address', 'setting-address', s.addressEn !== undefined ? s.addressEn : (s.address || ''));
+    setFld('setting-address-ar', 'setting-address-ar', s.addressAr !== undefined ? s.addressAr : (s.address || ''));
+    setFld('setting-building-en', 'setting-building-en', s.buildingEn !== undefined ? s.buildingEn : '');
+    setFld('setting-building-ar', 'setting-building-ar', s.buildingAr !== undefined ? s.buildingAr : '');
+    setFld('setting-postal-en', 'setting-postal-en', s.postalEn !== undefined ? s.postalEn : '');
+    setFld('setting-postal-ar', 'setting-postal-ar', s.postalAr !== undefined ? s.postalAr : '');
+    setFld('setting-email', 'setting-email', s.email !== undefined ? s.email : '');
+    setFld('setting-bank1-name', 'setting-bank1-name', s.bank1Name !== undefined ? s.bank1Name : '');
+    setFld('setting-bank1-acc', 'setting-bank1-acc', s.bank1Account !== undefined ? s.bank1Account : '');
     setFld('setting-bank1-iban', 'setting-bank1-iban', s.bank1Iban || '');
-    setFld('setting-bank2-name', 'setting-bank2-name', s.bank2Name || 'Al Rajhi Bank');
-    setFld('setting-bank2-acc', 'setting-bank2-acc', s.bank2Account || s.companyNameAr);
+    setFld('setting-bank2-name', 'setting-bank2-name', s.bank2Name !== undefined ? s.bank2Name : '');
+    setFld('setting-bank2-acc', 'setting-bank2-acc', s.bank2Account !== undefined ? s.bank2Account : '');
     setFld('setting-bank2-iban', 'setting-bank2-iban', s.bank2Iban || '');
     setFld('setting-template', 'setting-template', s.activeTemplate || 'zain');
     setFld('setting-cost-center', 'setting-cost-center', s.costCenter);
@@ -8607,6 +8626,7 @@ const App = {
     };
     const prev = DB.getSettings();
     const logoInputVal = document.getElementById('setting-logo-url')?.value;
+    const taxEl = document.getElementById('setting-tax-number') || document.getElementById('setting-tax');
     const rawTax = getFld('setting-tax-number', 'setting-tax', prev.taxNumber).replace(/[\s\-]/g, '');
     if (rawTax && !/^3\d{13}3$/.test(rawTax)) {
       const isEnUi = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
@@ -8614,7 +8634,6 @@ const App = {
         ? `Warning: VAT Registration Number "${rawTax}" has ${rawTax.length} digits.\n\nSaudi ZATCA / Fatoora requires exactly 15 digits starting and ending with 3.\n\nClick Cancel to fix it now, or OK to save anyway.`
         : `تنبيه: الرقم الضريبي "${rawTax}" يتكون من ${rawTax.length} أرقام.\n\nتطبيق فاتورة السعودي يشترط 15 رقماً يبدأ وينتهي بالرقم 3.\n\nاضغط إلغاء لتعديله الآن، أو موافق للحفظ على أي حال.`);
       if (!proceed) {
-        const taxEl = document.getElementById('setting-tax-number') || document.getElementById('setting-tax');
         if (taxEl) taxEl.focus();
         return;
       }
@@ -8625,27 +8644,27 @@ const App = {
       companyNameEn: getFld('setting-comp-en', 'setting-name-en', prev.companyNameEn),
       activityAr: getFld('setting-activity-ar', 'setting-activity-ar', prev.activityAr),
       activityEn: getFld('setting-activity-en', 'setting-activity-en', prev.activityEn),
-      taxNumber: rawTax || prev.taxNumber,
+      taxNumber: taxEl ? rawTax : prev.taxNumber,
       crNumber: getFld('setting-cr-number', 'setting-cr', prev.crNumber),
       branch: getFld('setting-branch', 'setting-branch', prev.branch),
-      preparedBy: getFld('setting-prepared-by', 'setting-prepared-by', prev.preparedBy || 'المدير'),
-      phone: getFld('setting-phone', 'setting-phone', prev.phone),
-      phonesEn: getFld('setting-phone', 'setting-phone', prev.phonesEn || prev.phone),
-      phonesAr: getFld('setting-phone', 'setting-phone', prev.phonesAr || prev.phone),
-      address: getFld('setting-address', 'setting-address', prev.address),
-      addressEn: getFld('setting-address', 'setting-address', prev.addressEn || prev.address),
-      addressAr: getFld('setting-address-ar', 'setting-address-ar', prev.addressAr || prev.address),
-      buildingEn: getFld('setting-building-en', 'setting-building-en', prev.buildingEn),
-      buildingAr: getFld('setting-building-ar', 'setting-building-ar', prev.buildingAr),
-      postalEn: getFld('setting-postal-en', 'setting-postal-en', prev.postalEn),
-      postalAr: getFld('setting-postal-ar', 'setting-postal-ar', prev.postalAr),
-      email: getFld('setting-email', 'setting-email', prev.email || 'wholesalezain@gmail.com'),
-      bank1Name: getFld('setting-bank1-name', 'setting-bank1-name', prev.bank1Name || 'SNB'),
-      bank1Account: getFld('setting-bank1-acc', 'setting-bank1-acc', prev.bank1Account),
-      bank1Iban: getFld('setting-bank1-iban', 'setting-bank1-iban', prev.bank1Iban),
-      bank2Name: getFld('setting-bank2-name', 'setting-bank2-name', prev.bank2Name || 'Al Rajhi Bank'),
-      bank2Account: getFld('setting-bank2-acc', 'setting-bank2-acc', prev.bank2Account),
-      bank2Iban: getFld('setting-bank2-iban', 'setting-bank2-iban', prev.bank2Iban),
+      preparedBy: getFld('setting-prepared-by', 'setting-prepared-by', prev.preparedBy ?? ''),
+      phone: getFld('setting-phone', 'setting-phone', prev.phone ?? ''),
+      phonesEn: getFld('setting-phone', 'setting-phone', prev.phonesEn ?? prev.phone ?? ''),
+      phonesAr: getFld('setting-phone', 'setting-phone', prev.phonesAr ?? prev.phone ?? ''),
+      address: getFld('setting-address', 'setting-address', prev.address ?? ''),
+      addressEn: getFld('setting-address', 'setting-address', prev.addressEn ?? prev.address ?? ''),
+      addressAr: getFld('setting-address-ar', 'setting-address-ar', prev.addressAr ?? prev.address ?? ''),
+      buildingEn: getFld('setting-building-en', 'setting-building-en', prev.buildingEn ?? ''),
+      buildingAr: getFld('setting-building-ar', 'setting-building-ar', prev.buildingAr ?? ''),
+      postalEn: getFld('setting-postal-en', 'setting-postal-en', prev.postalEn ?? ''),
+      postalAr: getFld('setting-postal-ar', 'setting-postal-ar', prev.postalAr ?? ''),
+      email: getFld('setting-email', 'setting-email', prev.email ?? ''),
+      bank1Name: getFld('setting-bank1-name', 'setting-bank1-name', prev.bank1Name ?? ''),
+      bank1Account: getFld('setting-bank1-acc', 'setting-bank1-acc', prev.bank1Account ?? ''),
+      bank1Iban: getFld('setting-bank1-iban', 'setting-bank1-iban', prev.bank1Iban ?? ''),
+      bank2Name: getFld('setting-bank2-name', 'setting-bank2-name', prev.bank2Name ?? ''),
+      bank2Account: getFld('setting-bank2-acc', 'setting-bank2-acc', prev.bank2Account ?? ''),
+      bank2Iban: getFld('setting-bank2-iban', 'setting-bank2-iban', prev.bank2Iban ?? ''),
       activeTemplate: getFld('setting-template', 'setting-template', prev.activeTemplate || 'zain'),
       costCenter: getFld('setting-cost-center', 'setting-cost-center', prev.costCenter),
       warehouse: getFld('setting-warehouse', 'setting-warehouse', prev.warehouse),
